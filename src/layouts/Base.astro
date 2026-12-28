@@ -38,7 +38,19 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
       nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 20px; flex: 1; }
       nav a { color: var(--text); text-decoration: none; font: 1rem var(--display); letter-spacing: .03em; text-transform: uppercase; padding: 6px 0; border-bottom: 3px solid transparent; }
       nav a:hover, nav a[aria-current] { color: var(--gold); border-color: var(--fire); }
-      @media (max-width: 720px) { nav { order: 3; flex-basis: 100%; justify-content: flex-start; gap: 2px 14px; } nav a { font-size: .88rem; } }
+
+      .menu { display: none; }
+      nav a { min-height: 44px; display: flex; align-items: center; }
+      @media (max-width: 800px) {
+        .barra { justify-content: space-between; }
+        .menu { display: block; color: var(--text); background: var(--panel-2); border: 1px solid #79402d; font: 1rem var(--display); padding: 10px 16px; min-height: 44px; cursor: pointer; }
+        .menu::before { content: '☰  '; color: var(--gold); }
+        .menu[aria-expanded=true]::before { content: '×  '; }
+        nav { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 10px; }
+        .menu[aria-expanded=false] + nav { display: none; }
+        nav a { padding: 10px; font-size: 1rem; }
+        .tira div { font-size: .78rem; gap: 0 6px; }
+      }
       footer { border-top: 3px solid var(--fire); background: #070302; color: var(--muted); font-size: .95rem; }
       .pie { width: min(1100px, 100% - 32px); margin: auto; padding: 40px 0 20px; display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
       .pie img { width: 110px; height: auto; display: block; }
@@ -55,7 +67,8 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
     <header>
       <div class="barra">
         <a class="marca" href="/"><Image src={logo} alt="" width={92} />AETDRA</a>
-        <nav aria-label="Principal">
+        <button class="menu" aria-expanded="false" aria-controls="principal">Menú</button>
+        <nav id="principal" aria-label="Principal">
           {menu.map(([href, texto]) => <a href={href} aria-current={ruta === href ? 'page' : undefined}>{texto}</a>)}
         </nav>
       </div>
@@ -94,6 +107,16 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
       <p class="legal">© {new Date().getFullYear()} AetdraMC · Minecraft es una marca de Mojang AB. No estamos afiliados a Mojang ni a Microsoft.</p>
     </footer>
     <script>
+      const menu = document.querySelector<HTMLButtonElement>('.menu')!;
+      menu.addEventListener('click', () => {
+        menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          menu.setAttribute('aria-expanded', 'false');
+          menu.focus();
+        }
+      });
       const elementos = document.querySelectorAll('.revelar');
       const observador = new IntersectionObserver((entradas) => {
         for (const e of entradas) {

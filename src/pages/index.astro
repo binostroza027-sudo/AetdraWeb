@@ -3,24 +3,16 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import logo from '../assets/logo.png';
 import renderSurvival from '../assets/render-survival.webp';
-import renderPasos from '../assets/render-pasos.webp';
 import renderComunidad from '../assets/render-comunidad.webp';
 import renderTops from '../assets/render-tops.webp';
 import renderPreguntas from '../assets/render-preguntas.webp';
-import { fecha, novedadesPublicadas } from '../novedades';
+import bienvenida from '../assets/bienvenida.webp';
+import entrada from '../assets/IP.webp';
+import { portadaNota, fecha, novedadesPublicadas } from '../novedades';
 import { site } from '../site';
 import Pixel from '../components/Pixel.astro';
 
 const ultimas = (await novedadesPublicadas()).slice(0, 3);
-const mundo = [
-  ['bandera', 'Clanes y naciones', 'Reclama tu zona, invita a amigos y compite en guerras.'],
-  ['corona', 'KOTH', 'Captura la zona central y sube en el ranking.'],
-  ['pico', 'Trabajos', 'Elige entre 10 oficios, sube de nivel y gana dinero.'],
-  ['esmeralda', 'Economía', 'Tienda, subastas y pagos entre jugadores.'],
-  ['hoja', 'Estaciones', 'Primavera, verano, otoño e invierno, con temperatura y eventos propios.'],
-  ['cofre', 'Cajas', 'Consigue llaves jugando y abre cajas Aventura, KOTH, Legado y Oficios.'],
-];
-const extras = ['Misiones', 'Suministros', 'Granjas', 'Encantamientos', 'Cosméticos', 'Recompensas por cabeza', 'Juegos en el chat', 'Kits'];
 const pasos = [
   ['Abre Minecraft', 'Inicia Minecraft Java y entra en Multijugador.'],
   ['Añade el servidor', `Pulsa Añadir servidor y escribe ${site.ip}.`],
@@ -30,7 +22,7 @@ const preguntas = [
   ['¿Necesito una cuenta premium?', 'No. Si no eres premium, crea tu cuenta con /register al entrar y usa /login las siguientes veces.'],
   ['¿Puedo entrar desde Bedrock?', 'Por ahora, anunciamos AetdraMC para Minecraft Java.'],
   ['¿Tengo que registrarme en la web?', 'No. La web no tiene cuentas: todo se hace dentro del juego.'],
-  ['¿Por qué me pide descargar un pack?', 'El Survival usa un pack de texturas propio. Acéptalo para ver bien sus objetos y menús.'],
+  ['¿Por qué me pide descargar un pack?', 'Si el servidor te solicita un pack de recursos, acéptalo para ver sus objetos y menús.'],
   ['¿Dónde pido ayuda?', 'En nuestro Discord: el equipo y la comunidad te echarán una mano.'],
 ];
 ---
@@ -38,13 +30,24 @@ const preguntas = [
   <section class="hero">
     <canvas id="brasas" aria-hidden="true"></canvas>
     <div class="contenedor centro">
-      <Image class="zorro" src={logo} alt="Logo de AetdraMC: un zorro naranja de estilo pixelado" width={640} />
-      <h1>Tu aventura arde aquí</h1>
-      <div class="ip">
-        <span>{site.ip}</span>
-        <button class="btn oscuro copiar" data-ip={site.ip}>Copiar IP</button>
+      <div class="escena">
+        <Image src={bienvenida} class="grupo" width={570} alt="" loading="eager" />
+        <Image class="zorro" src={logo} alt="Logo de AetdraMC: un zorro naranja de estilo pixelado" width={440} loading="eager" />
       </div>
-      <p class="pista" role="status"></p>
+      <div class="mensaje">
+        <div class="modo"><Pixel nombre="bloque" tam={22} /> Minecraft Java · Skyblock</div>
+        <h1>Tu aventura <span>arde aquí</span></h1>
+        <p class="bajada">Comienza en una isla en el cielo, consigue recursos y haz crecer tu mundo bloque a bloque.</p>
+        <div class="ip">
+          <span>{site.ip}</span>
+          <button class="btn oscuro copiar" data-ip={site.ip}>Copiar IP</button>
+        </div>
+        <p class="pista" role="status"></p>
+        <div class="acciones">
+          <a href="/estado" class="estado"><i></i><span id="estado">Consultar estado</span></a>
+          <a href="#entrar">Cómo entrar ↓</a>
+        </div>
+      </div>
       <div class="barra-objetos" aria-hidden="true">
         {['espada', 'pico', 'bloque', 'antorcha', 'cofre', 'esmeralda', 'corazon', 'libro', 'reloj'].map((ic, i) => (
           <span class:list={['slot', { activo: i === 0 }]}><Pixel nombre={ic} tam={28} /></span>
@@ -56,7 +59,7 @@ const preguntas = [
 
   <section class="contenedor datos" aria-label="Datos del servidor">
     <div><Pixel nombre="corazon" tam={28} /><b id="jugadores">–</b><span>jugando ahora</span></div>
-    <div><Pixel nombre="pico" tam={28} /><b>10</b><span>oficios</span></div>
+    <div><Pixel nombre="pico" tam={28} /><b>Skyblock</b><span>modo principal</span></div>
     <div><Pixel nombre="bloque" tam={28} /><b>Java</b><span>edición</span></div>
     <div><Pixel nombre="libro" tam={28} /><b>ES</b><span>idioma</span></div>
   </section>
@@ -66,23 +69,21 @@ const preguntas = [
     <div class="mosaico">
       <div class="card principal">
         <span class="etiqueta">Modo principal</span>
-        <h3>Survival</h3>
-        <p>Construye tu base, forma tu clan, gana dinero con tu oficio y demuestra quién manda.</p>
+        <h3>Skyblock</h3>
+        <p>Empieza con una isla y recursos limitados. Construye, reúne materiales y amplía tu espacio a tu ritmo.</p>
         <Image class="render-oro" src={renderSurvival} alt="Render de la skin de _Eonix" width={420} />
       </div>
-      {mundo.map(([ic, t, d]) => (
-        <div class="card"><span class="slot"><Pixel nombre={ic} tam={30} /></span><h3>{t}</h3><p>{d}</p></div>
-      ))}
+      <div class="card"><h3>Mazmorras</h3><p>Supera salas de enemigos y enfréntate a dos jefes finales.</p></div>
+      <div class="card"><h3>Coliseo PvP</h3><p>Pon a prueba tus habilidades en la arena.</p></div>
+      <div class="card"><h3>Misiones y mascotas</h3><p>Completa retos diarios, avanza en historias y mejora tus mascotas.</p></div>
+      <div class="card"><h3>Minions y economía</h3><p>Automatiza tareas y comercia en tiendas y subastas.</p></div>
     </div>
-    <ul class="extras">
-      {extras.map((e) => <li class="etiqueta">{e}</li>)}
-    </ul>
   </section>
 
   <section class="contenedor bloque revelar">
-    <div class="cabecera-pasos">
+    <div class="cabecera-pasos" id="entrar">
       <h2 class="titulo">Entra en <em>tres pasos</em></h2>
-      <Image class="render-barca" src={renderPasos} alt="Render de la skin de Meliinoeee" width={420} />
+      <Image class="render-barca" src={entrada} alt="" width={420} />
     </div>
     <ol class="pasos">
       {pasos.map(([t, d], i) => (
@@ -98,6 +99,7 @@ const preguntas = [
       <div class="lista">
         {ultimas.map((n) => (
           <a class="card" href={`/novedades/${n.id}`}>
+            {portadaNota[n.id] && <Image class="miniatura" src={portadaNota[n.id]} width={340} alt="" />}
             <span class="etiqueta">{n.data.categoria}</span>
             <h3>{n.data.titulo}</h3>
             <p>{n.data.resumen}</p>
@@ -112,12 +114,7 @@ const preguntas = [
         <h2 class="titulo"><Pixel nombre="corona" tam={38} />Tops</h2>
         <Image class="render-mini" src={renderTops} alt="Render de la skin de Meliinoeee" width={300} />
       </div>
-      <p class="podio-cat" id="podio-cat" aria-live="polite"></p>
-      <ol class="podio" id="podio-inicio" aria-label="Top 3 del servidor">
-        <li><span class="num">1</span>Próximamente</li>
-        <li><span class="num">2</span>Próximamente</li>
-        <li><span class="num">3</span>Próximamente</li>
-      </ol>
+      <p class="card">Las clasificaciones están en mantenimiento mientras trabajamos en la nueva etapa del servidor.</p>
       <a class="btn" href="/tops">Ver los tops</a>
     </div>
   </section>
@@ -151,16 +148,27 @@ const preguntas = [
   .hero {
     position: relative;
     overflow: hidden;
-    padding: 36px 0 40px;
-    background: var(--pixels), radial-gradient(ellipse at 50% 35%, #ffa41c, var(--fire) 36%, var(--red) 72%, var(--deep));
+    padding: 0;
+    background: var(--pixels), radial-gradient(ellipse at 75% 42%, #ffbb38, #ff5c15 26%, #c42213 52%, #700c18 85%);
   }
   #brasas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .centro { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-  .zorro { width: min(420px, 82vw); height: auto; display: block; filter: drop-shadow(0 16px 22px rgb(40 5 0 / .55)); animation: flotar 5s ease-in-out infinite; }
-  @keyframes flotar { 50% { transform: translateY(-10px); } }
-  h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin: 18px 0 22px; text-shadow: 0 5px 0 var(--deep); }
-  .ip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; background: var(--cream); color: var(--ink); clip-path: var(--pix); padding: 9px 9px 9px 22px; font: 1.35rem var(--display); overflow-wrap: anywhere; }
-  .pista { min-height: 1.6em; margin: 8px 0 0; font-size: .92rem; font-weight: 800; }
+  .centro { position: relative; display: grid; grid-template-columns: 52% 45%; gap: 3%; align-items: center; padding: 54px 0 68px; }
+  .escena { grid-area: 1/2; position: relative; padding-top: 23%; }
+  .grupo { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 10px #50091477); }
+  .zorro { width: 37%; height: auto; position: absolute; top: -6%; left: 31%; filter: drop-shadow(0 7px 6px #41060a88); transform: rotate(4deg); }
+  .modo { display: inline-flex; align-items: center; gap: 10px; padding: 6px 15px; background: #4b0916; clip-path: var(--pix); text-transform: uppercase; font: 1rem var(--display); letter-spacing: .06em; }
+  h1 { font-size: clamp(3rem,5.7vw,5.05rem); line-height: .96; margin: 22px 0; text-shadow: 0 6px #590815; }
+  h1 span { display: block; color: #ffca42; }
+  .bajada { font-size: 1.24rem; font-weight: 800; max-width: 42ch; line-height: 1.45; margin: 0 0 26px; text-shadow: 0 1px 3px #570517; }
+  .ip { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; width: fit-content; background: var(--cream); color: var(--ink); clip-path: var(--pix); padding: 9px 9px 9px 22px; font: 1.48rem var(--display); }
+  .ip span { user-select: all; }
+  .ip .btn { min-height: 46px; }
+  .pista { position: absolute; bottom: 24px; margin: 0; font-weight: 800; }
+  .acciones { display: flex; gap: 8px 24px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  .acciones a { color: white; font-size: 1rem; font-weight: 800; text-underline-offset: 4px; padding: 8px 0; }
+  .acciones .estado { display: flex; gap: 10px; align-items: center; text-decoration: none; background: #390816cc; padding: 7px 14px; clip-path: var(--pix); }
+  .estado i { width: 10px; height: 10px; background: var(--gold); }
+  .estado[data-online] i { background: #76f59a; }
   .escalon { height: 24px; background: linear-gradient(90deg, var(--deep) 50%, transparent 0) 0 0 / 48px 12px repeat-x, linear-gradient(90deg, transparent 50%, var(--deep) 0) 0 12px / 48px 12px repeat-x; }
   .escalon.invertido { background: linear-gradient(90deg, transparent 50%, var(--red) 0) 0 0 / 48px 12px repeat-x, linear-gradient(90deg, var(--red) 50%, transparent 0) 0 12px / 48px 12px repeat-x; }
   .datos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 32px 0 72px; }
@@ -178,12 +186,36 @@ const preguntas = [
   .principal h3 { font-size: clamp(2.4rem, 5vw, 3.6rem); margin: 16px 0 10px; }
   .card.principal p { color: var(--text); font-size: 1.1rem; }
   .slot { display: inline-grid; place-items: center; width: 48px; height: 48px; background: #8b8b8b; box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #fff; }
-  .barra-objetos { display: flex; gap: 0; margin-top: 18px; padding: 4px; background: rgb(20 8 4 / .7); }
-  .barra-objetos .slot { width: 46px; height: 46px; margin: 2px; background: rgb(139 139 139 / .55); box-shadow: inset 2px 2px 0 rgb(55 55 55 / .8), inset -2px -2px 0 rgb(255 255 255 / .5); }
-  .barra-objetos .slot.activo { outline: 4px solid #fff; outline-offset: -1px; }
+  .barra-objetos { position: absolute; bottom: 14px; right: 3%; display: flex; padding: 4px; background: #210a09d9; }
+  .barra-objetos .slot { width: 42px; height: 42px; overflow: hidden; margin: 2px; background: #744637; }
+  .barra-objetos .activo { outline: 3px solid white; }
+  .miniatura { float: right; width: 32%; height: auto; margin: 0 0 10px 16px; }
+
+  @media (max-width: 1000px) {
+    .barra-objetos { display: none; }
+    .ip { font-size: 1.2rem; padding: 8px 8px 8px 14px; gap: 8px; }
+    .ip .btn { padding: 12px 16px 16px; }
+  }
+  @media (max-width: 800px) {
+    .centro { display: flex; flex-direction: column; text-align: center; padding: 18px 0 42px; }
+    .escena { width: min(68%, 310px); padding-top: min(16%, 72px); }
+    .mensaje { display: flex; flex-direction: column; align-items: center; margin-top: 12px; }
+    .hero { background: var(--pixels), radial-gradient(ellipse at 50% 15%, #ffb635, #f44912 27%, #a41214 56%, #620918); }
+    h1 { font-size: clamp(2.55rem, 12vw, 4rem); margin: 14px 0; text-shadow: 0 4px #590815; }
+    .bajada { font-size: 1.04rem; margin: 0 0 18px; }
+    .acciones { justify-content: center; gap: 4px 14px; margin-top: 12px; }
+    .acciones a { font-size: .9rem; }
+    .pista { bottom: 9px; }
+  }
+  @media (max-width: 380px) {
+    .ip { font-size: 1.07rem; }
+    .ip .btn { padding: 12px 10px 16px; font-size: .92rem; }
+  }
+
+
   .datos .pixel { display: block; margin: 0 auto 6px; }
   .titulo .pixel { vertical-align: -2px; margin-right: 12px; }
-  @media (max-width: 560px) { .barra-objetos .slot:nth-child(n + 6) { display: none; } }
+
   .extras { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; }
   .pasos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0; margin: 0; }
   .pasos li { background: var(--panel); clip-path: var(--pix); padding: 24px; overflow-wrap: anywhere; }
@@ -209,7 +241,7 @@ const preguntas = [
   .comunidad-grid > div { align-self: center; padding-bottom: 40px; }
   .render-saludo { width: auto; max-width: 100%; height: 320px; object-fit: contain; display: block; margin: auto auto 0; filter: drop-shadow(0 0 30px rgb(255 244 228 / .45)); }
   .render-oro { display: block; width: auto; max-width: 52%; height: 300px; object-fit: contain; margin: 10px 0 -26px auto; filter: drop-shadow(0 0 26px rgb(255 214 120 / .55)); }
-  .cabecera-pasos { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .cabecera-pasos { scroll-margin-top: 90px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
   .render-mini { width: auto; max-width: 34%; height: 170px; object-fit: contain; margin-bottom: 8px; filter: drop-shadow(0 0 26px rgb(255 182 39 / .5)); }
   .faq { display: grid; grid-template-columns: 1fr 260px; gap: 32px; align-items: center; }
   .render-preguntas { width: 100%; height: 300px; object-fit: contain; filter: drop-shadow(0 0 30px rgb(255 106 19 / .4)); }
@@ -222,73 +254,60 @@ const preguntas = [
     .render-preguntas { display: none; }
   }
   @media (max-width: 560px) {
+    .render-barca { height: auto; }
+    .miniatura { float: none; display: block; width: 52%; margin: 0 auto 16px; }
     .datos { grid-template-columns: repeat(2, 1fr); padding-bottom: 56px; }
     .mosaico { grid-template-columns: 1fr; }
     .principal { grid-column: auto; grid-row: auto; }
-    .ip { padding: 14px; }
+
   }
   @media (prefers-reduced-motion: reduce) { .zorro { animation: none; } }
 </style>
 
 <script>
-  import { site } from '../site';
+
 
   document.querySelectorAll<HTMLButtonElement>('.copiar').forEach((boton) => {
     const pista = boton.closest('.centro')?.querySelector('.pista');
     boton.addEventListener('click', async () => {
-      const original = boton.textContent;
+      if (pista) pista.textContent = '';
       try {
         await navigator.clipboard.writeText(boton.dataset.ip ?? '');
-        boton.textContent = '¡Copiada!';
-        setTimeout(() => { boton.textContent = original; }, 1800);
+        if (pista) pista.textContent = '¡IP copiada!';
+        setTimeout(() => { if (pista) pista.textContent = ''; }, 1800);
       } catch {
         if (pista) pista.textContent = 'No se pudo copiar. Escríbela a mano.';
       }
     });
   });
 
-  const jugadores = document.getElementById('jugadores');
-  fetch(`https://api.mcsrvstat.us/3/${site.ip}`)
-    .then((r) => r.json())
-    .then((d) => {
-      if (!d.online || !jugadores) return;
-      jugadores.textContent = String(d.players?.online ?? 0);
-    })
-    .catch(() => {});
-
-  // Top 3 de la portada: rota entre las categorías que envía el servidor.
-  const NMSR = 'https://nmsr.nickac.dev';
-  const STEVE = '31f477eb1a7beee631c2ca64d06f8f68fa93a3386d04452ab27f43acdf1b60cb';
-  const numero = new Intl.NumberFormat('es');
-  fetch('/api/tops')
-    .then((r) => r.json())
-    .then((d: { categorias: { id: string; nombre: string; unidad: string; jugadores: { pos: number; nick: string; valor: number; skin: string | null }[] }[] }) => {
-      const cats = d.categorias.filter((c) => c.jugadores.length);
-      const lista = document.getElementById('podio-inicio');
-      const titulo = document.getElementById('podio-cat');
-      if (!cats.length || !lista || !titulo) return;
-      let i = 0;
-      const pintar = () => {
-        const c = cats[i % cats.length];
-        titulo.textContent = `Top ${c.nombre}`;
-        lista.replaceChildren(...c.jugadores.filter((j) => j.pos <= 3).map((j) => {
-          const li = document.createElement('li');
-          const num = Object.assign(document.createElement('span'), { className: 'num', textContent: String(j.pos) });
-          const img = Object.assign(document.createElement('img'), { alt: '', width: 36, height: 36 });
-          img.src = `${NMSR}/headiso/${j.skin ?? (c.id === 'clanes' ? STEVE : encodeURIComponent(j.nick))}`;
-          img.addEventListener('error', () => { img.src = `${NMSR}/headiso/${STEVE}`; }, { once: true });
-          const nick = Object.assign(document.createElement('span'), { className: 'nick', textContent: j.nick });
-          const cifra = c.id === 'dinero' ? `${numero.format(j.valor)}` : `${numero.format(j.valor)}${c.unidad ? ` ${c.unidad}` : ''}`;
-          const valor = Object.assign(document.createElement('span'), { className: 'valor', textContent: cifra });
-          li.append(num, img, nick, valor);
-          return li;
-        }));
-        i++;
-      };
-      pintar();
-      if (cats.length > 1) setInterval(pintar, 6000);
-    })
-    .catch(() => {});
+  const jugadores = document.getElementById('jugadores')!;
+  const estado = document.getElementById('estado')!;
+  async function actualizarEstado() {
+    const indicador = estado.closest('a')!;
+    delete indicador.dataset.online;
+    try {
+      const respuesta = await fetch('/api/estado', { signal: AbortSignal.timeout(8000) });
+      if (!respuesta.ok) throw new Error();
+      const { ahora } = await respuesta.json();
+      const edad = Date.now() / 1000 - ahora.ts;
+      if (!Number.isFinite(edad) || edad < -60 || edad >= 900 || typeof ahora.online !== 'boolean') throw new Error();
+      if (!Number.isInteger(ahora.jugadores) || ahora.jugadores < 0) throw new Error();
+      if (!ahora.online) {
+        estado.textContent = 'Sin conexión confirmada';
+        jugadores.textContent = '–';
+        return;
+      }
+      indicador.dataset.online = '';
+      estado.textContent = 'En línea · ' + ahora.jugadores + (ahora.jugadores === 1 ? ' jugador' : ' jugadores');
+      jugadores.textContent = String(ahora.jugadores);
+    } catch {
+      estado.textContent = 'Estado sin datos';
+      jugadores.textContent = '–';
+    }
+  }
+  actualizarEstado();
+  setInterval(actualizarEstado, 300000);
 
   const lienzo = document.getElementById('brasas') as HTMLCanvasElement | null;
   const ctx = lienzo?.getContext('2d');

@@ -1,3 +1,15 @@
+import type { ImageMetadata } from 'astro';
+import cofre from './assets/sorteo.webp';
+import anuncio from './assets/novedades.webp';
+import clanes from './assets/eventos.webp';
+
+export const portadaNota: Record<string, ImageMetadata> = {
+  'primera-temporada-skyblock': clanes,
+  'recompensas-y-fronteras': cofre,
+  'mejoras-survival-15-noviembre': anuncio,
+  'survival-26-3': clanes,
+};
+
 import { getCollection } from 'astro:content';
 
 export const fecha = new Intl.DateTimeFormat('es', { dateStyle: 'long', timeZone: 'UTC' });

@@ -15,7 +15,7 @@ const secciones = [
   { id: 'seguridad', titulo: 'Seguridad y cambios' },
 ];
 ---
-<Legal titulo="Privacidad" icono="cofre" actualizado="3 de noviembre de 2026" minutos={5} secciones={secciones} descripcion="Qué datos guardamos cuando juegas o visitas la web, para qué y cómo puedes pedir que los borremos.">
+<Legal titulo="Privacidad" icono="cofre" actualizado="28 de diciembre de 2026" minutos={5} secciones={secciones} descripcion="Qué datos guardamos cuando juegas o visitas la web, para qué y cómo puedes pedir que los borremos.">
   <A n={1} id="quienes" titulo="Quiénes somos">
     <p class="destacado">AetdraMC es un servidor de Minecraft Java y aetdramc.live es su web oficial. Lo gestiona su equipo, encabezado por _Eonix.</p>
     <p>El equipo es responsable de los datos que se describen aquí. Puedes escribirnos en nuestro <a href={site.discord}>Discord</a> o desde la página de <a href="/contacto">contacto</a>.</p>
@@ -27,6 +27,7 @@ const secciones = [
         <tbody>
           <tr><td>En el servidor</td><td>Nick, identificador de Minecraft, dirección IP, progreso y estadísticas, mensajes del chat, comandos y acciones en el mundo.</td></tr>
           <tr><td>Cuentas no premium</td><td>Tu contraseña, guardada cifrada. Nadie del equipo puede leerla.</td></tr>
+          <tr><td>En la tienda</td><td>El nick de Minecraft y los productos seleccionados se envían a Tebex para preparar el pago. Tebex recoge los datos necesarios para procesarlo. La web conserva registros de transacción, estado, importe, moneda, fecha y nick para gestionar compras.</td></tr>
           <tr><td>En la web</td><td>Datos técnicos de la conexión, como la IP, que procesa el alojamiento para servir la página.</td></tr>
         </tbody>
       </table>
@@ -42,13 +43,14 @@ const secciones = [
     <p>No vendemos tus datos ni los usamos para publicidad.</p>
   </A>
   <A n={4} id="navegador" titulo="Cookies y tu navegador">
-    <p>Esta web no usa cookies propias ni guarda nada en tu navegador. Lo tienes todo en la <a href="/cookies">política de cookies</a>.</p>
+    <p>Esta web no usa cookies propias. Tebex puede usar cookies cuando accedes a su página de pago. Consulta la <a href="/cookies">política de cookies</a>.</p>
   </A>
   <A n={5} id="terceros" titulo="Servicios de terceros">
     <ul>
       <li><b>Cloudflare</b> aloja la web y la protege frente a ataques.</li>
       <li><b>mcsrvstat.us</b> nos da el estado del servidor. La web lo consulta cada 5 minutos y guarda durante 31 días cuántos jugadores había, sin nicks. La portada también lo consulta desde tu navegador, que le envía tu IP.</li>
       <li><b>nmsr.nickac.dev</b> genera las cabezas y las skins 3D de los jugadores en Estado y Tops. Tu navegador le pide cada imagen, así que recibe tu IP y el nick o la skin mostrada.</li>
+      <li><b>Tebex</b> gestiona el pago y trata los datos de compra según su <a href="https://checkout.tebex.io/privacy">política de privacidad</a>.</li>
       <li><b>Discord</b> tiene su propia política de privacidad si entras en nuestra comunidad.</li>
     </ul>
   </A>
