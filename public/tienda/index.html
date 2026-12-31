@@ -1,247 +1,894 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
-<meta charset="utf-8">
-<style>html,body{background:#100705;color:#fff6ea} main{background:#170905}</style>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AetdraMC · Tienda oficial</title>
-<link rel="icon" href="/favicon.png">
-<meta name="description" content="Rangos y productos de Skyblock de AetdraMC.">
-<style>
-@font-face{font-family:Nunito;src:url(/tienda/recursos/ba344451eab25b217a.woff2);font-weight:200 1000}
-@font-face{font-family:Lilita;src:url(/tienda/recursos/d2575d4fa3632580aa.woff2)}
-*{box-sizing:border-box}
-:root{--ink:#2e1912;--amber:#ffb627;--fire:#ff6a13;--cream:#fff6ea;--soft:#faf0e7;--line:#eccfc0;--rail:258px}
-body{background:var(--soft);margin:0;color:var(--ink);font:600 16px/1.45 Nunito,sans-serif}
-button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #4caedd;outline-offset:3px}
-h1,h2,h3,p{margin:0}h1,h2,h3,.display{font:400 1em/1.1 Lilita,sans-serif}
-aside{position:fixed;z-index:4;inset:0 auto 0 0;width:var(--rail);background:#1a0d09;color:var(--cream);display:flex;flex-direction:column;border-right:1px solid #4b2112;padding:20px 15px 16px;overflow:auto}
-.profile{display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border:1px solid #583020;background:#331b12;border-radius:13px}
-.profile img{width:42px;height:42px;object-fit:contain}.profile small{display:block;color:#d8b9a4;font-weight:800;font-size:12px}.profile b{font:15px Lilita}.profile strong{margin-left:auto;color:var(--amber)}
-aside h2{font:900 12px Nunito;letter-spacing:2px;color:#d4aa94;margin:28px 10px 12px}
-aside nav{display:grid;gap:7px}.cat{display:flex;align-items:center;gap:15px;padding:11px 15px;min-height:62px;text-align:left;font:19px Lilita;border-radius:10px;transition:background .15s}
-.cat img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 3px 2px #0005)}
-.cat:hover{background:#392013}.cat.active{background:#ff7828;color:#281005;box-shadow:0 4px #b43a0c}
-.cat.active img{filter:drop-shadow(0 2px 1px #8d2e0a66)}
-.ip{margin:auto 0 21px;padding:14px 12px;text-align:left;color:#f1c4a5;border-radius:9px;background:#2e170e}.ip small{display:block;font-size:12px}.ip b{font-size:16px;color:white}
-.basket{border-top:1px solid #4b281a;padding-top:18px;text-align:center}.basket p{font-size:14px;margin-bottom:12px}
-.primary{background:var(--fire);box-shadow:0 4px #c81e12;color:#250e04;padding:14px 20px;border-radius:8px;font:18px Lilita;text-align:center;display:inline-block}
-.primary:hover{filter:brightness(1.09)}.primary:active{transform:translateY(2px);box-shadow:0 2px #c81e12}
-.basket .primary{width:100%;background:var(--amber);box-shadow:0 4px #c5690b}
-main{margin-left:var(--rail);min-height:100vh}
-header{position:absolute;top:0;left:var(--rail);right:0;z-index:2;height:80px;display:flex;align-items:center;justify-content:space-between;color:white;padding:0 clamp(24px,5vw,86px);gap:16px}
-header nav,header .tools{display:flex;align-items:center;gap:30px}
-header a,header button{font:18px Lilita;letter-spacing:.4px}header nav a:hover,header nav button:hover{color:var(--amber)}
-header .tools a{border-radius:9px;background:#260f0977;padding:11px 16px}header .tools span{font-size:14px;font-weight:900}
-header .tools b{color:var(--amber)}header .tools{gap:16px}
-.cover{position:relative;background:linear-gradient(110deg,#42110b,#ac310d 65%,#651408);height:217px;overflow:hidden;color:var(--cream)}
-.cover:before{content:'';position:absolute;inset:0;background:url(/tienda/recursos/427617ce12d0dd2175.jpg) 34% 32%/cover;transform:scale(1.54);transform-origin:33% 25%;mix-blend-mode:soft-light;opacity:.82}
-.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#1b0807a6,transparent 40%,#4b13082e)}
-.home .cover{height:clamp(610px,86vh,820px);display:grid;place-items:center}
-.home .cover:after{background:linear-gradient(180deg,#230a05a6,#4515083b 34%,#4515075c 65%,#521707ba)}
-.home .intro{position:relative;z-index:1;text-align:center;padding:85px 20px 40px}
-.fox{display:block;width:clamp(230px,34vh,330px);margin:auto;filter:drop-shadow(0 18px 22px #34060080)}
-.intro h1{font-size:clamp(32px,3.7vw,54px);text-shadow:0 4px #55150b;margin:17px 0 10px}
-.intro p{font-size:19px;text-shadow:0 1px 3px #390f08}
-.intro .primary{margin-top:30px;padding:16px 34px;background:var(--amber);box-shadow:0 5px #c5690b;font-size:20px}
-.wrap{max-width:1190px;width:92%;margin:0 auto}
-.home .wrap{padding-top:44px}.home h2{font-size:32px;text-align:center}
-.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:28px 0 55px}
-.home-grid a{background:white;border:1px solid var(--line);border-radius:18px;text-align:center;padding:28px 16px;box-shadow:0 5px #f0d8cb}
-.home-grid a:hover{border-color:var(--fire)}.home-grid img{width:95px;height:95px;object-fit:contain}.home-grid h3{font-size:25px;margin:10px 0}
-.home-grid p{color:#845b4c}
-.section{position:relative;background:#fffdf9;border:1px solid #eed4c5;border-radius:22px;box-shadow:0 6px #eed5c6,0 16px 42px #7d471716;padding:48px 26px 30px;margin:-105px auto 48px}
-.section-title{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;gap:14px;background:var(--fire);box-shadow:0 5px #b64210,0 10px 20px #5c260c2b;padding:11px 28px;border-radius:14px;font:32px Lilita;color:white;white-space:nowrap;text-shadow:0 2px #993411}
-.section-title img{width:55px;height:55px;object-fit:contain;margin:-15px 0 -11px;filter:drop-shadow(0 4px 2px #64200655)}
-.mini{padding-top:90px;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.mini a{font:16px Lilita;color:white;padding:10px 17px;background:#2b120de0;border-radius:6px}.mini div{display:flex;gap:9px}
-.rank-head{text-align:center;margin:5px 0 15px}.rank-head h2{font-size:26px}.rank-head p{color:#805848;margin-top:7px}
-.rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end}
-.rank{--tone:#297ac9;position:relative;display:flex;flex-direction:column;min-width:0}
-.rank-art{height:153px;position:relative;z-index:1;display:flex;justify-content:center;align-items:end;pointer-events:none}
-.rank-art img{height:170px;max-width:100%;object-fit:contain;filter:drop-shadow(0 9px 5px #3513103d);transform:translateY(8px)}
-.rank-body{border:2px solid var(--tone);border-radius:16px;background:white;overflow:hidden;box-shadow:0 5px color-mix(in srgb,var(--tone),black 22%),0 14px 18px #35171115}
-.rank-title{padding:18px 12px 16px;background:var(--tone);display:grid;place-items:center;height:62px}
-.rank-title img{max-width:98%;width:185px;image-rendering:pixelated;object-fit:contain;max-height:38px}
-.rank-price{font:19px Lilita;color:var(--tone);padding:14px 10px;text-align:center}
-.rank ul{margin:0;list-style:none;padding:0}.rank li{min-height:48px;display:flex;align-items:center;gap:9px;padding:10px 14px;border-top:1px solid #e9ded8;font-size:15px;font-weight:750;line-height:1.25}
-.rank li:before{content:'✓';font-weight:1000;color:var(--tone);font-size:17px}.rank li:nth-child(odd){background:color-mix(in srgb,var(--tone) 7%,white)}
-.actions{display:flex;align-items:stretch;gap:10px;padding:15px}
-.actions a,.actions button{display:grid;place-items:center;min-height:43px;border-radius:8px;font:15px Lilita}
-.info{width:43px;flex-shrink:0;color:var(--tone,var(--fire));background:white;border:1px solid color-mix(in srgb,var(--tone,var(--fire)) 36%,white);box-shadow:0 3px #e6d5ce}
-.actions .buy{flex:1;color:white;background:var(--tone,#dc500b);box-shadow:0 3px color-mix(in srgb,var(--tone,#dc500b),black 25%);font-size:16px}
-.actions .buy:hover,.info:hover{filter:brightness(.94)}
-.mode{display:grid;grid-template-columns:225px minmax(0,1fr);gap:20px;align-items:start}
-.subnav{display:grid;gap:10px}.subnav a{display:flex;gap:12px;align-items:center;padding:13px 12px;border-radius:12px;background:#faede4;font:16px Lilita;min-height:62px}
-.subnav a img{object-fit:contain;width:35px;height:35px}.subnav a span{margin-left:auto;background:#fff;border-radius:16px;color:#864429;padding:3px 9px;font-size:14px}
-.subnav .active{background:#ef631d;color:white;box-shadow:0 4px #bf3a13}
-.subnav a:hover{outline:2px solid #f38a46}
-.list{background:#fbefe6;border-radius:16px;padding:22px}
-.list h2{font-size:24px;display:flex;align-items:center;gap:14px;margin-bottom:17px}.list h2:after{content:'';height:2px;flex:1;background:#f1d3c2}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.product{background:white;display:flex;align-items:center;justify-content:space-around;gap:14px;border:1px solid #efd4c5;border-radius:16px;padding:20px 13px;min-height:208px;box-shadow:0 4px #f2d7c8}
-.product img{width:43%;max-width:162px;height:137px;object-fit:contain;filter:drop-shadow(0 7px 7px #31210b29)}
-.pixel{image-rendering:pixelated}.product .data{flex:1;min-width:0}.product h3{font-size:22px}.price{font:23px Lilita;color:#cb460d;margin:15px 0}
-.product .actions{padding:0;gap:8px}.product .actions .buy{font-size:15px}
-.product .info{width:37px}.single{grid-column:1/-1;min-height:355px;padding:28px 7%}.single img{max-width:240px;height:250px}.single h3{font-size:34px}
-.detail{max-width:1060px}.detail-top{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:38px}
-.detail-art{background:#f9e6da;display:flex;justify-content:center;align-items:center;border-radius:16px;min-height:315px}
-.detail-art img{width:80%;height:295px;object-fit:contain;filter:drop-shadow(0 10px 8px #40241833)}
-.detail h1{font-size:clamp(32px,3vw,46px);color:var(--tone,#aa3c0d);margin:9px 0 15px}
-.detail small{font-size:13px;font-weight:900;letter-spacing:1px;color:#7e584a}
-.detail .price{font-size:28px;margin:22px 0}.detail .primary{width:min(100%,380px)}
-.benefits{margin-top:24px;background:#f9e9df;border:1px solid var(--line);padding:26px;border-radius:15px;display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:23px}
-.benefits h2{font-size:22px;margin-bottom:9px;color:#ac4015}.benefits ul{margin:0;padding-left:18px}.benefits li{margin-bottom:6px}
-footer{padding:20px 5% 35px;display:flex;justify-content:space-between;gap:20px;font-size:14px;color:#84574a}
-dialog{width:min(510px,92vw);border:1px solid var(--line);border-radius:18px;padding:28px;background:#fff8f0;color:var(--ink)}dialog::backdrop{background:#1f0c07a8}dialog h2{font-size:30px;margin-bottom:20px}dialog p{margin:12px 0}dialog input{padding:12px;border-radius:8px;border:1px solid #d7b9a7;width:100%;margin:8px 0 15px}dialog .close{position:absolute;right:20px;top:20px;font-size:24px;width:33px;height:33px}dialog li{margin-bottom:8px}dialog li button{float:right;color:#ac400b}
-.mobile{display:none}
-@media(max-width:1240px){:root{--rail:222px}.section{padding-inline:18px}.rank li{font-size:14px;padding:10px}.actions{padding:12px 9px;gap:6px}.mode{grid-template-columns:195px 1fr;gap:12px}.product{flex-direction:column;text-align:center}.product img{width:90%;height:116px}.product .data{width:100%}.product .price{font-size:19px}.product h3{font-size:19px}.list{padding:15px}.rank-art img{height:151px}.rank-art{height:137px}}
-@media(max-width:1000px){.rank-grid{grid-template-columns:repeat(2,1fr);row-gap:30px}.mode{display:block}.subnav{grid-template-columns:repeat(2,1fr);margin-bottom:20px}.detail-top{gap:20px}.benefits{grid-template-columns:1fr 1fr}.benefits>div:first-child{grid-column:1/-1}.home-grid{grid-template-columns:1fr}.mini div{gap:5px}.mini a{font-size:13px;padding:9px}}
-@media(max-width:780px){:root{--rail:0px}.mobile{display:inline-block}aside{width:255px;transform:translateX(-100%);transition:transform .2s}aside.open{transform:none;box-shadow:0 0 0 100vw #17070599}header{height:65px;padding:0 17px}header nav{gap:14px}header nav a,header nav button{font-size:16px}header .tools span,header .tools a,.hide{display:none}header .tools{gap:9px}.mobile.closemenu{margin-bottom:18px;text-align:right}.cover{height:217px}.home .cover{height:78vh;min-height:540px}.section{margin-top:-78px;padding:43px 14px 22px}.section-title{font-size:23px;padding:12px 18px}.section-title img{width:42px;height:42px}.mini{padding-top:75px}.mini a{font-size:12px}.detail-art{min-height:240px}.detail-art img{height:230px}.detail-top,.benefits{grid-template-columns:1fr}.detail .primary{width:100%}.rank-art img{height:155px}.rank-art{height:132px}.rank-grid{gap:22px 10px}.subnav a{font-size:15px;padding:10px;gap:8px}.subnav a img{width:28px;height:28px}.list{padding:12px}.products{gap:10px}.product{padding:15px 10px}.product .actions .buy{font-size:13px}.product .info{width:32px}.product h3{font-size:18px}.rank li{min-height:64px}.rank-price{font-size:17px}.rank-title{padding:15px 4px;height:55px}.actions .buy{font-size:14px}.info{width:35px}.intro p{font-size:16px}.home .intro{padding-top:70px}footer{flex-wrap:wrap}}
-@media(max-width:520px){.rank-grid,.products,.subnav{grid-template-columns:1fr}.rank-body{max-width:320px;margin:auto;width:100%}.rank li{min-height:48px}.rank-art{height:168px}.rank-art img{height:185px}.subnav a{min-height:45px}.product{flex-direction:row;text-align:left}.product img{width:38%;height:125px}.product .data{width:auto}.mini div a{max-width:105px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini a{font-size:12px}.intro h1{font-size:32px}.fox{width:220px}}
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AetdraMC · Tienda oficial</title>
+  <link rel="icon" href="/favicon.png" />
+  <style>
+    @font-face{font-family:Nunito;src:url(/tienda/recursos/ba344451eab25b217a.woff2);font-weight:200 1000}
+    @font-face{font-family:Lilita;src:url(/tienda/recursos/d2575d4fa3632580aa.woff2)}
+    *{box-sizing:border-box}
+    :root{
+      --ink:#2b1610;
+      --muted:#734b3c;
+      --bg:#fff5eb;
+      --panel:#ffffff;
+      --soft:#f9ebe0;
+      --line:#edd2c2;
+      --fire:#ff6a13;
+      --fire-dk:#b6390b;
+      --red:#b82214;
+      --dark:#1b0d09;
+      --gold:#ffb627;
+      --gold-dk:#c47408;
+      --green:#1fa45b;
+      --rail:268px;
+    }
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 80% 10%,#ffe3c855,transparent 38%),var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:hidden}
+    a,button,input{color:inherit;text-decoration:none;font:inherit}
+    button{border:0;background:none;padding:0;cursor:pointer}
+    h1,h2,h3,.display{font-family:Lilita,sans-serif;font-weight:400;margin:0}
+    button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
 
-/* Navegación compartida con el resto de AetdraMC */
-.site-header { position: sticky; top: 0; left: 0; width: 100%; height: auto; z-index: 20; display: block; padding: 0; background: #0c0605; border-bottom: 1px solid #3d1c11; }
-.site-bar { width: min(1100px, calc(100% - 32px)); margin: auto; min-height: 64px; display: flex; align-items: center; gap: 24px; }
-.site-brand { display: flex; align-items: center; gap: 10px; color: #fff6ea; text-decoration: none; font: 1.4rem Lilita; }
-.site-brand img { width: 46px; height: 46px; object-fit: contain; }
-.site-header .site-nav { display: flex; justify-content: flex-end; flex: 1; gap: 20px; }
-.site-header .site-nav a { color: #fff6ea; font: 1rem Lilita; padding: 14px 0 10px; border-bottom: 3px solid transparent; }
-.site-header .site-nav a:hover, .site-header .site-nav a[aria-current] { color: #ffb627; border-color: #ff6a13; }
-.site-menu, .category-toggle { display: none; }
-aside { top: 64px; }
-@media(max-width: 800px) {
-  .site-bar { flex-wrap: wrap; justify-content: space-between; gap: 0; padding: 8px 0; }
-  .site-menu, .category-toggle { display: inline-block; color: #fff6ea; border: 1px solid #79402d; background: #26130c; padding: 10px 14px; min-height: 44px; font: 1rem Lilita; }
-  .site-header .site-nav { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; padding-bottom: 8px; }
-  .site-header .site-nav[hidden] { display: none; }
-  .site-header .site-nav a { padding: 10px; }
-  .category-toggle { position: absolute; z-index: 3; top: 76px; left: 16px; margin: 0; }
-}
-@media(min-width: 781px) and (max-width: 800px) { aside { top: 64px; } .category-toggle { display: none; } }
-@media(max-width: 780px) { aside { z-index: 19; top: 64px; } .home .intro { padding-top: 70px; } }
-</style>
-<header class="site-header">
-  <div class="site-bar">
-    <a class="site-brand" href="/"><img src="/favicon.png" alt="">AETDRA</a>
-    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-nav">☰ Menú</button>
-    <nav class="site-nav" id="site-nav" aria-label="Principal" hidden>
-      <a href="/">INICIO</a><a href="/novedades">NOVEDADES</a><a href="/guias">GUÍAS</a><a href="/tops">TOPS</a><a href="/tienda/" aria-current="page">TIENDA</a><a href="/equipo">EQUIPO</a><a href="/estado">ESTADO</a>
+    /* Sidebar rail */
+    .rail{position:fixed;z-index:30;inset:0 auto 0 0;width:var(--rail);background:linear-gradient(180deg,#230f0a,#120805);color:#fff6ea;display:flex;flex-direction:column;padding:18px 14px;border-right:2px solid #4d2213;overflow-y:auto;transition:transform .25s ease}
+    .login-card{display:flex;align-items:center;gap:12px;background:#311810;border:1px solid #6b341e;border-radius:14px;padding:11px 12px;margin-bottom:18px;width:100%;text-align:left;transition:border-color .15s,background .15s}
+    .login-card:hover{border-color:var(--gold);background:#3d1f15}
+    .login-card img{width:42px;height:42px;border-radius:10px;background:#1a0c08;padding:4px;flex-shrink:0}
+    .login-card small{display:block;font-size:.7rem;color:#e0bda9;letter-spacing:.08em;font-weight:900}
+    .login-card b{display:block;font:1.02rem Lilita;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+    .rail-label{font-size:.72rem;font-weight:900;letter-spacing:.14em;color:#d6a78f;margin:4px 10px 8px;text-transform:uppercase}
+    .rail-nav{display:grid;gap:5px}
+    .rail-nav a{display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;font:1.04rem Lilita;color:#fff6ea;transition:background .15s,transform .15s}
+    .rail-nav a img{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 3px 3px #0006);transition:transform .15s}
+    .rail-nav a:hover{background:#3a1d13;transform:translateX(2px)}
+    .rail-nav a:hover img{transform:scale(1.1) rotate(-4deg)}
+    .rail-nav a.active{background:linear-gradient(135deg,#ff7d26,#f0550e);color:#fff;box-shadow:0 4px #9e2f08}
+    .rail-ip{margin-top:auto;background:#2f160e;border:1px solid #6b341e;border-radius:12px;padding:12px;text-align:left;width:100%;transition:border-color .15s}
+    .rail-ip:hover{border-color:var(--gold)}
+    .rail-ip small{display:block;font-size:.74rem;color:#e5bfa8;font-weight:800}
+    .rail-ip b{display:block;font:1.04rem Lilita;color:var(--gold);margin-top:2px}
+    .rail-ip span{display:block;font-size:.75rem;color:#ffdcc6;margin-top:2px}
+    .rail-cart{margin-top:12px;border-top:1px solid #472113;padding-top:12px;text-align:center}
+    .rail-cart p{margin:0 0 8px;font-size:.84rem;color:#e6c4b1;font-weight:800}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;font:1.02rem Lilita;padding:12px 18px;letter-spacing:.02em;transition:filter .12s,transform .1s,box-shadow .1s;user-select:none}
+    .btn:hover{filter:brightness(1.07);transform:translateY(-2px)}
+    .btn:active{transform:translateY(2px)}
+    .btn-gold{background:linear-gradient(180deg,#ffc845,#ffab19);color:#281004;box-shadow:0 4px var(--gold-dk)}
+    .btn-gold:active{box-shadow:0 1px var(--gold-dk)}
+    .btn-fire{background:linear-gradient(180deg,#ff8028,#f1550e);color:#fff;box-shadow:0 4px var(--fire-dk)}
+    .btn-fire:active{box-shadow:0 1px var(--fire-dk)}
+    .btn-dark{background:#2d140c;color:#fff;border:1px solid #6f351e;box-shadow:0 4px #140804}
+    .rail-cart .btn{width:100%}
+
+    /* Main */
+    .main{margin-left:var(--rail);min-height:100vh}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(28,12,8,.92);backdrop-filter:blur(12px);color:#fff6ea;border-bottom:2px solid var(--fire)}
+    .topbar-in{max-width:1180px;margin:auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .topbar-left{display:flex;align-items:center;gap:16px}
+    .menu-btn{display:none;background:#3b1a10;border:1px solid #753720;color:#fff;border-radius:10px;padding:7px 12px;font:.95rem Lilita}
+    .topbar-nav{display:flex;gap:20px;font:1rem Lilita;text-transform:uppercase}
+    .topbar-nav a:hover{color:var(--gold)}
+    .topbar-right{display:flex;align-items:center;gap:10px}
+    .pill-chip{background:#3b1a10;border:1px solid #753720;color:#ffdca8;padding:7px 13px;border-radius:10px;font:.86rem Nunito;font-weight:800;white-space:nowrap}
+    .cart-pill{background:var(--gold);color:#2a1004;padding:8px 14px;border-radius:10px;font:.96rem Lilita;box-shadow:0 3px var(--gold-dk);display:inline-flex;align-items:center;gap:7px}
+    .cart-count{background:#b82214;color:#fff;border-radius:999px;padding:1px 7px;font:.8rem Nunito;font-weight:900}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#3d0c06,#b92b10 55%,#4f1108);color:#fff;border-bottom:4px solid var(--gold)}
+    .hero::before{content:'';position:absolute;inset:0;background:url(/tienda/recursos/427617ce12d0dd2175.jpg) center/cover;mix-blend-mode:soft-light;opacity:.72}
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,4,.45),rgba(30,8,5,.2) 48%,rgba(36,9,5,.82))}
+    #sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+    .hero-in{position:relative;z-index:2;max-width:1060px;margin:auto;padding:44px 24px 72px;text-align:center}
+    .hero-logo{width:min(275px,58vw);height:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 18px 26px #00000099);animation:float 5.5s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-8px)}}
+    .hero h1{font-size:clamp(2.3rem,4.6vw,3.75rem);text-shadow:0 5px #450d06;margin-bottom:8px;letter-spacing:.01em}
+    .hero h1 span{color:var(--gold)}
+    .hero p{font-size:1.12rem;color:#ffeadb;max-width:56ch;margin:0 auto 22px;text-shadow:0 2px 4px #0006}
+    .hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:20px}
+    .promo-strip{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;background:rgba(24,9,5,.9);border:2px solid var(--gold);border-radius:14px;padding:10px 20px;font-weight:800;font-size:.94rem}
+    .promo-strip b{color:var(--gold);font:1rem Lilita;letter-spacing:.04em}
+
+    /* Section container with floating pill header */
+    .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+    .sec{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:26px;box-shadow:0 8px #edd2c1,0 20px 38px rgba(80,28,12,.09);padding:58px 26px 32px;margin:60px auto 0;scroll-margin-top:92px}
+    .sec.hero-overlap{margin-top:-38px;z-index:3}
+    .sec-pill{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;background:var(--pill,var(--fire));color:#fff;padding:11px 30px;border-radius:18px;font:clamp(1.35rem,2.4vw,1.95rem) Lilita;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px rgba(0,0,0,.22);text-shadow:0 2px rgba(0,0,0,.25)}
+    .sec-pill img{width:56px;height:56px;object-fit:contain;margin:-20px 0 -14px;filter:drop-shadow(0 5px 4px #0006)}
+    .sec-sub{text-align:center;color:var(--muted);margin:-10px auto 22px;max-width:62ch;font-size:1rem}
+
+    /* Sub-tabs */
+    .subtabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:6px;width:fit-content;margin:0 auto 26px}
+    .subtab{padding:10px 20px;border-radius:12px;font:1rem Lilita;color:var(--muted);transition:background .15s,color .15s,transform .12s}
+    .subtab:hover{color:var(--ink)}
+    .subtab.active{background:linear-gradient(180deg,#ff8028,#f1550e);color:#fff;box-shadow:0 3px var(--fire-dk)}
+
+    /* Ranks — single row rising staircase (escalera) */
+    .rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;padding-top:18px}
+    .rank-card:nth-child(1) .rank-perks{min-height:175px}
+    .rank-card:nth-child(2) .rank-perks{min-height:212px}
+    .rank-card:nth-child(3) .rank-perks{min-height:250px}
+    .rank-card:nth-child(4) .rank-perks{min-height:288px}
+    .rank-crown{position:absolute;top:-22px;left:50%;transform:translateX(-50%);z-index:6;background:linear-gradient(135deg,#ffb627,#f0550e);color:#2b0e04;font:.82rem Lilita;padding:6px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 12px rgba(240,85,14,.42),0 2px #8a2806;letter-spacing:.05em;border:2px solid #fff}
+    .rank-card.popular .rank-body{box-shadow:0 8px #b52c70,0 0 0 4px rgba(255,77,141,.28),0 18px 34px rgba(181,44,112,.22)}
+    .rank-card.featured .rank-body{box-shadow:0 8px #531aa8,0 0 0 4px rgba(255,182,39,.4),0 18px 34px rgba(118,41,223,.24)}
+    /* Buyers strip (like NauticMC) */
+    .buyers-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:stretch}
+    .top-donor{background:linear-gradient(155deg,#fff4cc,#ffd466);border:3px solid #d98212;border-radius:20px;padding:18px;text-align:center;box-shadow:0 6px #b56509;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .top-donor .tag{background:#b82214;color:#fff;font:.74rem Lilita;padding:4px 12px;border-radius:999px;margin-bottom:8px;letter-spacing:.05em}
+    .top-donor img{width:64px;height:118px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(80,35,0,.3));margin-bottom:6px}
+    .top-donor b{font:1.25rem Lilita;color:#3d1804}
+    .top-donor small{color:#7a3e08;font-weight:800;font-size:.82rem}
+    .recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:center}
+    .buyer{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;transition:transform .15s,border-color .15s}
+    .buyer:hover{transform:translateY(-3px);border-color:var(--fire)}
+    .buyer img{width:46px;height:46px;border-radius:8px;image-rendering:pixelated;box-shadow:0 4px 8px rgba(0,0,0,.18);margin-bottom:6px}
+    .buyer b{display:block;font:.92rem Lilita;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .buyer span{display:block;font:.76rem Nunito;font-weight:800;color:var(--muted)}
+    /* Payment strip */
+    .pay-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;padding-top:18px;border-top:2px dashed var(--line)}
+    .pay-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 14px;font:.86rem Nunito;font-weight:900;color:#4a261a;box-shadow:0 3px #f0d7c7}
+    /* Nick live skin preview */
+    .skin-preview{display:flex;align-items:center;gap:16px;background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+    .skin-preview img{width:68px;height:68px;border-radius:12px;image-rendering:pixelated;background:#fff;border:2px solid var(--line);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+    .skin-preview b{display:block;font:1.1rem Lilita;color:var(--ink)}
+    .skin-preview span{display:block;font-size:.84rem;color:var(--muted);font-weight:800}
+    /* Parent / tutor & before-buying cards (like NauticMC) */
+    .parent-card{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+    .parent-art{background:linear-gradient(145deg,#ff7d26,#c42812);border-radius:20px;padding:18px;text-align:center;box-shadow:0 7px #8f1d0d;position:relative;overflow:visible}
+    .parent-art img{height:210px;max-width:100%;object-fit:contain;margin:-28px auto -6px;display:block;filter:drop-shadow(0 14px 12px rgba(40,10,4,.35))}
+    .parent-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .notice-card{background:linear-gradient(135deg,#2a1009,#6e1e0e 58%,#330f08);color:#fff6ea;border:2px solid #d95d1e;border-radius:22px;padding:26px 28px;margin-top:46px;box-shadow:0 8px #180905}
+    .notice-card h2{font-size:1.55rem;color:var(--gold);margin-bottom:8px}
+    .notice-card p{margin:0 0 12px;color:#fce4d4;font-size:.95rem}
+    .notice-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .notice-link{background:rgba(255,255,255,.12);border:1px solid rgba(255,205,150,.35);color:#fff;padding:8px 14px;border-radius:10px;font:.88rem Lilita;letter-spacing:.03em;transition:background .15s}
+    .notice-link:hover{background:rgba(255,182,39,.25)}
+    @media(max-width:960px){
+      .buyers-wrap,.parent-card{grid-template-columns:1fr}
+      .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .parent-art img{margin:0 auto;height:180px}
+    }
+    .rank-scope{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:999px;font:.74rem Nunito;font-weight:900;background:color-mix(in srgb,var(--tone) 12%,#fff);color:var(--tone)}
+    .rank-buy{position:relative;overflow:hidden}
+    .rank-buy::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);transition:transform .5s ease}
+    .rank-buy:hover::after{transform:translateX(120%)}
+    .meta-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+    .meta-tag{display:inline-flex;align-items:center;gap:4px;font:.72rem Nunito;font-weight:900;padding:3px 8px;border-radius:999px;background:#ffeede;color:#9b390c;border:1px solid #f2c9ae}
+    .meta-tag.ok{background:#e4f7ec;color:#147a43;border-color:#b5e6ca}
+    .meta-tag.be{background:#fff3d1;color:#8c5404;border-color:#f0cf80}
+    .ic{width:16px;height:16px;vertical-align:-3px;flex-shrink:0}
+    .hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+    .hero-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,245,232,.14);border:1px solid rgba(255,220,175,.35);backdrop-filter:blur(6px);color:#fff6ea;padding:6px 12px;border-radius:999px;font:.82rem Nunito;font-weight:800}
+    .rank-card{--tone:#342780;position:relative;display:flex;flex-direction:column;transition:transform .2s ease}
+    .rank-card:hover{transform:translateY(-6px)}
+    .discount-tag{position:absolute;top:12px;right:12px;z-index:4;background:#ffb627;color:#3d1504;font:.78rem Lilita;padding:4px 9px;border-radius:999px;box-shadow:0 3px rgba(0,0,0,.22);transform:rotate(6deg)}
+    .rank-fig{height:186px;display:flex;align-items:end;justify-content:center;position:relative;z-index:2;pointer-events:none;margin-bottom:-20px}
+    .rank-fig img{height:204px;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(30,10,6,.36));transition:transform .25s ease}
+    .rank-card:hover .rank-fig img{transform:scale(1.06) translateY(-4px)}
+    .rank-body{background:#fff;border:3px solid var(--tone);border-radius:20px;overflow:hidden;box-shadow:0 7px color-mix(in srgb,var(--tone),#000 24%);display:flex;flex-direction:column;height:100%}
+    .rank-head{background:var(--tone);padding:22px 10px 14px;display:grid;place-items:center}
+    .rank-head img{max-width:94%;height:38px;object-fit:contain;image-rendering:pixelated}
+    .rank-price{text-align:center;padding:14px 10px 10px}
+    .rank-price s{color:#b9412f;font:.95rem Nunito;font-weight:800;margin-right:6px}
+    .rank-price b{display:block;font:1.72rem Lilita;color:var(--tone);line-height:1.1}
+    .rank-price small{display:block;color:var(--muted);font-size:.82rem;font-weight:800;margin-top:3px}
+    .rank-perks{list-style:none;margin:0;padding:0}
+    .rank-perks li{display:flex;align-items:center;gap:8px;padding:9px 13px;border-top:1px solid #f0e2d8;font-size:.89rem;font-weight:750;line-height:1.25}
+    .rank-perks li::before{content:'✓';color:var(--tone);font-weight:900;font-size:1rem}
+    .rank-perks li:nth-child(odd){background:color-mix(in srgb,var(--tone) 7%,#fff)}
+    .rank-actions{display:flex;gap:8px;padding:12px;margin-top:auto}
+    .rank-info{width:44px;flex-shrink:0;border:2px solid color-mix(in srgb,var(--tone) 38%,#fff);border-radius:11px;display:grid;place-items:center;font:1.15rem Lilita;color:var(--tone);background:#fff;transition:background .15s}
+    .rank-info:hover{background:color-mix(in srgb,var(--tone) 10%,#fff)}
+    .rank-buy{flex:1;background:var(--tone);color:#fff;border-radius:11px;padding:11px 10px;font:1.02rem Lilita;text-align:center;box-shadow:0 4px color-mix(in srgb,var(--tone),#000 28%);transition:filter .12s,transform .1s}
+    .rank-buy:hover{filter:brightness(1.08)}
+    .rank-buy:active{transform:translateY(2px)}
+
+    /* Featured KING */
+    .king-card{position:relative;background:linear-gradient(125deg,#fff6da,#ffe298 56%,#ffc959);border:3px solid #d98212;border-radius:22px;padding:26px;display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:center;box-shadow:0 8px #b56509;overflow:hidden}
+    .king-ribbon{position:absolute;top:18px;right:-38px;background:#c82112;color:#fff;font:.82rem Lilita;padding:6px 48px;transform:rotate(32deg);letter-spacing:.06em;box-shadow:0 3px rgba(0,0,0,.22)}
+    .king-fig{text-align:center}
+    .king-fig img{height:245px;max-width:100%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(90,42,0,.38));transition:transform .25s}
+    .king-card:hover .king-fig img{transform:scale(1.04)}
+    .king-badge{max-width:195px;height:44px;object-fit:contain;image-rendering:pixelated;margin-bottom:8px}
+    .king-perks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin:14px 0 18px;padding:0;list-style:none}
+    .king-perks li{font-weight:800;font-size:.95rem;color:#3d1d05}
+    .king-perks li::before{content:'★ ';color:#c96706}
+    .king-durs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:16px}
+    .king-dur{background:#fff;border:2px solid #d98212;border-radius:12px;padding:9px 14px;font:.95rem Lilita;color:#4a2204;transition:background .15s,color .15s}
+    .king-dur.active{background:#b8380b;border-color:#8a2606;color:#fff;box-shadow:0 3px #6b1d04}
+    .king-buy-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+    .king-price-big{font:2rem Lilita;color:#7a2e04}
+
+    /* Coins */
+    .coins-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .coin-card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px 18px;text-align:center;box-shadow:0 6px #f0d7c7;display:flex;flex-direction:column;position:relative;transition:transform .2s,border-color .2s}
+    .coin-card:hover{transform:translateY(-4px);border-color:var(--fire)}
+    .coin-card.best{border:3px solid #d98212;background:linear-gradient(180deg,#fff9ea,#fff);box-shadow:0 7px #d98212}
+    .best-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#e0780c,#b83a08);color:#fff;font:.8rem Lilita;padding:4px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 3px rgba(0,0,0,.18)}
+    .coin-card img{height:130px;object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 10px 8px #0002)}
+    .coin-card h3{font-size:1.6rem}
+    .coin-card .price{font:1.55rem Lilita;color:var(--fire);margin:4px 0 8px}
+    .coin-card p{margin:0 0 16px;color:var(--muted);font-size:.92rem}
+    .coin-card .btn{margin-top:auto;width:100%}
+
+    /* Split Skyblock catalog */
+    .mode-split{display:grid;grid-template-columns:238px minmax(0,1fr);gap:22px;align-items:start}
+    .mode-tabs{display:grid;gap:9px}
+    .mode-tab{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--soft);font:1.05rem Lilita;color:var(--ink);width:100%;text-align:left;transition:background .15s,transform .15s}
+    .mode-tab img{width:40px;height:40px;object-fit:contain}
+    .mode-tab span{margin-left:auto;background:#fff;color:var(--fire);border-radius:999px;padding:2px 9px;font-size:.82rem}
+    .mode-tab:hover{transform:translateX(2px)}
+    .mode-tab.active{background:linear-gradient(135deg,#ff7d26,#e84c0c);color:#fff;box-shadow:0 4px #a6340c}
+    .prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;animation:fadeUp .22s ease}
+    @keyframes fadeUp{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .prod{background:#fff8f2;border:2px solid var(--line);border-radius:18px;padding:18px;display:flex;align-items:center;gap:16px;transition:border-color .15s,transform .15s}
+    .prod:hover{border-color:var(--fire);transform:translateY(-2px)}
+    .prod img{width:112px;height:112px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 8px 8px #0003)}
+    .prod h3{font-size:1.3rem}
+    .prod .price{font:1.28rem Lilita;color:var(--fire);margin:3px 0}
+    .prod p{margin:0 0 10px;color:var(--muted);font-size:.88rem}
+    .prod .btn{padding:9px 15px;font-size:.94rem}
+
+    /* Info & Edition */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .ed-card{border-radius:18px;padding:22px;display:flex;align-items:center;gap:18px}
+    .ed-java{background:#fff;border:2px solid var(--line)}
+    .ed-be{background:linear-gradient(135deg,#fff3cc,#ffd873);border:2px solid #d98212}
+    .ed-card img{width:76px;height:76px;object-fit:contain;flex-shrink:0}
+    .ed-card h3{font-size:1.35rem;margin-bottom:4px}
+    .ed-card p{margin:0;font-size:.94rem}
+
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+    .step{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px 16px;text-align:center}
+    .step b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:999px;background:var(--fire);color:#fff;font:1.2rem Lilita;margin-bottom:8px;box-shadow:0 3px var(--fire-dk)}
+    .step h3{font-size:1.22rem;margin-bottom:4px}
+    .step p{margin:0;color:var(--muted);font-size:.9rem}
+
+    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .trust div{background:#fff;border:2px solid var(--line);border-radius:14px;padding:15px;text-align:center}
+    .trust b{display:block;font:1.05rem Lilita;color:var(--red)}
+    .trust span{font-size:.86rem;color:var(--muted)}
+
+    /* FAQ */
+    .faq{display:grid;gap:10px}
+    details{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:4px 18px;transition:border-color .15s}
+    details[open]{border-color:var(--fire);background:#fff9f4}
+    summary{cursor:pointer;padding:12px 0;font:1.1rem Lilita;list-style:none;display:flex;align-items:center;justify-content:space-between}
+    summary::after{content:'+';color:var(--fire);font-size:1.4rem}
+    details[open] summary::after{content:'−'}
+    details p{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+
+    /* Discord banner with pop-out art */
+    .discord-banner{margin:54px auto 52px;background:linear-gradient(125deg,#3b45b8,#5865f2 55%,#7c3aed);color:#fff;border-radius:24px;padding:28px 32px;display:grid;grid-template-columns:1fr auto 220px;align-items:center;gap:22px;box-shadow:0 9px #2e348a;position:relative;overflow:visible}
+    .discord-banner h2{font-size:clamp(1.65rem,3vw,2.25rem)}
+    .discord-banner p{margin:6px 0 0;color:#e7e9ff}
+    .discord-art{width:220px;height:180px;object-fit:contain;margin:-54px 0 -28px;filter:drop-shadow(0 14px 14px rgba(20,10,50,.4))}
+    .howto-art{width:190px;height:160px;object-fit:contain;display:block;margin:-26px auto 12px;filter:drop-shadow(0 12px 12px rgba(40,12,4,.22))}
+    @media(max-width:960px){.discord-banner{grid-template-columns:1fr;text-align:center;justify-items:center}.discord-art{margin:0;width:190px;height:160px}}
+
+    footer{background:#180b07;color:#e4c4b1;border-top:4px solid var(--fire);padding:34px 24px 26px}
+    .foot-in{max-width:1180px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+    .foot-brand{display:flex;align-items:center;gap:12px;color:#fff;font:1.35rem Lilita}
+    .foot-brand img{width:46px;height:46px}
+    .foot-links{display:flex;flex-wrap:wrap;gap:18px;font-weight:800}
+    .foot-links a:hover{color:var(--gold)}
+
+    /* Dialogs */
+    dialog{border:0;border-radius:22px;padding:0;max-width:860px;width:calc(100% - 28px);box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;color:var(--ink)}
+    dialog::backdrop{background:rgba(16,6,4,.72);backdrop-filter:blur(4px)}
+    .dlg-head{padding:18px 22px;background:var(--tone,#ff6a13);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .dlg-head h2{font-size:1.5rem}
+    .dlg-close{width:36px;height:36px;border-radius:10px;background:rgba(0,0,0,.22);color:#fff;font:1.3rem Lilita}
+    .dlg-body{padding:22px;background:#fff}
+    .kit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .kit-col{background:color-mix(in srgb,var(--tone,#ff6a13) 8%,#fff);border:1px solid color-mix(in srgb,var(--tone,#ff6a13) 26%,#fff);border-radius:14px;padding:16px}
+    .kit-col h3{color:var(--tone,#ff6a13);font-size:1.15rem;margin-bottom:8px}
+    .kit-col ul{margin:0;padding-left:18px;font-size:.9rem;display:grid;gap:6px}
+    .cart-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+    .cart-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--soft);border-radius:12px;padding:10px 14px;font-weight:800}
+    .cart-rm{color:#b82214;font:.88rem Lilita}
+    .nick-input{width:100%;padding:11px 14px;border:2px solid var(--line);border-radius:12px;font-weight:800;margin:6px 0 14px}
+
+    /* Toast */
+    .toast{position:fixed;bottom:22px;right:22px;z-index:60;background:#1d0d08;color:#fff;border:2px solid var(--gold);border-radius:14px;padding:12px 18px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.35);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s,transform .2s}
+    .toast.show{opacity:1;transform:none}
+
+    @media(max-width:1100px){
+      .king-card,.mode-split,.kit-grid{grid-template-columns:1fr}
+      .king-card{text-align:center}
+      .king-perks{grid-template-columns:1fr;text-align:left}
+      .king-durs,.king-buy-row{justify-content:center}
+      .prod-grid,.two-col{grid-template-columns:1fr}
+    }
+    @media(max-width:960px){
+      .rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .rank-card .rank-perks{min-height:0 !important}
+    }
+    @media(max-width:860px){
+      .rail{transform:translateX(-100%)}
+      .rail.open{transform:none;box-shadow:0 0 40px #0009}
+      .main{margin-left:0}
+      .menu-btn{display:inline-flex}
+      .topbar-nav,.pill-chip{display:none}
+      .coins-grid,.steps,.trust{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .rank-grid{grid-template-columns:1fr}
+      .prod{flex-direction:column;text-align:center}
+      .sec{padding:52px 16px 24px}
+    }
+  </style>
+</head>
+<body>
+  <aside class="rail" id="rail">
+    <button class="login-card" onclick="openNick()">
+      <img src="/favicon.png" alt="AetdraMC" />
+      <div>
+        <small>JUGADOR</small>
+        <b id="railNick">Invitado →</b>
+      </div>
+    </button>
+    <div class="rail-label">Categorías</div>
+    <nav class="rail-nav" id="railNav">
+      <a class="active" href="#rangos"><img src="/tienda/art/rangos.webp" alt="" />Rangos VIP</a>
+      <a href="#king"><img src="/tienda/art/king.webp" alt="" />Rango King</a>
+      <a href="#monedas"><img src="/tienda/art/monedas.webp" alt="" />Monedas</a>
+      <a href="#skyblock"><img src="/tienda/art/skyblock.webp" alt="" />Skyblock Extras</a>
+      <a href="#ediciones"><img src="/tienda/art/llaves.webp" alt="" />Java y Bedrock</a>
+      <a href="#comprar"><img src="/tienda/art/como-comprar.webp" alt="" />Cómo comprar</a>
+      <a href="#faq"><img src="/tienda/art/soporte.png" alt="" />Preguntas</a>
     </nav>
+    <button class="rail-ip" onclick="copyIp()">
+      <small id="ipLabel">Copiar IP del servidor</small>
+      <b>play.aetdramc.live</b>
+      <span>Java y Bedrock · Puerto 19132</span>
+    </button>
+    <div class="rail-cart">
+      <p id="railCartText">Tu carrito está vacío</p>
+      <button class="btn btn-gold" onclick="openCart()">VER CARRITO</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="topbar-left">
+          <button class="menu-btn" onclick="document.getElementById('rail').classList.toggle('open')">☰ Menú</button>
+          <nav class="topbar-nav">
+            <a href="/">Inicio</a>
+            <a href="/tienda/" style="color:var(--gold)">Tienda</a>
+            <a href="/guias">Guías</a>
+            <a href="/novedades">Novedades</a>
+            <a href="/estado">Estado</a>
+          </nav>
+        </div>
+        <div class="topbar-right">
+          <span class="pill-chip">Java y Bedrock · 19132</span>
+          <button class="cart-pill" onclick="openCart()">Carrito <span class="cart-count" id="cartCount">0</span></button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <canvas id="sparks" aria-hidden="true"></canvas>
+      <div class="hero-in">
+        <img class="hero-logo" src="/tienda/recursos/e68545bc44cdc7779b.webp" alt="Logo de AetdraMC" />
+        <h1>TIENDA OFICIAL DE <span>AETDRAMC</span></h1>
+        <p>Rangos VIP globales, rango exclusivo King para Skyblock, monedas premium, llaves, varitas de venta y skins exclusivas de la web.</p>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#rangos">VER RANGOS VIP →</a>
+          <a class="btn btn-dark" href="#skyblock">EXTRAS DE SKYBLOCK</a>
+        </div>
+        <div class="promo-strip">
+          <b><svg class="ic" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg> TIENDA OFICIAL SKYBLOCK &amp; NETWORK</b>
+          <span>Java y Bedrock · Entrega automática · Soporte en Discord</span>
+        </div>
+        <div class="hero-chips">
+          <span class="hero-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Permanentes o 30 días</span>
+          <span class="hero-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg> Ascensos por diferencia</span>
+          <span class="hero-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg> Java y Bedrock (19132)</span>
+          <span class="hero-chip"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M2 7h20v5H2zM12 22V7"/></svg> Kits semanales</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <!-- RANGOS VIP -->
+      <section id="rangos" class="sec hero-overlap">
+        <h2 class="sec-pill" style="--pill:var(--fire)"><img src="/tienda/art/rangos.webp" alt="" />RANGOS VIP</h2>
+        <p class="sec-sub">Rangos globales para toda la network. Elige tu modalidad de compra:</p>
+        <div class="subtabs" role="tablist" aria-label="Tipo de rango">
+          <button class="subtab active" data-mode="perm" onclick="setRankMode('perm')">Permanentes</button>
+          <button class="subtab" data-mode="temp" onclick="setRankMode('temp')">30 días (-50%)</button>
+          <button class="subtab" data-mode="up" onclick="setRankMode('up')">Ascensos</button>
+        </div>
+        <div class="rank-grid" id="rankGrid"></div>
+      </section>
+
+      <!-- RANGO KING -->
+      <section id="king" class="sec">
+        <h2 class="sec-pill" style="--pill:#d98212"><img src="/tienda/art/king.webp" alt="" />RANGO KING</h2>
+        <div class="king-card">
+          <span class="king-ribbon">SOLO SKYBLOCK</span>
+          <div class="king-fig"><img src="/tienda/rangos/king.png" alt="Rango King" /></div>
+          <div>
+            <img class="king-badge" src="/tienda/recursos/27d91c55629c41de04.png" alt="King" />
+            <p style="margin:0;color:#4f2406;font-weight:800">Rango exclusivo de Skyblock. Hereda las ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.</p>
+            <ul class="king-perks">
+              <li>Vuelo con /fly en Skyblock</li>
+              <li>Reparación con /repair y color de apodo</li>
+              <li>Hogares y warps ilimitados</li>
+              <li>Hasta 50 subastas sin espera</li>
+              <li>Kit King semanal (Netherita Prot. VII)</li>
+              <li>Mantiene tu VIP global fuera de Skyblock</li>
+            </ul>
+            <div class="king-durs" id="kingDurs">
+              <button class="king-dur active" data-k="0" onclick="setKingOpt(0)">Permanente</button>
+              <button class="king-dur" data-k="1" onclick="setKingOpt(1)">30 días (-50%)</button>
+              <button class="king-dur" data-k="2" onclick="setKingOpt(2)">Ascenso Aetdra → King</button>
+            </div>
+            <div class="king-buy-row">
+              <span class="king-price-big" id="kingPrice">29,99 USD</span>
+              <button class="btn btn-fire" id="kingAddBtn" onclick="addKing()">AÑADIR AL CARRITO</button>
+              <button class="btn btn-gold" onclick="openRankDetail(4)">VER KIT Y VENTAJAS</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONEDAS -->
+      <section id="monedas" class="sec">
+        <h2 class="sec-pill" style="--pill:#1d87c9"><img src="/tienda/art/monedas.webp" alt="" />MONEDAS SKYBLOCK</h2>
+        <p class="sec-sub">Saldo premium exclusivo de Skyblock. Consulta tu saldo con <b>/coins</b> y úsalo en <b>/coinshop</b>.</p>
+        <div class="coins-grid">
+          <article class="coin-card">
+            <img src="/tienda/monedas/250.png" alt="250 monedas" />
+            <h3>250 monedas</h3>
+            <div class="price">2,99 USD</div>
+            <p>Pase premium o 5 llaves de la Caja Solar.</p>
+            <button class="btn btn-fire" onclick="addItem('250 monedas Skyblock', 299)">AÑADIR</button>
+          </article>
+          <article class="coin-card">
+            <img src="/tienda/monedas/500.png" alt="500 monedas" />
+            <h3>500 monedas</h3>
+            <div class="price">4,99 USD</div>
+            <p>5 llaves Blaze o pase premium + 5 Solar.</p>
+            <button class="btn btn-fire" onclick="addItem('500 monedas Skyblock', 499)">AÑADIR</button>
+          </article>
+          <article class="coin-card best">
+            <span class="best-tag">MEJOR VALOR</span>
+            <img src="/tienda/monedas/1000.png" alt="1.000 monedas" />
+            <h3>1.000 monedas</h3>
+            <div class="price">8,99 USD</div>
+            <p>5 llaves Oceánica o 10 Blaze + 50 de sobra.</p>
+            <button class="btn btn-gold" onclick="addItem('1.000 monedas Skyblock', 899)">AÑADIR</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKYBLOCK EXTRAS INTERACTIVO -->
+      <section id="skyblock" class="sec">
+        <h2 class="sec-pill" style="--pill:#8d2bb8"><img src="/tienda/art/skyblock.webp" alt="" />SKYBLOCK · EXTRAS</h2>
+        <div class="mode-split">
+          <div class="mode-tabs" id="modeTabs">
+            <button class="mode-tab active" data-t="llaves" onclick="setExtraTab('llaves')"><img src="/tienda/art/llaves.webp" alt="" />Llaves ×5 <span>4</span></button>
+            <button class="mode-tab" data-t="pase" onclick="setExtraTab('pase')"><img src="/tienda/art/pase.webp" alt="" />Pase premium <span>1</span></button>
+            <button class="mode-tab" data-t="varitas" onclick="setExtraTab('varitas')"><img src="/tienda/art/varitas.webp" alt="" />Varitas ×3 <span>3</span></button>
+            <button class="mode-tab" data-t="skins" onclick="setExtraTab('skins')"><img src="/tienda/skins/floral.png" alt="" />Skins web <span>2</span></button>
+          </div>
+          <div class="prod-grid" id="extraGrid"></div>
+        </div>
+      </section>
+
+      <!-- EDICIONES -->
+      <section id="ediciones" class="sec" style="padding-top:34px">
+        <div class="two-col">
+          <div class="ed-card ed-java">
+            <img src="/favicon.png" alt="Java" />
+            <div>
+              <h3>Minecraft Java</h3>
+              <p>Entra en <b>play.aetdramc.live</b>. Usa tu nick exacto de Java al comprar.</p>
+            </div>
+          </div>
+          <div class="ed-card ed-be">
+            <img src="/tienda/monedas/500.png" alt="Bedrock" />
+            <div>
+              <h3>Minecraft Bedrock</h3>
+              <p>IP: <b>play.aetdramc.live</b> · Puerto: <b>19132</b>. Usa tu nick con punto inicial al comprar (ej.: <code>.Space121</code>).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMUNIDAD / COMPRAS RECIENTES (sin datos falsos) -->
+      <section id="comunidad" class="sec">
+        <h2 class="sec-pill" style="--pill:#e0860e"><img src="/tienda/art/monedas.webp" alt="" />COMUNIDAD</h2>
+        <div style="text-align:center;padding:18px 14px;background:var(--soft);border:2px dashed var(--line);border-radius:18px">
+          <p style="margin:0 0 6px;font:1.25rem Lilita;color:var(--ink)">Próximamente: Top Donador y compras recientes</p>
+          <p style="margin:0;color:var(--muted);font-size:.95rem">Aquí aparecerán únicamente los jugadores reales que apoyen a AetdraMC junto con su skin de Minecraft.</p>
+        </div>
+      </section>
+
+      <!-- CÓMO COMPRAR -->
+      <section id="comprar" class="sec">
+        <h2 class="sec-pill" style="--pill:#2868b8">¿CÓMO COMPRAR?</h2>
+        <img class="howto-art" src="/tienda/art/como-comprar.webp" alt="Aventurero y zorro abriendo cofre del tesoro" />
+        <div class="steps">
+          <div class="step"><b>1</b><h3>Elige tu paquete</h3><p>Rangos, monedas, llaves, pase, varitas o skins.</p></div>
+          <div class="step"><b>2</b><h3>Indica tu nick</h3><p>Escribe tu nombre exacto de Java o Bedrock (con punto).</p></div>
+          <div class="step"><b>3</b><h3>Recibe en el juego</h3><p>Las llaves y varitas requieren estar conectado en Skyblock.</p></div>
+        </div>
+        <div class="trust">
+          <div><b>Permanente o 30 días</b><span>Sin renovación automática</span></div>
+          <div><b>Ascensos justos</b><span>Pagas solo la diferencia</span></div>
+          <div><b>Pagos con Tebex</b><span>Checkout seguro HTTPS</span></div>
+          <div><b>Soporte en Discord</b><span>Atención del equipo</span></div>
+        </div>
+        <div class="pay-strip" aria-label="Métodos de pago soportados">
+          <span class="pay-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Visa</span>
+          <span class="pay-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Mastercard</span>
+          <span class="pay-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 19l1.5-10h5a3 3 0 0 1 0 6H9"/></svg> PayPal</span>
+          <span class="pay-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/></svg> Google Pay</span>
+          <span class="pay-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M11 18h2"/></svg> Apple Pay</span>
+          <span class="pay-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Pago seguro</span>
+          <span class="pay-pill"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> +50 métodos locales</span>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="sec">
+        <h2 class="sec-pill" style="--pill:#1fa45b">PREGUNTAS FRECUENTES</h2>
+        <div class="faq">
+          <details open><summary>¿Qué pasa si compro un rango superior teniendo ya uno anterior?</summary><p>Solo pagas la diferencia en la pestaña <b>Ascensos</b> (requiere tener el rango permanente anterior). Al entregarse, se actualiza únicamente tu rango VIP global y se conservan tus permisos individuales y beneficios temporales.</p></details>
+          <details><summary>¿Cómo funciona King si ya tengo un rango global?</summary><p><b>King</b> es exclusivo de Skyblock. En esa modalidad disfrutas de todas sus ventajas (y heredas las de Aetdra), mientras que en el resto de la network conservas tu rango global anterior.</p></details>
+          <details><summary>¿Las monedas de Skyblock sirven en otras modalidades?</summary><p>No. Son exclusivas de Skyblock y no se transfieren entre servidores. Puedes consultar tu saldo con <code>/coins</code> y canjearlo en <code>/coinshop</code>.</p></details>
+          <details><summary>¿Puedo comprar si juego desde Bedrock o estoy desconectado?</summary><p>Sí. Para <b>Bedrock</b>, escribe tu nombre exacto con el punto inicial tal como aparece dentro del servidor (ej.: <code>.Space121</code>). Las monedas pueden recibirse aunque estés desconectado si ya entraste al menos una vez a Skyblock; en cambio, las <b>llaves</b> y <b>varitas</b> son ítems físicos y requieren estar conectado con espacio libre en el inventario.</p></details>
+          <details><summary>¿Qué métodos de pago estarán disponibles y cuánto tarda la entrega?</summary><p>Los pagos se procesarán de forma segura mediante tarjetas Visa/Mastercard, PayPal, Google Pay, Apple Pay y más de 50 métodos locales según tu país. Una vez confirmado el pago, la entrega automática se procesa en pocos minutos; si necesitas ayuda, abre un ticket en nuestro Discord con tu comprobante.</p></details>
+        </div>
+      </section>
+
+      <!-- ¿ERES PADRE O TUTOR? -->
+      <section id="padres" class="sec">
+        <h2 class="sec-pill" style="--pill:#c42812">¿ERES PADRE O TUTOR?</h2>
+        <div class="parent-card">
+          <div>
+            <p style="margin:0 0 10px;color:var(--ink);font-weight:800">AetdraMC es un servidor independiente de Minecraft moderado por nuestro equipo. No estamos afiliados ni respaldados por Mojang AB ni Microsoft.</p>
+            <p style="margin:0 0 10px;color:var(--muted);font-size:.95rem">Todas las compras de la tienda son <b>bienes digitales voluntarios</b> dentro del juego (rangos, monedas virtuales, cosméticos y extras). Recomendamos que cualquier menor cuente con la autorización de un adulto antes de realizar un pago.</p>
+            <p style="margin:0;color:var(--muted);font-size:.95rem">Si tienes dudas sobre un cargo, reembolso o la seguridad de la cuenta de tu hijo/a, puedes escribirnos directamente y te atenderemos con prioridad.</p>
+            <div class="parent-btns">
+              <a class="btn btn-fire" href="https://discord.aetdramc.live/">¿DUDAS? DISCORD</a>
+              <a class="btn btn-dark" href="/contacto">FORMULARIO DE CONTACTO</a>
+            </div>
+          </div>
+          <div class="parent-art">
+            <img src="/tienda/art/soporte.png" alt="Equipo de soporte AetdraMC con zorro" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ANTES DE COMPRAR -->
+      <section class="notice-card" aria-label="Aviso importante antes de comprar">
+        <h2><svg class="ic" style="width:22px;height:22px;vertical-align:-4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg> ANTES DE COMPRAR</h2>
+        <p>Verifica siempre tu <b>nick exacto</b> antes de pagar (si juegas en Bedrock, recuerda incluir el punto inicial, ej.: <code>.Space121</code>). Los pagos digitales procesados en la tienda son finales; los contracargos no autorizados pueden ocasionar la suspensión de la cuenta en el servidor.</p>
+        <p>La entrega automática suele tardar entre pocos minutos y 20 minutos tras la confirmación. Recuerda estar <b>conectado en Skyblock</b> con espacio libre en el inventario para productos físicos (llaves y varitas).</p>
+        <div class="notice-links">
+          <a class="notice-link" href="/terminos">TÉRMINOS Y CONDICIONES</a>
+          <a class="notice-link" href="/privacidad">POLÍTICA DE PRIVACIDAD</a>
+          <a class="notice-link" href="/cookies">COOKIES</a>
+          <a class="notice-link" href="/reglamento">REGLAMENTO</a>
+        </div>
+      </section>
+
+      <div class="discord-banner">
+        <div>
+          <h2>¿DUDAS CON UNA COMPRA O ASCENSO?</h2>
+          <p>Únete al Discord oficial de AetdraMC para recibir ayuda directa del equipo.</p>
+        </div>
+        <a class="btn btn-gold" href="https://discord.aetdramc.live/">ENTRAR A DISCORD</a>
+        <img class="discord-art" src="/tienda/art/comunidad.webp" alt="Comunidad AetdraMC con zorro" />
+      </div>
+    </div>
+
+    <footer>
+      <div class="foot-in">
+        <div class="foot-brand"><img src="/favicon.png" alt="AetdraMC" />AetdraMC</div>
+        <div class="foot-links">
+          <a href="/">Inicio</a>
+          <a href="/tienda/">Tienda actual</a>
+          <a href="/terminos">Términos</a>
+          <a href="/privacidad">Privacidad</a>
+          <a href="/cookies">Cookies</a>
+        </div>
+        <span>© 2026 AetdraMC · No afiliados a Mojang AB ni Microsoft</span>
+      </div>
+    </footer>
   </div>
-</header>
-<aside><button class="mobile closemenu" onclick="toggleMenu()">Cerrar ×</button>
 
-<h2>CATEGORÍAS</h2><nav id="categories"></nav>
-<button class="ip" onclick="copyIp()"><small id="ipLabel">Copiar IP del servidor</small><b>play.aetdramc.live</b></button>
+  <!-- Rank detail dialog -->
+  <dialog id="detailDlg">
+    <div class="dlg-head" id="detailHead">
+      <h2 id="detailTitle">Rango</h2>
+      <button class="dlg-close" onclick="detailDlg.close()">×</button>
+    </div>
+    <div class="dlg-body" id="detailBody"></div>
+  </dialog>
 
-</aside>
-<main><button class="category-toggle" type="button" onclick="toggleMenu()" aria-controls="categories" aria-label="Abrir categorías">☰ Categorías</button>
-<div id="content"></div>
-<footer><span>AetdraMC · Minecraft Java y Bedrock (19132)</span><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a><a href="https://discord.aetdramc.live/">Soporte en Discord ↗</a><span>Pagos mediante Tebex cuando estén habilitados.</span></footer>
-</main>
-<dialog id="dialog"><button class="close" onclick="dialog.close()" aria-label="Cerrar">×</button><h2 id="dialogTitle"></h2><div id="body"></div></dialog>
-<script>
-const assets={"fox.webp": "/tienda/recursos/e68545bc44cdc7779b.webp", "mark.webp": "/tienda/recursos/4a08b50d547b464684.webp", "lilita.woff2": "/tienda/recursos/d2575d4fa3632580aa.woff2", "nunito.woff2": "/tienda/recursos/ba344451eab25b217a.woff2", "1000.png": "/tienda/recursos/4389584e1e0c08e954.png", "2500.png": "/tienda/recursos/8da9872f40887bf9e0.png", "5500.png": "/tienda/recursos/0c1e9fb01c7ab27c8f.png", "12000.png": "/tienda/recursos/6a4dfe22fec717b94a.png", "1coin.png": "/tienda/monedas/250.png", "2coin.png": "/tienda/monedas/500.png", "3coin.png": "/tienda/monedas/1000.png", "battlepass.png": "/tienda/pase/premium.png", "sunshine_crate.png": "/tienda/llaves/sunshine.png", "blaze_crate.png": "/tienda/llaves/blaze.png", "oceanic_crate.png": "/tienda/llaves/oceanic.png", "amethyst_crate.png": "/tienda/llaves/amethyst.png", "floral.png": "/tienda/skins/floral.png", "allay.png": "/tienda/skins/allay.png", "tier1.png": "/tienda/varitas/varita-i.png", "tier2.png": "/tienda/varitas/varita-ii.png", "tier3.png": "/tienda/varitas/varita-iii.png", "new/scene.jpg": "/tienda/recursos/427617ce12d0dd2175.jpg", "new/hero0.png": "/tienda/rangos/revenant.png", "new/badge0.png": "/tienda/recursos/01a71cf7c12093ff1a.png", "new/hero1.png": "/tienda/rangos/eternal.png", "new/badge1.png": "/tienda/recursos/43fbcae49a405d41df.png", "new/hero2.png": "/tienda/rangos/wyvern.png", "new/badge2.png": "/tienda/recursos/15001d2c7b899cfc21.png", "new/hero3.png": "/tienda/rangos/aetdra.png", "new/badge3.png": "/tienda/recursos/5b1f98bf3b4db30f33.png", "new/hero4.png": "/tienda/rangos/king.png", "new/badge4.png": "/tienda/recursos/27d91c55629c41de04.png"}
-const home=[['rangos','Rangos VIP','new/hero0.png','Cuatro rangos para toda la network'],['skyblock','Skyblock','battlepass.png','Rango exclusivo, monedas y extras']]
-const order=['king','monedas','pase','llaves','skins','varitas']
-const ranks=['Revenant','Eternal','Wyvern','Aetdra','King']
-const tones=['#342780','#a4a5b7','#b52c70','#7629df','#da8c43']
-const perks=[
-  ['Regreso con /back, /craft, /nick y /hat','5 hogares · 4 warps · 10 subastas','Perm. 4,99 USD · 30 días 2,49 USD'],
-  ['Añade /ec, /trash, /near y /recipe','10 hogares · 8 warps · 15 subastas','Perm. 9,99 USD · 30 días 4,99 USD · Asc. +5 USD'],
-  ['Añade /feed, /ptime y /pweather','20 hogares · 12 warps · 20 subastas','Perm. 14,99 USD · 30 días 7,49 USD · Asc. +5 USD'],
-  ['Añade /heal y /renamehome','Hogares ilim. · 15 warps · 30 subastas','Perm. 24,99 USD · 30 días 12,49 USD · Asc. +10 USD'],
-  ['Incluye /fly, /repair y color de apodo','Hogares y warps ilim. · 50 subastas','Perm. 29,99 USD · 30 días 14,99 USD · Asc. +5 USD']
-]
-const kits=[
-  ['Diamante · Protección II e Irrompibilidad II','Diamante · Filo II, Saqueo I e Irrompibilidad II','Pico, hacha y pala de diamante · Eficiencia II e Irrompibilidad II (Pico con Fortuna I)','8 manzanas doradas · 1 encantada · 32 filetes · 16 zanahorias doradas','Bloques: 4 hierro, 2 oro, 2 esmeralda, 1 diamante · 64 cohetes · 3 tótems · 96 botellas XP'],
-  ['Diamante · Protección III e Irrompibilidad III','Diamante · Filo III, Saqueo III e Irrompibilidad III','Pico, hacha y pala de diamante · Eficiencia III e Irrompibilidad III (Pico con Fortuna III)','32 manzanas doradas · 10 encantadas · 64 filetes · 32 zanahorias doradas','Bloques: 8 hierro, 8 oro, 8 esmeralda, 8 diamante · 128 cohetes · 6 tótems · 192 botellas XP'],
-  ['Casco y botas netherita, pechera y pantalón diamante · Prot. IV e Irromp. IV','Diamante · Filo IV, Saqueo III e Irrompibilidad IV','Pico, hacha y pala de diamante · Eficiencia IV e Irrompibilidad IV (Pico con Fortuna III)','32 manzanas doradas · 12 encantadas · 64 filetes · 32 zanahorias doradas','Bloques: 12 hierro, 12 oro, 12 esmeralda, 12 diamante · 128 cohetes · 6 tótems · 192 botellas XP'],
-  ['Netherita · Protección VI e Irrompibilidad VI','Netherita · Filo VI, Saqueo III e Irrompibilidad VI','Pico, hacha y pala de netherita · Eficiencia VI e Irrompibilidad VI (Pico con Fortuna III)','40 manzanas doradas · 16 encantadas · 64 filetes · 40 zanahorias doradas','Bloques: 16 hierro, 16 oro, 16 esmeralda, 16 diamante · 128 cohetes · 6 tótems · 192 botellas XP'],
-  ['Netherita · Protección VII e Irrompibilidad VII','Netherita · Filo VII, Saqueo III e Irrompibilidad VII','Pico, hacha y pala de netherita · Eficiencia VII e Irrompibilidad VII (Pico con Fortuna III)','48 manzanas doradas · 20 encantadas · 64 filetes · 48 zanahorias doradas','Bloques: 20 hierro, 20 oro, 20 esmeralda, 20 diamante · 128 cohetes · 6 tótems · 192 botellas XP']
-]
-const rankNotes=[
-  ['Reclama /kit revenant cada 7 días.','Al ascender, el nuevo rango sustituye tu VIP global anterior.'],
-  ['Reclama /kit eternal cada 7 días.','Hereda las ventajas y kits de Revenant con esperas independientes.','Al ascender, sustituye únicamente tu VIP global anterior.'],
-  ['Reclama /kit wyvern cada 7 días.','Hereda las ventajas y kits anteriores con esperas independientes.','Al ascender, sustituye únicamente tu VIP global anterior.'],
-  ['Reclama /kit aetdra cada 7 días.','Hereda las ventajas y kits anteriores con esperas independientes.','Al ascender, sustituye únicamente tu VIP global anterior.'],
-  ['Exclusivo de Skyblock (server=skyblock).','Reclama /kit king cada 7 días.','Hereda las ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.']
-]
-const rankItems=ranks.map((name,i)=>({name,img:'new/hero'+i+'.png',id:name.toLowerCase(),tone:tones[i],rank:i,price:['4,99 USD','9,99 USD','14,99 USD','24,99 USD','29,99 USD'][i],desc:i===4?'Exclusivo de Skyblock (server=skyblock). Hereda ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.':'Rango global permanente para toda la network. También disponible por 30 días (mitad de precio) o por ascenso pagando la diferencia.',features:perks[i],kit:kits[i],notes:rankNotes[i]}))
-const data={
-rangos:['Rangos VIP','new/hero0.png',rankItems.slice(0,4)],
+  <!-- Cart dialog -->
+  <dialog id="cartDlg">
+    <div class="dlg-head" style="--tone:#d98212">
+      <h2>Tu carrito (demo)</h2>
+      <button class="dlg-close" onclick="cartDlg.close()">×</button>
+    </div>
+    <div class="dlg-body" id="cartBody"></div>
+  </dialog>
 
-king:['Rangos','new/hero4.png',[
-  {...rankItems[4],name:'King permanente',id:'king-permanente',price:'29,99 USD',desc:'Solo Skyblock · Pago único. Hereda las ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.'},
-  {...rankItems[4],name:'King · 30 días',id:'king-30d',price:'14,99 USD',desc:'Solo Skyblock · 30 días sin renovación automática. Hereda las ventajas de Aetdra en Skyblock y conserva tu rango global.'},
-  {...rankItems[4],name:'Aetdra → King',id:'aetdra-a-king',price:'5,00 USD',desc:'Solo Skyblock · Ascenso desde Aetdra permanente. Conserva tu rango global en el resto de la red.'}
-]],
-monedas:['Monedas premium','1coin.png',[250,500,1000].map((n,i)=>({name:n.toLocaleString('es-MX')+' monedas',img:(i+1)+'coin.png',id:'monedas-'+n,price:['2,99 USD','4,99 USD','8,99 USD'][i],desc:'Saldo premium exclusivo de Skyblock (ExcellentEconomy). Sin sincronización entre servidores. Se consulta con /coins.',features:['Saldo local de Skyblock','Canje en /coinshop','Compatible con Bedrock (.Nick)']}))],
-pase:['Pase de batalla','battlepass.png',[{name:'Pase premium',img:'battlepass.png',id:'pase-premium',price:'1,99 USD / 250 monedas',desc:'Activa la ruta premium del pase actual en /battlepass (18 niveles con recompensa premium entre 25 niveles).',features:['Recompensas premium en /battlepass','Mantiene el progreso desbloqueado','Ahorro web de 0,26 USD vs canje']}]] ,
-llaves:['Llaves','sunshine_crate.png',['Solar','Blaze','Oceánica','Amatista'].map((n,i)=>({name:'5 llaves · '+n,img:['sunshine','blaze','oceanic','amethyst'][i]+'_crate.png',id:'llave-'+i,price:['1,99 USD','3,99 USD','7,99 USD','17,99 USD'][i],desc:'Paquete de 5 llaves físicas de la caja '+n+' en Skyblock. Requiere espacio en el inventario.',features:['5 llaves físicas (ExcellentCrates)','Canje en juego: '+[250,500,1000,2250][i]+' monedas','Ahorro web: '+['0,26','0,51','1,00','2,24'][i]+' USD']}))],
-skins:['Skins de armas','floral.png',['Floral','Allay'].map((n,i)=>({name:'Skin '+n+' (exclusiva web)',img:n.toLowerCase()+'.png',id:'skin-'+i,price:['4,49 USD','3,99 USD'][i],desc:'Desbloqueo permanente por cuenta en Skyblock. Se aplica a una espada de netherita conservando daño y encantamientos.',features:['Exclusiva de la tienda web','Permiso permanente en Skyblock','Mantiene daño y encantamientos']}))],
-varitas:['Varitas de venta','tier1.png',['I','II','III'].map((n,i)=>({name:'3 varitas · '+n,img:'tier'+(i+1)+'.png',id:'varita-'+i,price:['1,19 USD','1,79 USD','2,89 USD'][i],desc:'Paquete de 3 varitas de venta físicas (AxSellwands). Cada varita tiene su propio contador de usos.',features:[[75,150,250][i]+' usos por varita ('+[225,450,750][i]+' total)','Multiplicador '+['×0,8 · 80 %','×1,0 · 100 %','×1,0 · 100 %'][i],'Canje en juego: '+[150,225,360][i]+' monedas']}))]
-}
-const $=s=>document.querySelector(s),dialog=$('#dialog'),cartItems=[]
-let nick=''
-const pic=(key,alt='')=>'<img src="'+assets[key]+'" alt="'+alt+'" class="'+(key.includes('new/')||key.includes('000.png')||key==='2500.png'||key==='5500.png'?'':'')+'">'
-const activeKey=k=>order.includes(k)?'skyblock':k
-const route=(k,id)=>'#'+(order.includes(k)?'skyblock/':'')+k+(id?'/'+id:'')
-function toggleMenu(){$('aside').classList.toggle('open')}
-function copyIp(){if(!navigator.clipboard){$("#ipLabel").textContent="IP del servidor";return}navigator.clipboard.writeText('play.aetdramc.live').then(()=>$('#ipLabel').textContent='IP copiada').catch(()=>$('#ipLabel').textContent='IP del servidor')}
-function modal(title,body){$('#dialogTitle').textContent=title;$('#body').innerHTML=body;dialog.showModal()}
-function profile(){modal('Nombre de Minecraft','<p>Usa tu nick para probar la compra. Esta demostración no conecta con tu cuenta.</p><form id="profileForm"><label for="player">Nombre de jugador</label><input id="player" required pattern="[A-Za-z0-9_]{3,16}" maxlength="16" value="'+nick+'"><button class="primary">Continuar</button></form>');$('#profileForm').onsubmit=e=>{e.preventDefault();nick=$('#player').value;$('#nick').textContent='JUGADOR';$('#profileLabel').textContent=nick;dialog.close()}}
-function refresh(){}
-const money=v=>(v/100).toFixed(2).replace('.',',')+' USD'
-function cart(){refresh();modal('Tu carrito',cartItems.length?'<ul>'+cartItems.map((v,i)=>'<li>'+v.name+' · '+v.price+' <button onclick="cartItems.splice('+i+',1);dialog.close();cart()">Quitar</button></li>').join('')+'</ul><p><b>Total estimado '+money(cartItems.reduce((s,v)=>s+v.usd,0))+'</b></p><p>'+(nick?'Jugador: '+nick:'Indica tu nombre de Minecraft antes del pago.')+'</p><p>Demostración de carrito. El pago se integrará con Tebex.</p>':'<p>Añade un paquete de Survival para ver el total.</p>')}
-function buy(k,i){const item=data[k][2][i];modal(item.name,'<p>'+item.price+'</p><p>'+(item.price.includes('monedas')?'Disponible para canje dentro de Skyblock.':'La compra estará disponible próximamente.')+'</p>')}
-function guide(){modal('Guía para el dueño','<p>Rangos globales: Revenant, Eternal, Wyvern y Aetdra. King se vende únicamente en Skyblock → Rangos.</p><p>Los cuatro paquetes de Survival mantienen sus precios actuales. Las cantidades de monedas premium de Skyblock son propuestas. Las llaves, las skins, las varitas y el pase usan los precios del juego.</p><p>Antes de publicar, confirma precios y duración, define los beneficios de cada servidor y vincula cada producto a su entrega en Tebex. El rango King debe aplicarse solo en Skyblock.</p>')}
-function actions(k,item,i){return '<div class="actions"><a class="info" href="'+route(k,item.id)+'" aria-label="Información de '+item.name+'">i</a><button class="buy" onclick="buy(\''+k+'\','+i+')">'+(item.price.includes('monedas')?'CANJE EN JUEGO':'PRÓXIMAMENTE')+'</button></div>'}
-function heading(k){let s=home.find(x=>x[0]===activeKey(k));return '<h2 class="section-title">'+pic(s[2])+s[1].toUpperCase()+'</h2>'}
-function section(k,content,buttons='',detail=false){return '<div class="cover"><div class="wrap mini">'+buttons+'</div></div><div class="section wrap'+(detail?' detail':'')+'">'+heading(k)+content+'</div>'}
-function landing(){return '<div class="home"><div class="cover"><div class="intro">'+pic('fox.webp','AetdraMC').replace('<img','<img class="fox"').replace(' class=""','')+'<h1>TIENDA OFICIAL DE AETDRA</h1><p>Rangos VIP y productos para tu aventura en Skyblock.</p><a class="primary" href="#rangos">VER RANGOS VIP →</a></div></div><div class="wrap"><h2>ELIGE UNA CATEGORÍA</h2><div class="home-grid">'+home.map(([k,s,img,desc])=>'<a href="#'+k+'">'+pic(img)+'<h3>'+s+'</h3><p>'+desc+'</p></a>').join('')+'</div></div></div>'}
-function rankView(){return section('rangos','<div class="rank-head"><h2>RANGOS GLOBALES</h2><p>Compara las ventajas en Skyblock de cada rango de la network.</p></div><div class="rank-grid">'+data.rangos[2].map((item,i)=>'<article class="rank" style="--tone:'+item.tone+'"><div class="rank-art">'+pic(item.img)+'</div><div class="rank-body"><div class="rank-title">'+pic('new/badge'+i+'.png',item.name)+'</div><div class="rank-price">'+item.price+'</div><ul><li>Kit '+item.name+' semanal</li>'+item.features.map(v=>'<li>'+v+'</li>').join('')+'</ul>'+actions('rangos',item,i)+'</div></article>').join('')+'</div>')}
-function modeView(k){
- const [label,icon,items]=data[k]
- const menu=(k==='survival'?['survival']:order).map(key=>'<a class="'+(k===key?'active':'')+'" href="'+route(key)+'">'+pic(data[key][1])+data[key][0]+'<span>'+data[key][2].length+'</span></a>').join('')
- return section(k,'<div class="mode"><nav class="subnav">'+menu+'</nav><div class="list"><h2>'+label.toUpperCase()+'</h2><div class="products">'+items.map((item,i)=>'<article class="product '+(items.length===1?'single':'')+'">'+pic(item.img,item.name)+'<div class="data"><h3>'+item.name+'</h3><div class="price">'+item.price+'</div>'+actions(k,item,i)+'</div></article>').join('')+'</div></div></div>')
-}
-function detail(k,id){
- const items=data[k][2],i=items.findIndex(e=>e.id===id),item=items[i]
- if(!item)return k==='rangos'?rankView():modeView(k)
- let adjacent=[i-1,i+1].filter(j=>items[j]).map(j=>'<a href="'+route(k,items[j].id)+'">'+(j<i?'‹ ':'')+items[j].name+(j>i?' ›':'')+'</a>').join('')
- let rank=item.rank!==undefined,category=k==='rangos'?'RANGO GLOBAL':k==='king'?'RANGO EXCLUSIVO DE SKYBLOCK':k==='survival'?'SURVIVAL · COINS':'SKYBLOCK · '+data[k][0].toUpperCase()
- const title=rank?'Rango '+item.name:item.name
- const rows=rank?item.kit:['Entrega al jugador indicado',k==='survival'?'Solo Survival':'Solo Skyblock']
- const col3=rank?item.notes:['Entrega en la modalidad indicada']
- const benefitsStyle=rank?' style="--tone:'+item.tone+';background:color-mix(in srgb,'+item.tone+' 8%,#fff);border:1px solid color-mix(in srgb,'+item.tone+' 24%,#fff)"':''
- const h2Style=rank?' style="color:'+item.tone+'"':''
- const content='<div class="detail-top" style="--tone:'+item.tone+'"><div class="detail-art">'+pic(item.img,title)+'</div><div><small>'+category+'</small><h1>'+title+'</h1><p>'+item.desc+'</p><div class="price">'+item.price+'</div><button class="primary" onclick="buy(\''+k+'\','+i+')">'+(item.price.includes('monedas')?'CANJE EN JUEGO':'PRÓXIMAMENTE')+'</button></div></div><div class="benefits"'+benefitsStyle+'><div><h2'+h2Style+'>'+ (rank?'Ventajas en Skyblock':'Qué incluye')+'</h2><ul>'+item.features.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h2'+h2Style+'>'+ (rank?'Contenido del kit':'Uso y entrega')+'</h2><ul>'+rows.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h2'+h2Style+'>'+ (rank?'Requisitos y duración':'Modalidad')+'</h2><ul>'+col3.map(s=>'<li>'+s+'</li>').join('')+'</ul></div></div>'
- return section(k,content,'<a href="'+route(k)+'">← VOLVER</a><div>'+adjacent+'</div>',true)
-}
-function render(){
- let bits=location.hash.slice(1).split('/'),k=bits[0]||'inicio',id=bits[1]
- if(k==='skyblock'){k=bits[1]||'king';id=bits[2]}
- if(!data[k])k='inicio'
- $('#categories').innerHTML=home.map(([key,label,img])=>'<a class="cat '+(key===activeKey(k)?'active':'')+'" href="#'+key+'">'+pic(img)+label.toUpperCase()+'</a>').join('')
- $('#content').innerHTML=k==='inicio'?landing():id?detail(k,id):k==='rangos'?rankView():modeView(k)
- $('aside').classList.remove('open');window.scrollTo(0,0);refresh()
-}
-const siteMenu = document.querySelector('.site-menu');
-const siteNav = document.querySelector('.site-nav');
-siteMenu.addEventListener('click', () => {
-  const expanded = siteMenu.getAttribute('aria-expanded') === 'true';
-  siteMenu.setAttribute('aria-expanded', String(!expanded));
-  siteNav.hidden = expanded;
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && siteMenu.getAttribute('aria-expanded') === 'true') {
-    siteMenu.setAttribute('aria-expanded', 'false');
-    siteNav.hidden = true;
-    siteMenu.focus();
-  }
-});
-window.addEventListener('hashchange',render);render()
-</script>
+  <!-- Nick dialog -->
+  <dialog id="nickDlg">
+    <div class="dlg-head" style="--tone:#b82214">
+      <h2>Tu nick de Minecraft</h2>
+      <button class="dlg-close" onclick="nickDlg.close()">×</button>
+    </div>
+    <div class="dlg-body">
+      <div class="skin-preview">
+        <img id="skinHead" src="/favicon.png" alt="Vista previa de skin" />
+        <div>
+          <b id="skinStatus">Escribe tu nick para ver tu skin</b>
+          <span id="skinHint">Java muestra tu avatar público · Bedrock usa punto inicial (ej. .Space121)</span>
+        </div>
+      </div>
+      <form onsubmit="saveNick(event)">
+        <input class="nick-input" id="nickInput" maxlength="20" placeholder="Ej. Steve, Notch o .Space121" oninput="previewSkin(this.value)" required />
+        <button class="btn btn-fire" style="width:100%" type="submit">GUARDAR NICK</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const fmt = (cents) => (cents/100).toFixed(2).replace('.', ',') + ' USD';
+    const ranks = [
+      {
+        name:'Revenant', id:'revenant', tone:'#342780', img:'/tienda/rangos/revenant.png', badge:'/tienda/recursos/01a71cf7c12093ff1a.png',
+        perm:499, temp:249, up:null, upLabel:'Primer rango',
+        short:['Kit Revenant semanal','/back, /craft, /nick y /hat','5 hogares · 4 warps · 10 subastas'],
+        perks:['/back, /craft, /nick, /hat, /ignore y controles de mensajes, pagos y teletransporte.','Hasta 5 hogares y 4 warps personales.','Hasta 10 objetos en subasta simultáneos.'],
+        kit:['Armadura completa de diamante · Protección II e Irrompibilidad II.','Espada de diamante · Filo II, Saqueo I e Irrompibilidad II.','Pico, hacha y pala de diamante · Eficiencia II e Irrompibilidad II (Pico Fortuna I).','8 manzanas doradas, 1 encantada, 16 zanahorias doradas y 32 filetes.','Bloques: 4 hierro, 2 oro, 2 esmeralda, 1 diamante · 64 cohetes, 3 tótems y 96 botellas XP.'],
+        notes:['Reclama /kit revenant cada 7 días.','Al ascender, el nuevo rango sustituye tu VIP global anterior.']
+      },
+      {
+        name:'Eternal', id:'eternal', tone:'#6c738f', img:'/tienda/rangos/eternal.png', badge:'/tienda/recursos/43fbcae49a405d41df.png',
+        perm:999, temp:499, up:500, upLabel:'Revenant → Eternal',
+        short:['Kit Eternal semanal','Añade /ec, /trash, /near y /recipe','10 hogares · 8 warps · 15 subastas'],
+        perks:['Hereda todo de Revenant.','Añade /ec, /trash, /near y /recipe.','Hasta 10 hogares, 8 warps y 15 subastas.'],
+        kit:['Armadura de diamante · Protección III e Irrompibilidad III.','Espada de diamante · Filo III, Saqueo III e Irrompibilidad III.','Pico, hacha y pala de diamante · Eficiencia III e Irrompibilidad III (Pico Fortuna III).','32 manzanas doradas, 10 encantadas, 32 zanahorias doradas y 64 filetes.','Bloques: 8 de cada · 128 cohetes, 6 tótems y 192 botellas XP.'],
+        notes:['Reclama /kit eternal cada 7 días.','Hereda kits anteriores con esperas independientes.','Sustituye únicamente el VIP global anterior.']
+      },
+      {
+        name:'Wyvern', id:'wyvern', tone:'#b52c70', img:'/tienda/rangos/wyvern.png', badge:'/tienda/recursos/15001d2c7b899cfc21.png',
+        perm:1499, temp:749, up:500, upLabel:'Eternal → Wyvern',
+        short:['Kit Wyvern semanal','Añade /feed, /ptime y /pweather','20 hogares · 12 warps · 20 subastas'],
+        perks:['Hereda todo de Eternal.','Añade /feed, /ptime y /pweather.','Hasta 20 hogares, 12 warps y 20 subastas.'],
+        kit:['Casco y botas netherita, pechera y pantalón diamante · Protección IV e Irrompibilidad IV.','Espada de diamante · Filo IV, Saqueo III e Irrompibilidad IV.','Pico, hacha y pala de diamante · Eficiencia IV e Irrompibilidad IV (Pico Fortuna III).','32 manzanas doradas, 12 encantadas, 32 zanahorias doradas y 64 filetes.','Bloques: 12 de cada · 128 cohetes, 6 tótems y 192 botellas XP.'],
+        notes:['Reclama /kit wyvern cada 7 días.','Hereda kits anteriores con esperas independientes.','Confirmar alcance de /fly (lobby / Skyblock) antes de activar pagos.']
+      },
+      {
+        name:'Aetdra', id:'aetdra', tone:'#7629df', img:'/tienda/rangos/aetdra.png', badge:'/tienda/recursos/5b1f98bf3b4db30f33.png',
+        perm:2499, temp:1249, up:1000, upLabel:'Wyvern → Aetdra',
+        short:['Kit Aetdra semanal','Añade /heal y /renamehome','Hogares ilim. · 15 warps · 30 subastas'],
+        perks:['Hereda todo de Wyvern.','Añade /heal y /renamehome.','Hogares ilimitados, 15 warps y 30 subastas.'],
+        kit:['Armadura completa de netherita · Protección VI e Irrompibilidad VI.','Espada de netherita · Filo VI, Saqueo III e Irrompibilidad VI.','Herramientas de netherita · Eficiencia VI e Irrompibilidad VI (Pico Fortuna III).','40 manzanas doradas, 16 encantadas, 40 zanahorias doradas y 64 filetes.','Bloques: 16 de cada · 128 cohetes, 6 tótems y 192 botellas XP.'],
+        notes:['Reclama /kit aetdra cada 7 días.','Hereda kits anteriores con esperas independientes.','Sustituye únicamente el VIP global anterior.']
+      },
+      {
+        name:'King', id:'king', tone:'#da8c43', img:'/tienda/rangos/king.png', badge:'/tienda/recursos/27d91c55629c41de04.png',
+        perm:2999, temp:1499, up:500, upLabel:'Aetdra → King',
+        short:['Exclusivo Skyblock'],
+        perks:['Incluye /fly, /repair y color de apodo en Skyblock.','Hogares y warps ilimitados.','Hasta 50 subastas sin espera.','Hereda las ventajas de Aetdra en Skyblock.'],
+        kit:['Armadura completa de netherita · Protección VII e Irrompibilidad VII.','Espada de netherita · Filo VII, Saqueo III e Irrompibilidad VII.','Herramientas de netherita · Eficiencia VII e Irrompibilidad VII (Pico Fortuna III).','48 manzanas doradas, 20 encantadas, 48 zanahorias doradas y 64 filetes.','Bloques: 20 de cada · 128 cohetes, 6 tótems y 192 botellas XP.'],
+        notes:['Exclusivo de Skyblock.','Conserva tu rango global en el resto de la red.','Reclama /kit king cada 7 días.']
+      }
+    ];
+
+    const kingOpts = [
+      {label:'King permanente', price:2999},
+      {label:'King · 30 días', price:1499},
+      {label:'Ascenso Aetdra → King', price:500}
+    ];
+    let kingIdx = 0, rankMode = 'perm', nick = '';
+    const cart = [];
+
+    const extras = {
+      llaves: [
+        {name:'5 llaves · Solar', price:199, img:'/tienda/llaves/sunshine.png', desc:'Ahorro web 0,26 USD vs 250 monedas.'},
+        {name:'5 llaves · Blaze', price:399, img:'/tienda/llaves/blaze.png', desc:'Ahorro web 0,51 USD vs 500 monedas.'},
+        {name:'5 llaves · Oceánica', price:799, img:'/tienda/llaves/oceanic.png', desc:'Ahorro web 1,00 USD vs 1.000 monedas.'},
+        {name:'5 llaves · Amatista', price:1799, img:'/tienda/llaves/amethyst.png', desc:'Ahorro web 2,24 USD vs 2.250 monedas.'}
+      ],
+      pase: [
+        {name:'Pase de batalla premium', price:199, img:'/tienda/pase/premium.png', desc:'18 niveles con recompensa premium en /battlepass. Ahorro de 0,26 USD.'}
+      ],
+      varitas: [
+        {name:'3 varitas · Etapa I', price:119, img:'/tienda/varitas/varita-i.png', desc:'75 usos c/u (225 total) · Venta ×0,8 (80%).'},
+        {name:'3 varitas · Etapa II', price:179, img:'/tienda/varitas/varita-ii.png', desc:'150 usos c/u (450 total) · Venta ×1,0 (100%).'},
+        {name:'3 varitas · Etapa III', price:289, img:'/tienda/varitas/varita-iii.png', desc:'250 usos c/u (750 total) · Venta ×1,0 (100%).'}
+      ],
+      skins: [
+        {name:'Skin Floral · Espada', price:449, img:'/tienda/skins/floral.png', desc:'Exclusiva de la web. Desbloqueo permanente en Skyblock.'},
+        {name:'Skin Allay · Espada', price:399, img:'/tienda/skins/allay.png', desc:'Exclusiva de la web. Desbloqueo permanente en Skyblock.'}
+      ]
+    };
+
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyIp(){
+      navigator.clipboard?.writeText('play.aetdramc.live').then(() => {
+        document.getElementById('ipLabel').textContent = '¡IP copiada!';
+        showToast('IP copiada: play.aetdramc.live (Bedrock: 19132)');
+        setTimeout(() => document.getElementById('ipLabel').textContent = 'Copiar IP del servidor', 2000);
+      });
+    }
+
+    function renderRanks(){
+      const grid = document.getElementById('rankGrid');
+      grid.innerHTML = ranks.slice(0,4).map((r,i) => {
+        const price = rankMode === 'perm' ? r.perm : rankMode === 'temp' ? r.temp : r.up;
+        const badge = rankMode === 'temp' ? '<span class="discount-tag">-50%</span>' : '';
+        const oldPrice = rankMode === 'temp' ? `<s>${fmt(r.perm)}</s>` : '';
+        const sub = rankMode === 'perm' ? 'Pago único · Global' : rankMode === 'temp' ? '30 días sin renovación' : r.upLabel;
+        const btn = price === null
+          ? `<button class="rank-buy" style="opacity:.55;cursor:default" disabled>RANGO BASE</button>`
+          : `<button class="rank-buy" onclick="addItem('${r.name} (${rankMode==='perm'?'Perm.':rankMode==='temp'?'30 días':'Ascenso'})', ${price})">AÑADIR</button>`;
+        const priceHtml = price === null ? `<b>—</b><small>${sub}</small>` : `<b>${oldPrice}${fmt(price)}</b><small>${sub}</small>`;
+        const extraCls = r.id === 'wyvern' ? ' popular' : r.id === 'aetdra' ? ' featured' : '';
+        const crown = r.id === 'aetdra' ? '<span class="rank-crown">MÁS COMPLETO</span>' : r.id === 'wyvern' ? '<span class="rank-crown" style="background:linear-gradient(135deg,#ff4d8d,#b52c70);color:#fff">MÁS POPULAR</span>' : '';
+        return `<article class="rank-card${extraCls}" style="--tone:${r.tone}">${crown}${badge}<div class="rank-fig"><img src="${r.img}" alt="${r.name}" /></div><div class="rank-body"><div class="rank-head"><img src="${r.badge}" alt="${r.name}" /></div><div class="rank-price">${priceHtml}<span class="rank-scope"><svg class="ic" style="width:13px;height:13px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/></svg> Red global</span></div><ul class="rank-perks">${r.short.map(s=>`<li>${s}</li>`).join('')}</ul><div class="rank-actions"><button class="rank-info" onclick="openRankDetail(${i})" aria-label="Ver detalles de ${r.name}">i</button>${btn}</div></div></article>`;
+      }).join('');
+    }
+
+    function setRankMode(m){
+      rankMode = m;
+      document.querySelectorAll('.subtab').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      renderRanks();
+    }
+
+    function setKingOpt(i){
+      kingIdx = i;
+      document.querySelectorAll('.king-dur').forEach(b => b.classList.toggle('active', Number(b.dataset.k) === i));
+      document.getElementById('kingPrice').textContent = fmt(kingOpts[i].price);
+    }
+
+    function addKing(){
+      const o = kingOpts[kingIdx];
+      addItem(o.label, o.price);
+    }
+
+    function setExtraTab(t){
+      document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+      const tagMap = {
+        llaves: '<span class="meta-tag">Ítem físico</span><span class="meta-tag ok">Ahorro web</span>',
+        pase: '<span class="meta-tag ok">18 niveles</span><span class="meta-tag be">Temporada</span>',
+        varitas: '<span class="meta-tag">Ítem físico</span><span class="meta-tag ok">Venta cofre</span>',
+        skins: '<span class="meta-tag ok">Exclusiva web</span><span class="meta-tag be">Permanente</span>'
+      };
+      const g = document.getElementById('extraGrid');
+      g.innerHTML = extras[t].map(p => `<article class="prod"><img src="${p.img}" alt="${p.name}" /><div><h3>${p.name}</h3><div class="meta-tags">${tagMap[t]||''}</div><div class="price">${fmt(p.price)}</div><p>${p.desc}</p><button class="btn btn-fire" onclick="addItem('${p.name}', ${p.price})">AÑADIR</button></div></article>`).join('');
+    }
+
+    function openRankDetail(i){
+      const r = ranks[i];
+      document.getElementById('detailHead').style.setProperty('--tone', r.tone);
+      document.getElementById('detailTitle').textContent = 'Rango ' + r.name;
+      document.getElementById('detailBody').innerHTML = `<div class="kit-grid" style="--tone:${r.tone}"><div class="kit-col"><h3>Ventajas en Skyblock</h3><ul>${r.perks.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="kit-col"><h3>Contenido del kit</h3><ul>${r.kit.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="kit-col"><h3>Requisitos y duración</h3><ul>${r.notes.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;
+      detailDlg.showModal();
+    }
+
+    function addItem(name, cents){
+      cart.push({name, cents});
+      updateCartUI();
+      showToast('Añadido: ' + name);
+    }
+
+    function updateCartUI(){
+      document.getElementById('cartCount').textContent = String(cart.length);
+      document.getElementById('railCartText').textContent = cart.length ? `${cart.length} producto${cart.length>1?'s':''} · ${fmt(cart.reduce((s,x)=>s+x.cents,0))}` : 'Tu carrito está vacío';
+    }
+
+    function openCart(){
+      const total = cart.reduce((s,x)=>s+x.cents,0);
+      const b = document.getElementById('cartBody');
+      if (!cart.length){
+        b.innerHTML = '<p style="margin:0;color:var(--muted)">Tu carrito está vacío. Añade un rango o producto para probar el resumen.</p>';
+      } else {
+        b.innerHTML = `<ul class="cart-list">${cart.map((x,i)=>`<li><span>${x.name} · <b>${fmt(x.cents)}</b></span><button class="cart-rm" onclick="cart.splice(${i},1);updateCartUI();openCart()">Quitar</button></li>`).join('')}</ul><p style="font:1.25rem Lilita;margin:0 0 8px">Total estimado: ${fmt(total)}</p><p style="margin:0 0 14px;color:var(--muted);font-size:.9rem">Jugador: <b>${nick||'Sin indicar'}</b>. Esta es una vista previa interactiva; el cobro real se conectará a Tebex.</p><button class="btn btn-gold" style="width:100%" onclick="openNick()">INDICAR / CAMBIAR NICK</button>`;
+      }
+      cartDlg.showModal();
+    }
+
+    function openNick(){ document.getElementById('nickInput').value = nick; previewSkin(nick); nickDlg.showModal(); }
+    function previewSkin(val){
+      const v = (val || '').trim();
+      const head = document.getElementById('skinHead');
+      const st = document.getElementById('skinStatus');
+      const hint = document.getElementById('skinHint');
+      if (!v){ head.src = '/favicon.png'; st.textContent = 'Escribe tu nick para ver tu skin'; hint.textContent = 'Java muestra tu avatar público · Bedrock usa punto inicial'; return; }
+      if (v.startsWith('.')){
+        head.src = '/favicon.png';
+        st.textContent = v + ' · Edición Bedrock';
+        hint.textContent = 'Formato Bedrock detectado (puerto 19132).';
+        return;
+      }
+      if (/^[A-Za-z0-9_]{3,16}$/.test(v)){
+        clearTimeout(window._sk);
+        st.textContent = 'Buscando skin de ' + v + '...';
+        window._sk = setTimeout(() => {
+          head.onerror = () => { head.src = '/favicon.png'; st.textContent = v + ' · No encontrada'; hint.textContent = 'Si es no-premium o Bedrock, usa el nick exacto del servidor.'; };
+          head.onload = () => { st.textContent = v + ' · Skin Java encontrada'; hint.textContent = 'Avatar cargado correctamente.'; };
+          head.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(v) + '/128';
+        }, 320);
+      } else {
+        head.src = '/favicon.png';
+        st.textContent = 'Nick no válido';
+        hint.textContent = 'Usa entre 3 y 16 caracteres (o punto inicial para Bedrock).';
+      }
+    }
+    function saveNick(e){
+      e.preventDefault();
+      nick = document.getElementById('nickInput').value.trim();
+      document.getElementById('railNick').textContent = nick || 'Invitado →';
+      const railImg = document.querySelector('.login-card img');
+      if (nick && !nick.startsWith('.') && /^[A-Za-z0-9_]{3,16}$/.test(nick)) {
+        railImg.onerror = () => { railImg.src = '/favicon.png'; };
+        railImg.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(nick) + '/64';
+      } else {
+        railImg.src = '/favicon.png';
+      }
+      nickDlg.close();
+      showToast('Nick guardado: ' + nick);
+    }
+
+    // Subtle floating sparks in hero
+    const c = document.getElementById('sparks'), ctx = c?.getContext('2d');
+    if (c && ctx && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const resize = () => { c.width = c.clientWidth; c.height = c.clientHeight; };
+      addEventListener('resize', resize); resize();
+      const ps = Array.from({length:34}, () => ({x:Math.random()*c.width,y:Math.random()*c.height,s:2+Math.random()*4,v:.35+Math.random()*.9,f:Math.random()*6}));
+      (function loop(){
+        ctx.clearRect(0,0,c.width,c.height);
+        ps.forEach((p,i) => {
+          p.y -= p.v; p.f += .03; p.x += Math.sin(p.f)*.35;
+          ctx.globalAlpha = Math.max(0, Math.min(.85, p.y/c.height));
+          ctx.fillStyle = i%3 ? '#ffd34d' : '#fff2c2';
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), p.s, p.s);
+          if (p.y < -10) { p.y = c.height + 10; p.x = Math.random()*c.width; }
+        });
+        requestAnimationFrame(loop);
+      })();
+    }
+
+    // Scroll spy
+    const navLinks = [...document.querySelectorAll('#railNav a')];
+    const secs = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    addEventListener('scroll', () => {
+      const y = scrollY + 140;
+      let cur = secs[0]?.id;
+      for (const s of secs) if (s.offsetTop <= y) cur = s.id;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }, {passive:true});
+
+    renderRanks();
+    setExtraTab('llaves');
+  </script>
+</body>
 </html>
-
