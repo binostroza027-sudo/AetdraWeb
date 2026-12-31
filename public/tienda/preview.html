@@ -109,10 +109,22 @@
 
     /* Ranks — single row rising staircase (escalera) */
     .rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;padding-top:18px}
-    .rank-card:nth-child(1) .rank-perks{min-height:165px}
-    .rank-card:nth-child(2) .rank-perks{min-height:200px}
-    .rank-card:nth-child(3) .rank-perks{min-height:235px}
-    .rank-card:nth-child(4) .rank-perks{min-height:270px}
+    .rank-card:nth-child(1) .rank-perks{min-height:175px}
+    .rank-card:nth-child(2) .rank-perks{min-height:212px}
+    .rank-card:nth-child(3) .rank-perks{min-height:250px}
+    .rank-card:nth-child(4) .rank-perks{min-height:288px}
+    .rank-crown{position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:5;background:linear-gradient(135deg,#ffb627,#f0550e);color:#2b0e04;font:.74rem Lilita;padding:4px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 3px rgba(0,0,0,.22);letter-spacing:.04em}
+    .rank-scope{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:999px;font:.74rem Nunito;font-weight:900;background:color-mix(in srgb,var(--tone) 12%,#fff);color:var(--tone)}
+    .rank-buy{position:relative;overflow:hidden}
+    .rank-buy::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);transition:transform .5s ease}
+    .rank-buy:hover::after{transform:translateX(120%)}
+    .meta-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+    .meta-tag{display:inline-flex;align-items:center;gap:4px;font:.72rem Nunito;font-weight:900;padding:3px 8px;border-radius:999px;background:#ffeede;color:#9b390c;border:1px solid #f2c9ae}
+    .meta-tag.ok{background:#e4f7ec;color:#147a43;border-color:#b5e6ca}
+    .meta-tag.be{background:#fff3d1;color:#8c5404;border-color:#f0cf80}
+    .ic{width:16px;height:16px;vertical-align:-3px;flex-shrink:0}
+    .hero-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+    .hero-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,245,232,.14);border:1px solid rgba(255,220,175,.35);backdrop-filter:blur(6px);color:#fff6ea;padding:6px 12px;border-radius:999px;font:.82rem Nunito;font-weight:800}
     .rank-card{--tone:#342780;position:relative;display:flex;flex-direction:column;transition:transform .2s ease}
     .rank-card:hover{transform:translateY(-6px)}
     .discount-tag{position:absolute;top:12px;right:12px;z-index:4;background:#ffb627;color:#3d1504;font:.78rem Lilita;padding:4px 9px;border-radius:999px;box-shadow:0 3px rgba(0,0,0,.22);transform:rotate(6deg)}
@@ -331,8 +343,14 @@
           <a class="btn btn-dark" href="#skyblock">EXTRAS DE SKYBLOCK</a>
         </div>
         <div class="promo-strip">
-          <b>VISTA PREVIA INTERACTIVA</b>
-          <span>Cambia entre Permanentes, 30 días y Ascensos · Prueba el carrito demo</span>
+          <b>⚡ TIENDA OFICIAL SKYBLOCK & NETWORK</b>
+          <span>Java & Bedrock · Entrega controlada · Soporte en Discord</span>
+        </div>
+        <div class="hero-chips">
+          <span class="hero-chip">🛡️ Permanentes o 30 días</span>
+          <span class="hero-chip">⬆️ Ascensos por diferencia</span>
+          <span class="hero-chip">🎮 Java & Bedrock (19132)</span>
+          <span class="hero-chip">🎁 Kits semanales</span>
         </div>
       </div>
     </section>
@@ -631,7 +649,8 @@
           ? `<button class="rank-buy" style="opacity:.55;cursor:default" disabled>RANGO BASE</button>`
           : `<button class="rank-buy" onclick="addItem('${r.name} (${rankMode==='perm'?'Perm.':rankMode==='temp'?'30 días':'Ascenso'})', ${price})">AÑADIR</button>`;
         const priceHtml = price === null ? `<b>—</b><small>${sub}</small>` : `<b>${oldPrice}${fmt(price)}</b><small>${sub}</small>`;
-        return `<article class="rank-card" style="--tone:${r.tone}">${badge}<div class="rank-fig"><img src="${r.img}" alt="${r.name}" /></div><div class="rank-body"><div class="rank-head"><img src="${r.badge}" alt="${r.name}" /></div><div class="rank-price">${priceHtml}</div><ul class="rank-perks">${r.short.map(s=>`<li>${s}</li>`).join('')}</ul><div class="rank-actions"><button class="rank-info" onclick="openRankDetail(${i})" aria-label="Ver detalles de ${r.name}">i</button>${btn}</div></div></article>`;
+        const crown = r.id === 'aetdra' ? '<span class="rank-crown">★ MÁS COMPLETO</span>' : r.id === 'wyvern' ? '<span class="rank-crown" style="background:linear-gradient(135deg,#ff4d8d,#b52c70);color:#fff">🔥 POPULAR</span>' : '';
+        return `<article class="rank-card" style="--tone:${r.tone}">${crown}${badge}<div class="rank-fig"><img src="${r.img}" alt="${r.name}" /></div><div class="rank-body"><div class="rank-head"><img src="${r.badge}" alt="${r.name}" /></div><div class="rank-price">${priceHtml}<span class="rank-scope">🌐 Red global</span></div><ul class="rank-perks">${r.short.map(s=>`<li>${s}</li>`).join('')}</ul><div class="rank-actions"><button class="rank-info" onclick="openRankDetail(${i})" aria-label="Ver detalles de ${r.name}">i</button>${btn}</div></div></article>`;
       }).join('');
     }
 
@@ -654,8 +673,14 @@
 
     function setExtraTab(t){
       document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+      const tagMap = {
+        llaves: '<span class="meta-tag">📦 Ítem físico</span><span class="meta-tag ok">💸 Ahorro web</span>',
+        pase: '<span class="meta-tag ok">🏆 18 niveles</span><span class="meta-tag be">⏳ Temporada</span>',
+        varitas: '<span class="meta-tag">📦 Ítem físico</span><span class="meta-tag ok">⚡ Venta cofre</span>',
+        skins: '<span class="meta-tag ok">✨ Exclusiva web</span><span class="meta-tag be">♾️ Permanente</span>'
+      };
       const g = document.getElementById('extraGrid');
-      g.innerHTML = extras[t].map(p => `<article class="prod"><img src="${p.img}" alt="${p.name}" /><div><h3>${p.name}</h3><div class="price">${fmt(p.price)}</div><p>${p.desc}</p><button class="btn btn-fire" onclick="addItem('${p.name}', ${p.price})">AÑADIR</button></div></article>`).join('');
+      g.innerHTML = extras[t].map(p => `<article class="prod"><img src="${p.img}" alt="${p.name}" /><div><h3>${p.name}</h3><div class="meta-tags">${tagMap[t]||''}</div><div class="price">${fmt(p.price)}</div><p>${p.desc}</p><button class="btn btn-fire" onclick="addItem('${p.name}', ${p.price})">AÑADIR</button></div></article>`).join('');
     }
 
     function openRankDetail(i){
