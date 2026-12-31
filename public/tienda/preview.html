@@ -107,8 +107,12 @@
     .subtab:hover{color:var(--ink)}
     .subtab.active{background:linear-gradient(180deg,#ff8028,#f1550e);color:#fff;box-shadow:0 3px var(--fire-dk)}
 
-    /* Ranks */
-    .rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:end;padding-top:18px}
+    /* Ranks — single row rising staircase (escalera) */
+    .rank-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;padding-top:18px}
+    .rank-card:nth-child(1) .rank-perks{min-height:165px}
+    .rank-card:nth-child(2) .rank-perks{min-height:200px}
+    .rank-card:nth-child(3) .rank-perks{min-height:235px}
+    .rank-card:nth-child(4) .rank-perks{min-height:270px}
     .rank-card{--tone:#342780;position:relative;display:flex;flex-direction:column;transition:transform .2s ease}
     .rank-card:hover{transform:translateY(-6px)}
     .discount-tag{position:absolute;top:12px;right:12px;z-index:4;background:#ffb627;color:#3d1504;font:.78rem Lilita;padding:4px 9px;border-radius:999px;box-shadow:0 3px rgba(0,0,0,.22);transform:rotate(6deg)}
@@ -241,12 +245,15 @@
     .toast.show{opacity:1;transform:none}
 
     @media(max-width:1100px){
-      .rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .king-card,.mode-split,.kit-grid{grid-template-columns:1fr}
       .king-card{text-align:center}
       .king-perks{grid-template-columns:1fr;text-align:left}
       .king-durs,.king-buy-row{justify-content:center}
       .prod-grid,.two-col{grid-template-columns:1fr}
+    }
+    @media(max-width:960px){
+      .rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .rank-card .rank-perks{min-height:0 !important}
     }
     @media(max-width:860px){
       .rail{transform:translateX(-100%)}
