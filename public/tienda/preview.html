@@ -113,7 +113,34 @@
     .rank-card:nth-child(2) .rank-perks{min-height:212px}
     .rank-card:nth-child(3) .rank-perks{min-height:250px}
     .rank-card:nth-child(4) .rank-perks{min-height:288px}
-    .rank-crown{position:absolute;top:-4px;left:50%;transform:translateX(-50%);z-index:5;background:linear-gradient(135deg,#ffb627,#f0550e);color:#2b0e04;font:.74rem Lilita;padding:4px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 3px rgba(0,0,0,.22);letter-spacing:.04em}
+    .rank-crown{position:absolute;top:-22px;left:50%;transform:translateX(-50%);z-index:6;background:linear-gradient(135deg,#ffb627,#f0550e);color:#2b0e04;font:.82rem Lilita;padding:6px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 12px rgba(240,85,14,.42),0 2px #8a2806;letter-spacing:.05em;border:2px solid #fff}
+    .rank-card.popular .rank-body{box-shadow:0 8px #b52c70,0 0 0 4px rgba(255,77,141,.28),0 18px 34px rgba(181,44,112,.22)}
+    .rank-card.featured .rank-body{box-shadow:0 8px #531aa8,0 0 0 4px rgba(255,182,39,.4),0 18px 34px rgba(118,41,223,.24)}
+    /* Buyers strip (like NauticMC) */
+    .buyers-wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:stretch}
+    .top-donor{background:linear-gradient(155deg,#fff4cc,#ffd466);border:3px solid #d98212;border-radius:20px;padding:18px;text-align:center;box-shadow:0 6px #b56509;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .top-donor .tag{background:#b82214;color:#fff;font:.74rem Lilita;padding:4px 12px;border-radius:999px;margin-bottom:8px;letter-spacing:.05em}
+    .top-donor img{width:64px;height:118px;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(80,35,0,.3));margin-bottom:6px}
+    .top-donor b{font:1.25rem Lilita;color:#3d1804}
+    .top-donor small{color:#7a3e08;font-weight:800;font-size:.82rem}
+    .recent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-content:center}
+    .buyer{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center;transition:transform .15s,border-color .15s}
+    .buyer:hover{transform:translateY(-3px);border-color:var(--fire)}
+    .buyer img{width:46px;height:46px;border-radius:8px;image-rendering:pixelated;box-shadow:0 4px 8px rgba(0,0,0,.18);margin-bottom:6px}
+    .buyer b{display:block;font:.92rem Lilita;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .buyer span{display:block;font:.76rem Nunito;font-weight:800;color:var(--muted)}
+    /* Payment strip */
+    .pay-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;padding-top:18px;border-top:2px dashed var(--line)}
+    .pay-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:11px;padding:8px 14px;font:.86rem Nunito;font-weight:900;color:#4a261a;box-shadow:0 3px #f0d7c7}
+    /* Nick live skin preview */
+    .skin-preview{display:flex;align-items:center;gap:16px;background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+    .skin-preview img{width:68px;height:68px;border-radius:12px;image-rendering:pixelated;background:#fff;border:2px solid var(--line);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+    .skin-preview b{display:block;font:1.1rem Lilita;color:var(--ink)}
+    .skin-preview span{display:block;font-size:.84rem;color:var(--muted);font-weight:800}
+    @media(max-width:960px){
+      .buyers-wrap{grid-template-columns:1fr}
+      .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
     .rank-scope{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:999px;font:.74rem Nunito;font-weight:900;background:color-mix(in srgb,var(--tone) 12%,#fff);color:var(--tone)}
     .rank-buy{position:relative;overflow:hidden}
     .rank-buy::after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);transition:transform .5s ease}
@@ -463,6 +490,26 @@
         </div>
       </section>
 
+      <!-- COMUNIDAD / COMPRAS RECIENTES (demo visual estilo NauticMC) -->
+      <section id="comunidad" class="sec">
+        <h2 class="sec-pill" style="--pill:#e0860e"><img src="/tienda/monedas/1000.png" alt="" />COMUNIDAD · DEMO</h2>
+        <p class="sec-sub">Ejemplo visual de cómo se mostrará el <b>Top Donador</b> y las últimas compras al conectar los datos reales de <b>Tebex</b>.</p>
+        <div class="buyers-wrap">
+          <div class="top-donor">
+            <span class="tag">👑 TOP DONADOR</span>
+            <img src="https://mc-heads.net/body/Steve/120" onerror="this.src='/tienda/rangos/king.png'" alt="Top donador" />
+            <b>EjemploVIP</b>
+            <small>Datos de muestra · Tebex</small>
+          </div>
+          <div class="recent-grid">
+            <div class="buyer"><img src="https://mc-heads.net/avatar/Steve/64" onerror="this.src='/favicon.png'" alt="" /><b>JugadorDemo1</b><span>Rango Wyvern</span></div>
+            <div class="buyer"><img src="https://mc-heads.net/avatar/Alex/64" onerror="this.src='/favicon.png'" alt="" /><b>JugadorDemo2</b><span>500 monedas</span></div>
+            <div class="buyer"><img src="https://mc-heads.net/avatar/Notch/64" onerror="this.src='/favicon.png'" alt="" /><b>JugadorDemo3</b><span>5 llaves Blaze</span></div>
+            <div class="buyer"><img src="/favicon.png" alt="" /><b>.Space121</b><span>Bedrock · Pase</span></div>
+          </div>
+        </div>
+      </section>
+
       <!-- CÓMO COMPRAR -->
       <section id="comprar" class="sec">
         <h2 class="sec-pill" style="--pill:#2868b8">¿CÓMO COMPRAR?</h2>
@@ -474,8 +521,17 @@
         <div class="trust">
           <div><b>Permanente o 30 días</b><span>Sin renovación automática</span></div>
           <div><b>Ascensos justos</b><span>Pagas solo la diferencia</span></div>
-          <div><b>Pagos con Tebex</b><span>Cuando se habiliten</span></div>
+          <div><b>Pagos con Tebex</b><span>Checkout seguro HTTPS</span></div>
           <div><b>Soporte en Discord</b><span>Atención del equipo</span></div>
+        </div>
+        <div class="pay-strip" aria-label="Métodos de pago soportados por Tebex">
+          <span class="pay-pill">💳 Visa</span>
+          <span class="pay-pill">💳 Mastercard</span>
+          <span class="pay-pill">🅿️ PayPal</span>
+          <span class="pay-pill">📱 Google Pay</span>
+          <span class="pay-pill">🍎 Apple Pay</span>
+          <span class="pay-pill">🔒 Tebex Checkout</span>
+          <span class="pay-pill">🌍 +50 métodos locales</span>
         </div>
       </section>
 
@@ -483,9 +539,11 @@
       <section id="faq" class="sec">
         <h2 class="sec-pill" style="--pill:#1fa45b">PREGUNTAS FRECUENTES</h2>
         <div class="faq">
-          <details open><summary>¿Qué pasa si compro un rango superior teniendo ya uno anterior?</summary><p>Solo pagas la diferencia en la pestaña <b>Ascensos</b>. Se sustituye únicamente tu grupo VIP global anterior y se conservan tus permisos, equipo y beneficios temporales.</p></details>
-          <details><summary>¿Las monedas de Skyblock sirven en otras modalidades?</summary><p>No. Se administran con <b>ExcellentEconomy</b> en la base local de Skyblock sin sincronización entre servidores.</p></details>
-          <details><summary>¿Puedo comprar si juego desde Bedrock?</summary><p>Sí. Escribe tu nombre tal como aparece dentro del servidor (con el punto inicial y guiones bajos de Floodgate, por ejemplo <code>.Space121</code>).</p></details>
+          <details open><summary>¿Qué pasa si compro un rango superior teniendo ya uno anterior?</summary><p>Solo pagas la diferencia en la pestaña <b>Ascensos</b> (requiere tener el rango permanente anterior). Al entregarse, se sustituye únicamente tu grupo VIP global previo en LuckPerms; tus grupos de equipo, permisos individuales y beneficios temporales se conservan intactos.</p></details>
+          <details><summary>¿Cómo funciona King si ya tengo un rango global?</summary><p><b>King</b> se aplica con el contexto exclusivo <code>server=skyblock</code>. En Skyblock disfrutas de todas sus ventajas (y heredas Aetdra), mientras que en el resto de la network conservas tu rango global (por ejemplo, Eternal).</p></details>
+          <details><summary>¿Las monedas de Skyblock sirven en otras modalidades?</summary><p>No. El saldo premium se administra con <b>ExcellentEconomy</b> en SQLite local de Skyblock, sin transferencias ni sincronización entre servidores. Se consulta con <code>/coins</code> y se gasta en <code>/coinshop</code>.</p></details>
+          <details><summary>¿Puedo comprar si juego desde Bedrock o estoy desconectado?</summary><p>Sí. Para <b>Bedrock</b>, escribe tu nombre exacto con el punto inicial y guiones bajos de Floodgate (ej.: <code>.Space121</code>). Las monedas se pueden acreditar a jugadores desconectados que ya hayan entrado al menos una vez a Skyblock; en cambio, las <b>llaves</b> y <b>varitas</b> son ítems físicos y requieren estar conectado con espacio en el inventario.</p></details>
+          <details><summary>¿Qué métodos de pago estarán disponibles y cuánto tarda la entrega?</summary><p>Los pagos se procesarán de forma segura mediante <b>Tebex</b> (tarjetas Visa/Mastercard, PayPal, Google Pay, Apple Pay y más de 50 métodos locales según tu país). Una vez confirmado el pago, la entrega automática se procesa normalmente en pocos minutos; si tienes cualquier inconveniente, abre un ticket en nuestro Discord con tu comprobante.</p></details>
         </div>
       </section>
 
@@ -538,9 +596,15 @@
       <button class="dlg-close" onclick="nickDlg.close()">×</button>
     </div>
     <div class="dlg-body">
-      <p style="margin:0 0 8px;color:var(--muted)">Para Bedrock, incluye el punto inicial de Floodgate (ej. <code>.Space121</code>).</p>
+      <div class="skin-preview">
+        <img id="skinHead" src="/favicon.png" alt="Vista previa de skin" />
+        <div>
+          <b id="skinStatus">Escribe tu nick para ver tu skin</b>
+          <span id="skinHint">Java muestra tu avatar público · Bedrock usa punto inicial (ej. .Space121)</span>
+        </div>
+      </div>
       <form onsubmit="saveNick(event)">
-        <input class="nick-input" id="nickInput" maxlength="20" placeholder="Ej. Steve o .Space121" required />
+        <input class="nick-input" id="nickInput" maxlength="20" placeholder="Ej. Steve, Notch o .Space121" oninput="previewSkin(this.value)" required />
         <button class="btn btn-fire" style="width:100%" type="submit">GUARDAR NICK</button>
       </form>
     </div>
@@ -649,8 +713,9 @@
           ? `<button class="rank-buy" style="opacity:.55;cursor:default" disabled>RANGO BASE</button>`
           : `<button class="rank-buy" onclick="addItem('${r.name} (${rankMode==='perm'?'Perm.':rankMode==='temp'?'30 días':'Ascenso'})', ${price})">AÑADIR</button>`;
         const priceHtml = price === null ? `<b>—</b><small>${sub}</small>` : `<b>${oldPrice}${fmt(price)}</b><small>${sub}</small>`;
-        const crown = r.id === 'aetdra' ? '<span class="rank-crown">★ MÁS COMPLETO</span>' : r.id === 'wyvern' ? '<span class="rank-crown" style="background:linear-gradient(135deg,#ff4d8d,#b52c70);color:#fff">🔥 POPULAR</span>' : '';
-        return `<article class="rank-card" style="--tone:${r.tone}">${crown}${badge}<div class="rank-fig"><img src="${r.img}" alt="${r.name}" /></div><div class="rank-body"><div class="rank-head"><img src="${r.badge}" alt="${r.name}" /></div><div class="rank-price">${priceHtml}<span class="rank-scope">🌐 Red global</span></div><ul class="rank-perks">${r.short.map(s=>`<li>${s}</li>`).join('')}</ul><div class="rank-actions"><button class="rank-info" onclick="openRankDetail(${i})" aria-label="Ver detalles de ${r.name}">i</button>${btn}</div></div></article>`;
+        const extraCls = r.id === 'wyvern' ? ' popular' : r.id === 'aetdra' ? ' featured' : '';
+        const crown = r.id === 'aetdra' ? '<span class="rank-crown">★ MÁS COMPLETO</span>' : r.id === 'wyvern' ? '<span class="rank-crown" style="background:linear-gradient(135deg,#ff4d8d,#b52c70);color:#fff">🔥 MÁS POPULAR</span>' : '';
+        return `<article class="rank-card${extraCls}" style="--tone:${r.tone}">${crown}${badge}<div class="rank-fig"><img src="${r.img}" alt="${r.name}" /></div><div class="rank-body"><div class="rank-head"><img src="${r.badge}" alt="${r.name}" /></div><div class="rank-price">${priceHtml}<span class="rank-scope">🌐 Red global</span></div><ul class="rank-perks">${r.short.map(s=>`<li>${s}</li>`).join('')}</ul><div class="rank-actions"><button class="rank-info" onclick="openRankDetail(${i})" aria-label="Ver detalles de ${r.name}">i</button>${btn}</div></div></article>`;
       }).join('');
     }
 
@@ -713,11 +778,44 @@
       cartDlg.showModal();
     }
 
-    function openNick(){ document.getElementById('nickInput').value = nick; nickDlg.showModal(); }
+    function openNick(){ document.getElementById('nickInput').value = nick; previewSkin(nick); nickDlg.showModal(); }
+    function previewSkin(val){
+      const v = (val || '').trim();
+      const head = document.getElementById('skinHead');
+      const st = document.getElementById('skinStatus');
+      const hint = document.getElementById('skinHint');
+      if (!v){ head.src = '/favicon.png'; st.textContent = 'Escribe tu nick para ver tu skin'; hint.textContent = 'Java muestra tu avatar público · Bedrock usa punto inicial'; return; }
+      if (v.startsWith('.')){
+        head.src = '/favicon.png';
+        st.textContent = v + ' · Edición Bedrock';
+        hint.textContent = 'Formato Floodgate detectado (puerto 19132).';
+        return;
+      }
+      if (/^[A-Za-z0-9_]{3,16}$/.test(v)){
+        clearTimeout(window._sk);
+        st.textContent = 'Buscando skin de ' + v + '...';
+        window._sk = setTimeout(() => {
+          head.onerror = () => { head.src = '/favicon.png'; st.textContent = v + ' · No encontrada'; hint.textContent = 'Si es no-premium o Bedrock, usa el nick exacto del servidor.'; };
+          head.onload = () => { st.textContent = v + ' · Skin Java encontrada'; hint.textContent = 'Avatar cargado correctamente.'; };
+          head.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(v) + '/128';
+        }, 320);
+      } else {
+        head.src = '/favicon.png';
+        st.textContent = 'Nick no válido';
+        hint.textContent = 'Usa entre 3 y 16 caracteres (o punto inicial para Bedrock).';
+      }
+    }
     function saveNick(e){
       e.preventDefault();
       nick = document.getElementById('nickInput').value.trim();
       document.getElementById('railNick').textContent = nick || 'Invitado →';
+      const railImg = document.querySelector('.login-card img');
+      if (nick && !nick.startsWith('.') && /^[A-Za-z0-9_]{3,16}$/.test(nick)) {
+        railImg.onerror = () => { railImg.src = '/favicon.png'; };
+        railImg.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(nick) + '/64';
+      } else {
+        railImg.src = '/favicon.png';
+      }
       nickDlg.close();
       showToast('Nick guardado: ' + nick);
     }
