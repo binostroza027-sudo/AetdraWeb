@@ -1,0 +1,293 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vista previa completa Â· Tienda AetdraMC</title>
+  <link rel="icon" href="/favicon.png" />
+  <style>
+    @font-face{font-family:Nunito;src:url(/tienda/recursos/ba344451eab25b217a.woff2);font-weight:200 1000}
+    @font-face{font-family:Lilita;src:url(/tienda/recursos/d2575d4fa3632580aa.woff2)}
+    *{box-sizing:border-box}
+    :root{
+      --bg:#120806;
+      --surface:#1d0e0a;
+      --card:#27130d;
+      --line:#4a2316;
+      --fire:#ff6a13;
+      --gold:#ffb627;
+      --red:#b82514;
+      --cream:#fff6ea;
+      --muted:#d9b8a3;
+    }
+    body{margin:0;background:var(--bg);color:var(--cream);font:600 16px/1.5 Nunito,system-ui,sans-serif}
+    a,button{color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+    h1,h2,h3,.display{font-family:Lilita,sans-serif;font-weight:400;margin:0}
+
+    /* Top bar */
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(12,6,5,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .topbar-inner{width:min(1180px,100% - 32px);margin:auto;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:10px;font:1.4rem Lilita;letter-spacing:.03em}
+    .brand img{width:42px;height:42px}
+    .nav{display:flex;gap:18px;font:1rem Lilita;text-transform:uppercase}
+    .nav a:hover,.nav a.active{color:var(--gold)}
+    .ip-pill{background:#2d140c;border:1px solid #6c331e;border-radius:10px;padding:7px 14px;font:700 .88rem Nunito;color:var(--gold);white-space:nowrap}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden;border-bottom:3px solid var(--fire);background:radial-gradient(ellipse at 72% 35%, #ff8b2b33, transparent 52%),linear-gradient(120deg,#2a0b07,#7a1d0f 52%,#340b08)}
+    .hero::before{content:'';position:absolute;inset:0;background:url(/tienda/recursos/427617ce12d0dd2175.jpg) center/cover;mix-blend-mode:soft-light;opacity:.5}
+    .hero-inner{position:relative;width:min(1180px,100% - 32px);margin:auto;padding:56px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:#3e0d08;border:1px solid #8a3519;color:var(--gold);padding:6px 14px;border-radius:999px;font:700 .82rem Nunito;text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px}
+    .hero h1{font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;text-shadow:0 5px #380a06}
+    .hero h1 span{color:var(--gold)}
+    .hero p{color:#f6dfd0;max-width:48ch;margin:16px 0 26px;font-size:1.08rem}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:10px;font:1.05rem Lilita;letter-spacing:.02em;border:0;transition:transform .12s,filter .12s}
+    .btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+    .btn-primary{background:var(--gold);color:#2a0f04;box-shadow:0 4px #b8680a}
+    .btn-secondary{background:#2d120a;color:var(--cream);border:1px solid #753821;box-shadow:0 4px #180804}
+    .hero-art{display:flex;justify-content:center;align-items:center}
+    .hero-art img{width:min(340px,100%);filter:drop-shadow(0 18px 28px #00000088)}
+
+    /* Main container */
+    .wrap{width:min(1180px,100% - 32px);margin:auto;padding:44px 0 64px}
+    .sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+    .sec-head h2{font-size:clamp(1.7rem,3vw,2.3rem);text-transform:uppercase}
+    .sec-head h2 span{color:var(--fire)}
+    .sec-head p{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+
+    /* Trust strip */
+    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:44px}
+    .trust-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+    .trust-item b{display:block;font:1.15rem Lilita;color:var(--gold);margin-bottom:2px}
+    .trust-item span{color:var(--muted);font-size:.88rem}
+
+    /* Category cards */
+    .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:46px}
+    .cat{background:linear-gradient(160deg,#2d150e,#1b0d09);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;box-shadow:0 6px #100604;transition:border-color .15s,transform .15s}
+    .cat:hover{border-color:var(--fire);transform:translateY(-3px)}
+    .cat img{width:84px;height:84px;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 6px 8px #0006)}
+    .cat h3{font-size:1.35rem;margin-bottom:4px}
+    .cat p{margin:0;color:var(--muted);font-size:.9rem}
+
+    /* All 5 ranks */
+    .ranks-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:46px}
+    .rank{background:var(--card);border:1px solid #592a1a;border-top:4px solid var(--tone);border-radius:14px;padding:16px 12px;text-align:center;display:flex;flex-direction:column}
+    .rank .hero-img{height:112px;object-fit:contain;margin:0 auto 6px;filter:drop-shadow(0 6px 8px #0007)}
+    .rank .rank-badge{max-width:100%;height:30px;object-fit:contain;image-rendering:pixelated;margin:0 auto 6px}
+    .rank .scope{font-size:.78rem;color:var(--muted);margin-bottom:4px}
+    .rank .price{font:1.3rem Lilita;color:var(--gold);margin:2px 0}
+    .rank .alt{font-size:.78rem;color:#eccbb8;margin-bottom:12px}
+    .rank .btn{margin-top:auto;width:100%;padding:9px 10px;font-size:.92rem;background:var(--tone);color:#fff;box-shadow:0 3px #00000055}
+
+    /* Featured + info layout */
+    .grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:start}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+    .info-list{display:grid;gap:12px;margin-top:14px}
+    .info-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+    .info-card h3{font-size:1.12rem;color:var(--gold);margin-bottom:4px}
+    .info-card p{margin:0;color:var(--muted);font-size:.92rem}
+    .support{background:linear-gradient(135deg,#3b1109,#8f240e);border:1px solid #c7471a;border-radius:14px;padding:20px}
+    .support h3{font-size:1.3rem;margin-bottom:6px}
+    .support p{margin:0 0 14px;font-size:.94rem;color:#fce4d6}
+
+    footer{border-top:3px solid var(--fire);background:#0c0504;color:var(--muted);padding:30px 16px;font-size:.9rem}
+    .foot-inner{width:min(1180px,100% - 32px);margin:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+    .foot-brand{display:flex;align-items:center;gap:10px;color:var(--cream);font:1.2rem Lilita}
+    .foot-brand img{width:38px;height:38px}
+    .foot-links{display:flex;flex-wrap:wrap;gap:16px}
+    .foot-links a:hover{color:var(--gold)}
+
+    @media(max-width:980px){
+      .ranks-5{grid-template-columns:repeat(2,1fr)}
+      .cats,.trust{grid-template-columns:repeat(2,1fr)}
+      .hero-inner,.grid-2{grid-template-columns:1fr;text-align:center}
+      .hero p{margin-inline:auto}
+      .cta-row{justify-content:center}
+      .nav{display:none}
+    }
+    @media(max-width:560px){
+      .ranks-5,.cats,.trust{grid-template-columns:1fr}
+      .ip-pill{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#"><img src="/favicon.png" alt="AetdraMC" />AETDRA</a>
+      <nav class="nav">
+        <a href="/">Inicio</a>
+        <a class="active" href="#">Tienda</a>
+        <a href="#rangos">Rangos</a>
+        <a href="#categorias">Skyblock</a>
+        <a href="https://discord.aetdramc.live/">Discord</a>
+      </nav>
+      <div class="ip-pill">play.aetdramc.live Â· Java y BE (19132)</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge">Tienda oficial Â· Vista previa completa</div>
+        <h1>Potencia tu aventura en <span>AetdraMC</span></h1>
+        <p>Rangos VIP globales, rango exclusivo King para Skyblock, monedas premium, llaves, varitas de venta y skins exclusivas web. Compatible con Java y Bedrock (puerto 19132).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#rangos">Ver rangos VIP</a>
+          <a class="btn btn-secondary" href="#categorias">Explorar categorÃ­as</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/tienda/recursos/e68545bc44cdc7779b.webp" alt="Logo AetdraMC" />
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="trust" aria-label="Resumen de la tienda">
+      <div class="trust-item"><b>Java y Bedrock</b><span>Puerto Bedrock: 19132</span></div>
+      <div class="trust-item"><b>Permanente o 30 dÃ­as</b><span>TÃº eliges la duraciÃ³n</span></div>
+      <div class="trust-item"><b>Ascensos por diferencia</b><span>Mejora tu rango sin perder nada</span></div>
+      <div class="trust-item"><b>Soporte en Discord</b><span>Ayuda con compras y entregas</span></div>
+    </section>
+
+    <section id="categorias">
+      <div class="sec-head">
+        <div>
+          <h2>Elige una <span>categorÃ­a</span></h2>
+          <p>Acceso directo a cada secciÃ³n de la tienda de AetdraMC.</p>
+        </div>
+      </div>
+      <div class="cats">
+        <a class="cat" href="/tienda/index.html#rangos">
+          <img src="/tienda/rangos/aetdra.png" alt="Rangos VIP" />
+          <h3>Rangos VIP</h3>
+          <p>Revenant, Eternal, Wyvern y Aetdra</p>
+        </a>
+        <a class="cat" href="/tienda/index.html#skyblock/king">
+          <img src="/tienda/rangos/king.png" alt="King Skyblock" />
+          <h3>King Skyblock</h3>
+          <p>Permanente, 30 dÃ­as y ascenso</p>
+        </a>
+        <a class="cat" href="/tienda/index.html#skyblock/monedas">
+          <img src="/tienda/monedas/1000.png" alt="Monedas Skyblock" />
+          <h3>Monedas</h3>
+          <p>250, 500 y 1.000 para /coinshop</p>
+        </a>
+        <a class="cat" href="/tienda/index.html#skyblock/llaves">
+          <img src="/tienda/llaves/amethyst.png" alt="Llaves y Extras" />
+          <h3>Llaves y Extras</h3>
+          <p>Cajas, pase, varitas y skins</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="rangos">
+      <div class="sec-head">
+        <div>
+          <h2>Todos los <span>rangos</span></h2>
+          <p>Compara precios permanentes, temporales (30 dÃ­as) y ascensos.</p>
+        </div>
+      </div>
+      <div class="ranks-5">
+        <article class="rank" style="--tone:#342780">
+          <img class="hero-img" src="/tienda/rangos/revenant.png" alt="Revenant" />
+          <img class="rank-badge" src="/tienda/recursos/01a71cf7c12093ff1a.png" alt="Revenant" />
+          <div class="scope">Rango global</div>
+          <div class="price">4,99 USD</div>
+          <div class="alt">30 dÃ­as: 2,49 USD</div>
+          <a class="btn" href="/tienda/index.html#rangos/revenant">Ver detalles</a>
+        </article>
+        <article class="rank" style="--tone:#6c738f">
+          <img class="hero-img" src="/tienda/rangos/eternal.png" alt="Eternal" />
+          <img class="rank-badge" src="/tienda/recursos/43fbcae49a405d41df.png" alt="Eternal" />
+          <div class="scope">Rango global</div>
+          <div class="price">9,99 USD</div>
+          <div class="alt">30d: 4,99 Â· Asc.: 5 USD</div>
+          <a class="btn" href="/tienda/index.html#rangos/eternal">Ver detalles</a>
+        </article>
+        <article class="rank" style="--tone:#b52c70">
+          <img class="hero-img" src="/tienda/rangos/wyvern.png" alt="Wyvern" />
+          <img class="rank-badge" src="/tienda/recursos/15001d2c7b899cfc21.png" alt="Wyvern" />
+          <div class="scope">Rango global</div>
+          <div class="price">14,99 USD</div>
+          <div class="alt">30d: 7,49 Â· Asc.: 5 USD</div>
+          <a class="btn" href="/tienda/index.html#rangos/wyvern">Ver detalles</a>
+        </article>
+        <article class="rank" style="--tone:#7629df">
+          <img class="hero-img" src="/tienda/rangos/aetdra.png" alt="Aetdra" />
+          <img class="rank-badge" src="/tienda/recursos/5b1f98bf3b4db30f33.png" alt="Aetdra" />
+          <div class="scope">Rango global</div>
+          <div class="price">24,99 USD</div>
+          <div class="alt">30d: 12,49 Â· Asc.: 10 USD</div>
+          <a class="btn" href="/tienda/index.html#rangos/aetdra">Ver detalles</a>
+        </article>
+        <article class="rank" style="--tone:#da8c43">
+          <img class="hero-img" src="/tienda/rangos/king.png" alt="King" />
+          <img class="rank-badge" src="/tienda/recursos/27d91c55629c41de04.png" alt="King" />
+          <div class="scope">Exclusivo Skyblock</div>
+          <div class="price">29,99 USD</div>
+          <div class="alt">30d: 14,99 Â· Asc.: 5 USD</div>
+          <a class="btn" href="/tienda/index.html#skyblock/king">Ver detalles</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="sec-head" style="margin-bottom:8px">
+          <div>
+            <h2>InformaciÃ³n de <span>compra y entrega</span></h2>
+            <p>Todo lo que debes saber antes de adquirir un paquete.</p>
+          </div>
+        </div>
+        <div class="info-list">
+          <div class="info-card">
+            <h3>Rangos globales vs King</h3>
+            <p><b>Revenant, Eternal, Wyvern y Aetdra</b> aplican en toda la red. <b>King</b> es exclusivo de Skyblock (<code>server=skyblock</code>) y conserva tu rango global en el resto de servidores.</p>
+          </div>
+          <div class="info-card">
+            <h3>Entregas en Skyblock (Java y Bedrock)</h3>
+            <p>Las monedas premium (<b>ExcellentEconomy</b>) son locales de Skyblock. Si juegas en <b>Bedrock</b>, usa el punto inicial y guiones bajos de Floodgate (ej.: <code>.Space121</code>).</p>
+          </div>
+          <div class="info-card">
+            <h3>Llaves y varitas fÃ­sicas</h3>
+            <p>Son Ã­tems fÃ­sicos: debes estar <b>conectado en Skyblock</b> con espacio libre en el inventario al recibirlos.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="info-list">
+        <div class="info-card">
+          <h3>Skins exclusivas web</h3>
+          <p><b>Floral (4,49 USD)</b> y <b>Allay (3,99 USD)</b>: desbloqueo permanente por cuenta en Skyblock para tu espada de netherita.</p>
+        </div>
+        <div class="info-card">
+          <h3>Pase de batalla premium</h3>
+          <p><b>1,99 USD</b> en web (ahorro de 0,26 USD vs canje de 250 monedas en juego). Activa los 18 niveles con recompensa premium.</p>
+        </div>
+        <div class="support">
+          <h3>Â¿Necesitas ayuda?</h3>
+          <p>Abre un ticket en nuestro Discord si tienes dudas con un ascenso, pago o entrega.</p>
+          <a class="btn btn-primary" href="https://discord.aetdramc.live/">Entrar a Discord</a>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <div class="foot-brand"><img src="/favicon.png" alt="AetdraMC" />AetdraMC</div>
+      <div class="foot-links">
+        <a href="/terminos">TÃ©rminos</a>
+        <a href="/privacidad">Privacidad</a>
+        <a href="/cookies">Cookies</a>
+        <a href="https://discord.aetdramc.live/">Soporte</a>
+      </div>
+      <span>Vista previa local Â· No publicada en la web</span>
+    </div>
+  </footer>
+</body>
+</html>
+
