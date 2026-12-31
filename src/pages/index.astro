@@ -20,7 +20,7 @@ const pasos = [
 ];
 const preguntas = [
   ['¿Necesito una cuenta premium?', 'No. Si no eres premium, crea tu cuenta con /register al entrar y usa /login las siguientes veces.'],
-  ['¿Puedo entrar desde Bedrock?', 'Por ahora, anunciamos AetdraMC para Minecraft Java.'],
+  ['¿Puedo entrar desde Bedrock?', 'Sí. Entra desde Minecraft Bedrock con la dirección play.aetdramc.live y el puerto 19132.'],
   ['¿Tengo que registrarme en la web?', 'No. La web no tiene cuentas: todo se hace dentro del juego.'],
   ['¿Por qué me pide descargar un pack?', 'Si el servidor te solicita un pack de recursos, acéptalo para ver sus objetos y menús.'],
   ['¿Dónde pido ayuda?', 'En nuestro Discord: el equipo y la comunidad te echarán una mano.'],
@@ -35,7 +35,7 @@ const preguntas = [
         <Image class="zorro" src={logo} alt="Logo de AetdraMC: un zorro naranja de estilo pixelado" width={440} loading="eager" />
       </div>
       <div class="mensaje">
-        <div class="modo"><Pixel nombre="bloque" tam={22} /> Minecraft Java · Skyblock</div>
+        <div class="modo"><Pixel nombre="bloque" tam={22} /> Java y Bedrock · Skyblock</div>
         <h1>Tu aventura <span>arde aquí</span></h1>
         <p class="bajada">Comienza en una isla en el cielo, consigue recursos y haz crecer tu mundo bloque a bloque.</p>
         <div class="ip">
@@ -56,7 +56,7 @@ const preguntas = [
   <section class="contenedor datos" aria-label="Datos del servidor">
     <div><Pixel nombre="corazon" tam={28} /><b id="jugadores">–</b><span>jugando ahora</span></div>
     <div><Pixel nombre="pico" tam={28} /><b>Skyblock</b><span>modo principal</span></div>
-    <div><Pixel nombre="bloque" tam={28} /><b>Java</b><span>edición</span></div>
+    <div><Pixel nombre="bloque" tam={28} /><b>Java / BE</b><span>edición (puerto 19132)</span></div>
     <div><Pixel nombre="libro" tam={28} /><b>ES</b><span>idioma</span></div>
   </section>
 

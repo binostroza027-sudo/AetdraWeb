@@ -6,7 +6,7 @@ import logo from '../assets/logo.png';
 import { site } from '../site';
 import '../styles/global.css';
 
-const { titulo, descripcion = 'Servidor de Minecraft Java en español. Entra en play.aetdramc.live.', completo = false } = Astro.props;
+const { titulo, descripcion = 'Servidor de Minecraft Java y Bedrock en español. Entra en play.aetdramc.live.', completo = false } = Astro.props;
 const menu = [
   ['/', 'Inicio'],
   ['/novedades', 'Novedades'],
@@ -62,7 +62,7 @@ const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
   </head>
   <body>
     <div class="tira">
-      <div><span><b>aetdramc.live</b> · Minecraft Java</span><span><a href="/estado">Estado del servidor</a> · <a href={site.discord}>Discord</a></span></div>
+      <div><span><b>aetdramc.live</b> · Minecraft Java y Bedrock</span><span><a href="/estado">Estado del servidor</a> · <a href={site.discord}>Discord</a></span></div>
     </div>
     <header>
       <div class="barra">
