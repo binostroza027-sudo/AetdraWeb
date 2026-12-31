@@ -136,7 +136,7 @@ aside { top: 64px; }
 </aside>
 <main><button class="category-toggle" type="button" onclick="toggleMenu()" aria-controls="categories" aria-label="Abrir categorías">☰ Categorías</button>
 <div id="content"></div>
-<footer><span>AetdraMC · Minecraft Java</span><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a><a href="https://discord.aetdramc.live/">Soporte en Discord ↗</a><span>Pagos mediante Tebex cuando estén habilitados.</span></footer>
+<footer><span>AetdraMC · Minecraft Java y Bedrock (19132)</span><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a><a href="https://discord.aetdramc.live/">Soporte en Discord ↗</a><span>Pagos mediante Tebex cuando estén habilitados.</span></footer>
 </main>
 <dialog id="dialog"><button class="close" onclick="dialog.close()" aria-label="Cerrar">×</button><h2 id="dialogTitle"></h2><div id="body"></div></dialog>
 <script>
@@ -145,17 +145,23 @@ const home=[['rangos','Rangos VIP','new/hero0.png','Cuatro rangos para toda la n
 const order=['king','monedas','pase','llaves','skins','varitas']
 const ranks=['Revenant','Eternal','Wyvern','Aetdra','King']
 const tones=['#342780','#a4a5b7','#b52c70','#7629df','#da8c43']
-const perks=[['Regreso con /back','Hasta 5 hogares','Mesa de trabajo con /craft'],['Cofre de Ender con /ec','Hasta 10 hogares','Comandos de Revenant'],['Vuelo con /fly','Hasta 20 hogares','Alimentación con /feed'],['Curación con /heal','Hogares ilimitados','Hasta 15 warps personales'],['Reparación con /repair','Hogares y warps ilimitados','Vuelo con /fly']]
-const rankItems=ranks.map((name,i)=>({name,img:'new/hero'+i+'.png',id:name.toLowerCase(),tone:tones[i],rank:i,price:['4,99 USD','9,99 USD','14,99 USD','24,99 USD','29,99 USD'][i],desc:i===4?'El rango exclusivo de Skyblock. Accede al kit King, vuela y repara tu equipo.':'Un rango para toda la network con beneficios en cada modalidad.',features:perks[i]}))
+const perks=[
+  ['Regreso con /back, /craft, /nick y /hat','5 hogares · 4 warps · 10 subastas','Perm. 4,99 USD · 30 días 2,49 USD'],
+  ['Añade /ec, /trash, /near y /recipe','10 hogares · 8 warps · 15 subastas','Perm. 9,99 USD · 30 días 4,99 USD · Asc. +5 USD'],
+  ['Añade /feed, /ptime y /pweather','20 hogares · 12 warps · 20 subastas','Perm. 14,99 USD · 30 días 7,49 USD · Asc. +5 USD'],
+  ['Añade /heal y /renamehome','Hogares ilim. · 15 warps · 30 subastas','Perm. 24,99 USD · 30 días 12,49 USD · Asc. +10 USD'],
+  ['Incluye /fly, /repair y color de apodo','Hogares y warps ilim. · 50 subastas','Perm. 29,99 USD · 30 días 14,99 USD · Asc. +5 USD']
+]
+const rankItems=ranks.map((name,i)=>({name,img:'new/hero'+i+'.png',id:name.toLowerCase(),tone:tones[i],rank:i,price:['4,99 USD','9,99 USD','14,99 USD','24,99 USD','29,99 USD'][i],desc:i===4?'Exclusivo de Skyblock (server=skyblock). Hereda ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.':'Rango global permanente para toda la network. También disponible por 30 días (mitad de precio) o por ascenso pagando la diferencia.',features:perks[i]}))
 const data={
 rangos:['Rangos VIP','new/hero0.png',rankItems.slice(0,4)],
 
 king:['Rangos','new/hero4.png',[rankItems[4]]],
-monedas:['Monedas premium','1coin.png',[250,500,1000].map((n,i)=>({name:n.toLocaleString('es-MX')+' monedas',img:(i+1)+'coin.png',id:'monedas-'+n,price:['2,99 USD','4,99 USD','8,99 USD'][i],desc:'Paquete de monedas premium para Skyblock.',features:['Saldo de Skyblock','Canje en la tienda de la modalidad','El pase premium cuesta 250 monedas']}))],
-pase:['Pase de batalla','battlepass.png',[{name:'Pase premium',img:'battlepass.png',id:'pase-premium',price:'250 monedas',desc:'Accede a la ruta premium de recompensas del pase de batalla de Skyblock.',features:['Recompensas premium','Progreso de temporada','Compra disponible en la tienda del juego']}]],
-llaves:['Llaves','sunshine_crate.png',['Sunshine','Blaze','Oceanic','Amethyst'].map((n,i)=>({name:'Llave '+n,img:n.toLowerCase()+'_crate.png',id:'llave-'+i,price:[50,100,200,450][i]+' monedas',desc:'Abre una caja '+n+' en Skyblock.',features:['Una llave '+n,'Uso en Skyblock','Canje en la tienda del juego']}))],
-skins:['Skins de armas','floral.png',['Floral','Allay'].map((n,i)=>({name:'Skin '+n,img:n.toLowerCase()+'.png',id:'skin-'+i,price:[800,760][i]+' monedas',desc:'Cambia la apariencia de tu espada con la skin '+n+'.',features:['Apariencia de espada','Uso en Skyblock','Canje en la tienda del juego']}))],
-varitas:['Varitas de venta','tier1.png',['I','II','III'].map((n,i)=>({name:'Varita '+n,img:'tier'+(i+1)+'.png',id:'varita-'+i,price:[50,75,120][i]+' monedas',desc:'Vende el contenido de tus cofres con una varita de etapa '+n+'.',features:['Varita de venta '+n,'Uso en Skyblock','Canje en la tienda del juego']}))]
+monedas:['Monedas premium','1coin.png',[250,500,1000].map((n,i)=>({name:n.toLocaleString('es-MX')+' monedas',img:(i+1)+'coin.png',id:'monedas-'+n,price:['2,99 USD','4,99 USD','8,99 USD'][i],desc:'Saldo premium exclusivo de Skyblock (ExcellentEconomy). Sin sincronización entre servidores. Se consulta con /coins.',features:['Saldo local de Skyblock','Canje en /coinshop','Compatible con Bedrock (.Nick)']}))],
+pase:['Pase de batalla','battlepass.png',[{name:'Pase premium',img:'battlepass.png',id:'pase-premium',price:'1,99 USD / 250 monedas',desc:'Activa la ruta premium del pase actual en /battlepass (18 niveles con recompensa premium entre 25 niveles).',features:['Recompensas premium en /battlepass','Mantiene el progreso desbloqueado','Ahorro web de 0,26 USD vs canje']}]] ,
+llaves:['Llaves','sunshine_crate.png',['Solar','Blaze','Oceánica','Amatista'].map((n,i)=>({name:'5 llaves · '+n,img:['sunshine','blaze','oceanic','amethyst'][i]+'_crate.png',id:'llave-'+i,price:['1,99 USD','3,99 USD','7,99 USD','17,99 USD'][i],desc:'Paquete de 5 llaves físicas de la caja '+n+' en Skyblock. Requiere espacio en el inventario.',features:['5 llaves físicas (ExcellentCrates)','Canje en juego: '+[250,500,1000,2250][i]+' monedas','Ahorro web: '+['0,26','0,51','1,00','2,24'][i]+' USD']}))],
+skins:['Skins de armas','floral.png',['Floral','Allay'].map((n,i)=>({name:'Skin '+n+' (exclusiva web)',img:n.toLowerCase()+'.png',id:'skin-'+i,price:['4,49 USD','3,99 USD'][i],desc:'Desbloqueo permanente por cuenta en Skyblock. Se aplica a una espada de netherita conservando daño y encantamientos.',features:['Exclusiva de la tienda web','Permiso permanente en Skyblock','Mantiene daño y encantamientos']}))],
+varitas:['Varitas de venta','tier1.png',['I','II','III'].map((n,i)=>({name:'3 varitas · '+n,img:'tier'+(i+1)+'.png',id:'varita-'+i,price:['1,19 USD','1,79 USD','2,89 USD'][i],desc:'Paquete de 3 varitas de venta físicas (AxSellwands). Cada varita tiene su propio contador de usos.',features:[[75,150,250][i]+' usos por varita ('+[225,450,750][i]+' total)','Multiplicador '+['×0,8 · 80 %','×1,0 · 100 %','×1,0 · 100 %'][i],'Canje en juego: '+[150,225,360][i]+' monedas']}))]
 }
 const $=s=>document.querySelector(s),dialog=$('#dialog'),cartItems=[]
 let nick=''
