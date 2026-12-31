@@ -96,14 +96,44 @@ dialog{width:min(510px,92vw);border:1px solid var(--line);border-radius:18px;pad
 @media(max-width:1000px){.rank-grid{grid-template-columns:repeat(2,1fr);row-gap:30px}.mode{display:block}.subnav{grid-template-columns:repeat(2,1fr);margin-bottom:20px}.detail-top{gap:20px}.benefits{grid-template-columns:1fr 1fr}.benefits>div:first-child{grid-column:1/-1}.home-grid{grid-template-columns:1fr}.mini div{gap:5px}.mini a{font-size:13px;padding:9px}}
 @media(max-width:780px){:root{--rail:0px}.mobile{display:inline-block}aside{width:255px;transform:translateX(-100%);transition:transform .2s}aside.open{transform:none;box-shadow:0 0 0 100vw #17070599}header{height:65px;padding:0 17px}header nav{gap:14px}header nav a,header nav button{font-size:16px}header .tools span,header .tools a,.hide{display:none}header .tools{gap:9px}.mobile.closemenu{margin-bottom:18px;text-align:right}.cover{height:217px}.home .cover{height:78vh;min-height:540px}.section{margin-top:-78px;padding:43px 14px 22px}.section-title{font-size:23px;padding:12px 18px}.section-title img{width:42px;height:42px}.mini{padding-top:75px}.mini a{font-size:12px}.detail-art{min-height:240px}.detail-art img{height:230px}.detail-top,.benefits{grid-template-columns:1fr}.detail .primary{width:100%}.rank-art img{height:155px}.rank-art{height:132px}.rank-grid{gap:22px 10px}.subnav a{font-size:15px;padding:10px;gap:8px}.subnav a img{width:28px;height:28px}.list{padding:12px}.products{gap:10px}.product{padding:15px 10px}.product .actions .buy{font-size:13px}.product .info{width:32px}.product h3{font-size:18px}.rank li{min-height:64px}.rank-price{font-size:17px}.rank-title{padding:15px 4px;height:55px}.actions .buy{font-size:14px}.info{width:35px}.intro p{font-size:16px}.home .intro{padding-top:70px}footer{flex-wrap:wrap}}
 @media(max-width:520px){.rank-grid,.products,.subnav{grid-template-columns:1fr}.rank-body{max-width:320px;margin:auto;width:100%}.rank li{min-height:48px}.rank-art{height:168px}.rank-art img{height:185px}.subnav a{min-height:45px}.product{flex-direction:row;text-align:left}.product img{width:38%;height:125px}.product .data{width:auto}.mini div a{max-width:105px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mini a{font-size:12px}.intro h1{font-size:32px}.fox{width:220px}}
+
+/* Navegación compartida con el resto de AetdraMC */
+.site-header { position: sticky; top: 0; left: 0; width: 100%; height: auto; z-index: 20; display: block; padding: 0; background: #0c0605; border-bottom: 1px solid #3d1c11; }
+.site-bar { width: min(1100px, calc(100% - 32px)); margin: auto; min-height: 64px; display: flex; align-items: center; gap: 24px; }
+.site-brand { display: flex; align-items: center; gap: 10px; color: #fff6ea; text-decoration: none; font: 1.4rem Lilita; }
+.site-brand img { width: 46px; height: 46px; object-fit: contain; }
+.site-header .site-nav { display: flex; justify-content: flex-end; flex: 1; gap: 20px; }
+.site-header .site-nav a { color: #fff6ea; font: 1rem Lilita; padding: 14px 0 10px; border-bottom: 3px solid transparent; }
+.site-header .site-nav a:hover, .site-header .site-nav a[aria-current] { color: #ffb627; border-color: #ff6a13; }
+.site-menu, .category-toggle { display: none; }
+aside { top: 64px; }
+@media(max-width: 800px) {
+  .site-bar { flex-wrap: wrap; justify-content: space-between; gap: 0; padding: 8px 0; }
+  .site-menu, .category-toggle { display: inline-block; color: #fff6ea; border: 1px solid #79402d; background: #26130c; padding: 10px 14px; min-height: 44px; font: 1rem Lilita; }
+  .site-header .site-nav { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; padding-bottom: 8px; }
+  .site-header .site-nav[hidden] { display: none; }
+  .site-header .site-nav a { padding: 10px; }
+  .category-toggle { position: absolute; z-index: 3; top: 76px; left: 16px; margin: 0; }
+}
+@media(min-width: 781px) and (max-width: 800px) { aside { top: 64px; } .category-toggle { display: none; } }
+@media(max-width: 780px) { aside { z-index: 19; top: 64px; } .home .intro { padding-top: 70px; } }
 </style>
+<header class="site-header">
+  <div class="site-bar">
+    <a class="site-brand" href="/"><img src="/favicon.png" alt="">AETDRA</a>
+    <button class="site-menu" type="button" aria-expanded="false" aria-controls="site-nav">☰ Menú</button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal" hidden>
+      <a href="/">INICIO</a><a href="/novedades">NOVEDADES</a><a href="/guias">GUÍAS</a><a href="/tops">TOPS</a><a href="/tienda/" aria-current="page">TIENDA</a><a href="/equipo">EQUIPO</a><a href="/estado">ESTADO</a>
+    </nav>
+  </div>
+</header>
 <aside><button class="mobile closemenu" onclick="toggleMenu()">Cerrar ×</button>
 
 <h2>CATEGORÍAS</h2><nav id="categories"></nav>
 <button class="ip" onclick="copyIp()"><small id="ipLabel">Copiar IP del servidor</small><b>play.aetdramc.live</b></button>
 
 </aside>
-<main><header><nav><button class="mobile" onclick="toggleMenu()">☰</button><a href="/">INICIO</a><a href="#rangos">TIENDA</a><a class="hide" href="https://aetdramc.live/guias">GUÍAS</a></nav><div class="tools"><span>ES · <b>USD</b></span><a href="https://discord.aetdramc.live/">DISCORD ↗</a></div></header>
+<main><button class="category-toggle" type="button" onclick="toggleMenu()" aria-controls="categories" aria-label="Abrir categorías">☰ Categorías</button>
 <div id="content"></div>
 <footer><span>AetdraMC · Minecraft Java</span><a href="/terminos">Términos</a><a href="/privacidad">Privacidad</a><a href="/cookies">Cookies</a><a href="https://discord.aetdramc.live/">Soporte en Discord ↗</a><span>Pagos mediante Tebex cuando estén habilitados.</span></footer>
 </main>
@@ -168,6 +198,20 @@ function render(){
  $('#content').innerHTML=k==='inicio'?landing():id?detail(k,id):k==='rangos'?rankView():modeView(k)
  $('aside').classList.remove('open');window.scrollTo(0,0);refresh()
 }
+const siteMenu = document.querySelector('.site-menu');
+const siteNav = document.querySelector('.site-nav');
+siteMenu.addEventListener('click', () => {
+  const expanded = siteMenu.getAttribute('aria-expanded') === 'true';
+  siteMenu.setAttribute('aria-expanded', String(!expanded));
+  siteNav.hidden = expanded;
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && siteMenu.getAttribute('aria-expanded') === 'true') {
+    siteMenu.setAttribute('aria-expanded', 'false');
+    siteNav.hidden = true;
+    siteMenu.focus();
+  }
+});
 window.addEventListener('hashchange',render);render()
 </script>
 </html>
