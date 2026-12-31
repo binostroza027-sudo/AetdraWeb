@@ -159,7 +159,14 @@ const kits=[
   ['Netherita · Protección VI e Irrompibilidad VI','Netherita · Filo VI, Saqueo III e Irrompibilidad VI','Pico, hacha y pala de netherita · Eficiencia VI e Irrompibilidad VI (Pico con Fortuna III)','40 manzanas doradas · 16 encantadas · 64 filetes · 40 zanahorias doradas','Bloques: 16 hierro, 16 oro, 16 esmeralda, 16 diamante · 128 cohetes · 6 tótems · 192 botellas XP'],
   ['Netherita · Protección VII e Irrompibilidad VII','Netherita · Filo VII, Saqueo III e Irrompibilidad VII','Pico, hacha y pala de netherita · Eficiencia VII e Irrompibilidad VII (Pico con Fortuna III)','48 manzanas doradas · 20 encantadas · 64 filetes · 48 zanahorias doradas','Bloques: 20 hierro, 20 oro, 20 esmeralda, 20 diamante · 128 cohetes · 6 tótems · 192 botellas XP']
 ]
-const rankItems=ranks.map((name,i)=>({name,img:'new/hero'+i+'.png',id:name.toLowerCase(),tone:tones[i],rank:i,price:['4,99 USD','9,99 USD','14,99 USD','24,99 USD','29,99 USD'][i],desc:i===4?'Exclusivo de Skyblock (server=skyblock). Hereda ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.':'Rango global permanente para toda la network. También disponible por 30 días (mitad de precio) o por ascenso pagando la diferencia.',features:perks[i],kit:kits[i]}))
+const rankNotes=[
+  ['Reclama /kit revenant cada 7 días.','Al ascender, el nuevo rango sustituye tu VIP global anterior.'],
+  ['Reclama /kit eternal cada 7 días.','Hereda las ventajas y kits de Revenant con esperas independientes.','Al ascender, sustituye únicamente tu VIP global anterior.'],
+  ['Reclama /kit wyvern cada 7 días.','Hereda las ventajas y kits anteriores con esperas independientes.','Al ascender, sustituye únicamente tu VIP global anterior.'],
+  ['Reclama /kit aetdra cada 7 días.','Hereda las ventajas y kits anteriores con esperas independientes.','Al ascender, sustituye únicamente tu VIP global anterior.'],
+  ['Exclusivo de Skyblock (server=skyblock).','Reclama /kit king cada 7 días.','Hereda las ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.']
+]
+const rankItems=ranks.map((name,i)=>({name,img:'new/hero'+i+'.png',id:name.toLowerCase(),tone:tones[i],rank:i,price:['4,99 USD','9,99 USD','14,99 USD','24,99 USD','29,99 USD'][i],desc:i===4?'Exclusivo de Skyblock (server=skyblock). Hereda ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.':'Rango global permanente para toda la network. También disponible por 30 días (mitad de precio) o por ascenso pagando la diferencia.',features:perks[i],kit:kits[i],notes:rankNotes[i]}))
 const data={
 rangos:['Rangos VIP','new/hero0.png',rankItems.slice(0,4)],
 
@@ -201,7 +208,10 @@ function detail(k,id){
  let rank=item.rank!==undefined,category=k==='rangos'?'RANGO GLOBAL':k==='king'?'RANGO EXCLUSIVO DE SKYBLOCK':k==='survival'?'SURVIVAL · COINS':'SKYBLOCK · '+data[k][0].toUpperCase()
  const title=rank?'Rango '+item.name:item.name
  const rows=rank?item.kit:['Entrega al jugador indicado',k==='survival'?'Solo Survival':'Solo Skyblock']
- const content='<div class="detail-top" style="--tone:'+item.tone+'"><div class="detail-art">'+pic(item.img,title)+'</div><div><small>'+category+'</small><h1>'+title+'</h1><p>'+item.desc+'</p><div class="price">'+item.price+'</div><button class="primary" onclick="buy(\''+k+'\','+i+')">'+(item.price.includes('monedas')?'CANJE EN JUEGO':'PRÓXIMAMENTE')+'</button></div></div><div class="benefits"><div><h2>Qué incluye</h2><p>'+title+'</p></div><div><h2>'+ (rank?'Ventajas en Skyblock':'Uso y entrega')+'</h2><ul>'+item.features.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h2>'+ (rank?'Kit '+item.name+' (cada 7 días)':'Modalidad')+'</h2><ul>'+rows.map(s=>'<li>'+s+'</li>').join('')+'</ul></div></div>'
+ const col3=rank?item.notes:['Entrega en la modalidad indicada']
+ const benefitsStyle=rank?' style="--tone:'+item.tone+';background:color-mix(in srgb,'+item.tone+' 8%,#fff);border:1px solid color-mix(in srgb,'+item.tone+' 24%,#fff)"':''
+ const h2Style=rank?' style="color:'+item.tone+'"':''
+ const content='<div class="detail-top" style="--tone:'+item.tone+'"><div class="detail-art">'+pic(item.img,title)+'</div><div><small>'+category+'</small><h1>'+title+'</h1><p>'+item.desc+'</p><div class="price">'+item.price+'</div><button class="primary" onclick="buy(\''+k+'\','+i+')">'+(item.price.includes('monedas')?'CANJE EN JUEGO':'PRÓXIMAMENTE')+'</button></div></div><div class="benefits"'+benefitsStyle+'><div><h2'+h2Style+'>'+ (rank?'Ventajas en Skyblock':'Qué incluye')+'</h2><ul>'+item.features.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h2'+h2Style+'>'+ (rank?'Contenido del kit':'Uso y entrega')+'</h2><ul>'+rows.map(s=>'<li>'+s+'</li>').join('')+'</ul></div><div><h2'+h2Style+'>'+ (rank?'Requisitos y duración':'Modalidad')+'</h2><ul>'+col3.map(s=>'<li>'+s+'</li>').join('')+'</ul></div></div>'
  return section(k,content,'<a href="'+route(k)+'">← VOLVER</a><div>'+adjacent+'</div>',true)
 }
 function render(){
