@@ -35,23 +35,24 @@
 
     /* Unified top strip + header matching main site Base.astro */
     .tira{position:sticky;top:0;z-index:40;background:#000;color:#d6b8a7;font-size:.83rem;border-bottom:1px solid #2b1610}
-    .tira-in{width:min(1260px,100% - 32px);margin:auto;padding:5px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+    .tira-in{width:min(1100px,100% - 32px);margin:auto;padding:5px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
     .tira b{color:#fff6ea}
     .tira a{color:#d6b8a7}
     .tira a:hover{color:var(--gold)}
 
-    .topbar{position:sticky;top:29px;z-index:35;background:rgb(12 6 5 / .94);backdrop-filter:blur(10px);color:#fff6ea;border-bottom:1px solid #452014}
-    .topbar-in{width:min(1260px,100% - 32px);margin:auto;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .topbar{position:sticky;top:29px;z-index:35;background:rgb(12 6 5 / .88);backdrop-filter:blur(10px);color:#fff6ea;border-bottom:1px solid #452014}
+    .topbar-in{width:min(1100px,100% - 32px);margin:auto;padding:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px}
     .marca{display:flex;align-items:center;gap:10px;color:#fff6ea;font:1.4rem Lilita;letter-spacing:.02em;flex-shrink:0}
-    .marca img{width:42px;height:42px;display:block}
+    .marca img{width:46px;height:46px;display:block}
     .topbar-left{display:flex;align-items:center;gap:14px}
     .menu-btn{display:none;background:#3b1a10;border:1px solid #753720;color:#fff;border-radius:10px;padding:7px 12px;font:.95rem Lilita}
-    .topbar-nav{display:flex;align-items:center;gap:2px 20px;font:1rem Lilita;letter-spacing:.03em;text-transform:uppercase}
-    .topbar-nav a{padding:6px 0;border-bottom:3px solid transparent;color:#fff6ea}
+    .topbar-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 20px;flex:1;font:1rem Lilita;letter-spacing:.03em;text-transform:uppercase}
+    .topbar-nav a{min-height:44px;display:flex;align-items:center;padding:6px 0;border-bottom:3px solid transparent;color:#fff6ea}
     .topbar-nav a:hover,.topbar-nav a[aria-current]{color:var(--gold);border-color:var(--fire)}
-    .topbar-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
-    .cart-pill{background:linear-gradient(180deg,#ffc845,#ffab19);color:#2a1004;padding:8px 14px;border-radius:10px;font:.96rem Lilita;box-shadow:0 3px var(--gold-dk);display:inline-flex;align-items:center;gap:7px}
+    .topbar-right{display:none}
+    .cart-fab{display:none;position:fixed;right:18px;bottom:18px;z-index:45;background:linear-gradient(180deg,#ffc845,#ffab19);color:#2a1004;padding:11px 16px;border-radius:14px;font:1rem Lilita;box-shadow:0 5px var(--gold-dk),0 12px 24px rgba(0,0,0,.35);align-items:center;gap:8px}
     .cart-count{background:#b82214;color:#fff;border-radius:999px;padding:1px 7px;font:.8rem Nunito;font-weight:900}
+    @media(max-width:860px){.cart-fab{display:inline-flex}}
 
     /* Sidebar rail starts cleanly below unified header */
     .rail{position:fixed;z-index:25;top:var(--hdr);bottom:0;left:0;width:var(--rail);background:linear-gradient(180deg,#230f0a,#120805);color:#fff6ea;display:flex;flex-direction:column;padding:16px 14px;border-right:2px solid #4d2213;overflow-y:auto;transition:transform .25s ease}
@@ -376,11 +377,9 @@
         <a href="/equipo">Equipo</a>
         <a href="/estado">Estado</a>
       </nav>
-      <div class="topbar-right">
-        <button class="cart-pill" onclick="openCart()">Carrito <span class="cart-count" id="cartCount">0</span></button>
-      </div>
     </div>
   </header>
+  <button class="cart-fab" onclick="openCart()">Carrito <span class="cart-count" id="cartCount">0</span></button>
 
   <aside class="rail" id="rail">
     <button class="login-card" onclick="openNick()">
