@@ -681,8 +681,9 @@
       {label:'King · 30 días', price:1499},
       {label:'Ascenso Aetdra → King', price:500}
     ];
-    let kingIdx = 0, rankMode = 'perm', nick = '';
-    const cart = [];
+    let kingIdx = 0, rankMode = 'perm', nick = localStorage.getItem('aetdra_nick') || '';
+    const cart = JSON.parse(localStorage.getItem('aetdra_cart') || '[]');
+    function persistCart(){ localStorage.setItem('aetdra_cart', JSON.stringify(cart)); }
 
     const extras = {
       king: [
@@ -787,10 +788,11 @@
       detailDlg.showModal();
     }
 
-    function addItem(name, cents){
+    function addItem(name, cents, img){
       const existing = cart.find(x => x.name === name && x.cents === cents);
       if (existing) existing.qty += 1;
-      else cart.push({name, cents, qty: 1});
+      else cart.push({name, cents, qty: 1, img: img || '/tienda/art/rangos.webp'});
+      persistCart();
       updateCartUI();
       showToast('Añadido: ' + name);
     }
@@ -798,6 +800,7 @@
     function changeQty(i, d){
       cart[i].qty += d;
       if (cart[i].qty <= 0) cart.splice(i, 1);
+      persistCart();
       updateCartUI();
       renderCart();
     }
@@ -820,7 +823,7 @@
       }
       b.innerHTML = `<ul class="cart-list">${cart.map((x,i)=>`<li><div style="min-width:0"><div style="font:.96rem Lilita">${x.name}</div><small style="color:var(--muted)">${fmt(x.cents)} c/u</small></div><div class="qty-row"><button class="qty-btn" onclick="changeQty(${i},-1)" aria-label="Quitar uno">−</button><b style="min-width:20px;text-align:center">${x.qty}</b><button class="qty-btn" onclick="changeQty(${i},1)" aria-label="Sumar uno">+</button><button class="cart-rm" onclick="cart.splice(${i},1);updateCartUI();renderCart()" style="margin-left:4px">Quitar</button></div></li>`).join('')}</ul>`;
       const av = (nick && !nick.startsWith('.') && /^[A-Za-z0-9_]{3,16}$/.test(nick)) ? 'https://mc-heads.net/avatar/' + encodeURIComponent(nick) + '/64' : '/favicon.png';
-      f.innerHTML = `<div class="cd-nick"><img src="${av}" onerror="this.src='/favicon.png'" alt="" /><div><b>${nick||'Sin nick indicado'}</b><small>${nick?(nick.startsWith('.')?'Bedrock · Puerto 19132':'Java Edition'):'Indica tu nick antes de pagar'}</small></div><button class="btn btn-dark" style="padding:6px 10px;font-size:.82rem" onclick="openNick()">Cambiar</button></div><div class="cd-total"><span>Total estimado</span><span>${fmt(total)}</span></div><p style="margin:0 0 10px;color:var(--muted);font-size:.8rem">Vista previa del carrito de AetdraMC. El pago seguro se activará al conectar la pasarela oficial.</p><button class="btn btn-fire" style="width:100%" onclick="showToast('Pasarela de pago disponible próximamente')">CONTINUAR AL PAGO</button>`;
+      f.innerHTML = `<div class="cd-nick"><img src="${av}" onerror="this.src='/favicon.png'" alt="" /><div><b>${nick||'Sin nick indicado'}</b><small>${nick?(nick.startsWith('.')?'Bedrock · Puerto 19132':'Java Edition'):'Indica tu nick antes de pagar'}</small></div><button class="btn btn-dark" style="padding:6px 10px;font-size:.82rem" onclick="openNick()">Cambiar</button></div><div class="cd-total"><span>Total estimado</span><span>${fmt(total)}</span></div><a class="btn btn-fire" style="width:100%" href="/tienda/carrito.html">IR A FINALIZAR COMPRA</a>`;
     }
 
     function openCart(){
@@ -864,6 +867,7 @@
     function saveNick(e){
       e.preventDefault();
       nick = document.getElementById('nickInput').value.trim();
+      localStorage.setItem('aetdra_nick', nick);
       document.getElementById('railNick').textContent = nick || 'Invitado →';
       const railImg = document.querySelector('.login-card img');
       if (nick && !nick.startsWith('.') && /^[A-Za-z0-9_]{3,16}$/.test(nick)) {
@@ -905,6 +909,15 @@
       navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
     }, {passive:true});
 
+    if (nick) {
+      document.getElementById('railNick').textContent = nick;
+      if (!nick.startsWith('.') && /^[A-Za-z0-9_]{3,16}$/.test(nick)) {
+        const ri = document.querySelector('.login-card img');
+        ri.onerror = () => { ri.src = '/favicon.png'; };
+        ri.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(nick) + '/64';
+      }
+    }
+    updateCartUI();
     renderRanks();
     setExtraTab('king');
   </script>

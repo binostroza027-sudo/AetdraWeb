@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carrito y pago | AetdraMC</title>
+  <link rel="icon" href="/favicon.png" />
+  <style>
+    @font-face{font-family:Nunito;src:url(/tienda/recursos/ba344451eab25b217a.woff2);font-weight:200 1000}
+    @font-face{font-family:Lilita;src:url(/tienda/recursos/d2575d4fa3632580aa.woff2)}
+    *{box-sizing:border-box}
+    :root{
+      --ink:#2b1610;
+      --muted:#734b3c;
+      --bg:#fff5eb;
+      --panel:#ffffff;
+      --soft:#f9ebe0;
+      --line:#edd2c2;
+      --fire:#ff6a13;
+      --fire-dk:#b6390b;
+      --red:#b82214;
+      --gold:#ffb627;
+      --gold-dk:#c47408;
+      --green:#1a8a4b;
+    }
+    body{margin:0;background:radial-gradient(circle at 80% 0%,#ffe3c866,transparent 40%),var(--bg);color:var(--ink);font:600 16px/1.45 Nunito,system-ui,sans-serif}
+    a,button,input{color:inherit;text-decoration:none;font:inherit}
+    button{border:0;background:none;padding:0;cursor:pointer}
+    h1,h2,h3,.display{font-family:Lilita,sans-serif;font-weight:400;margin:0}
+    .ic{width:17px;height:17px;vertical-align:-3px;flex-shrink:0}
+
+    /* Pixel-identical header to main site Base.astro */
+    .tira{background:#000;color:#d6b8a7;font-size:.85rem}
+    .tira div{width:min(1100px,100% - 32px);margin:auto;padding:5px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+    .tira b{color:#fff6ea}
+    .tira a{color:#d6b8a7}
+    header{position:sticky;top:0;z-index:20;background:rgb(12 6 5 / .88);backdrop-filter:blur(10px);border-bottom:1px solid #452014}
+    .barra{width:min(1100px,100% - 32px);margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding:8px 0}
+    .marca{display:flex;align-items:center;gap:10px;color:#fff6ea;font:1.4rem Lilita}
+    .marca img{width:46px;height:46px;display:block}
+    nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 20px;flex:1}
+    nav a{color:#fff6ea;font:1rem Lilita;letter-spacing:.03em;text-transform:uppercase;padding:6px 0;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+    nav a:hover,nav a[aria-current]{color:var(--gold);border-color:var(--fire)}
+
+    /* Checkout layout */
+    .banner{background:linear-gradient(125deg,#3b0d07,#b52c11 55%,#4f1108);color:#fff;padding:28px 16px 54px;text-align:center;border-bottom:3px solid var(--gold)}
+    .banner h1{font-size:clamp(1.9rem,3.6vw,2.7rem);text-shadow:0 4px #450d06}
+    .banner p{margin:6px 0 0;color:#ffeadb;font-size:.98rem}
+
+    .wrap{width:min(1120px,100% - 32px);margin:-32px auto 64px;display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:start}
+    .card{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:0 6px #edd2c1,0 14px 28px rgba(80,28,12,.07);margin-bottom:18px}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .card-title{display:flex;align-items:center;gap:10px;font:1.25rem Lilita;color:var(--ink)}
+    .badge-ic{width:34px;height:34px;border-radius:10px;background:var(--fire);color:#fff;display:grid;place-items:center;flex-shrink:0}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;font:1rem Lilita;padding:11px 18px;transition:filter .12s,transform .1s}
+    .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+    .btn-fire{background:linear-gradient(180deg,#ff8028,#f1550e);color:#fff;box-shadow:0 4px var(--fire-dk)}
+    .btn-gold{background:linear-gradient(180deg,#ffc845,#ffab19);color:#281004;box-shadow:0 4px var(--gold-dk)}
+    .btn-soft{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+    .btn-pay{width:100%;padding:14px 18px;font-size:1.1rem;background:linear-gradient(180deg,#ff8028,#f1550e);color:#fff;box-shadow:0 4px var(--fire-dk)}
+    .btn-pay:disabled{background:#e6dcd5;color:#8e796e;box-shadow:0 3px #cfc2b8;cursor:not-allowed;transform:none;filter:none}
+
+    /* Cart items */
+    .item{display:grid;grid-template-columns:64px 1fr auto auto auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #f2e2d7}
+    .item:first-of-type{border-top:0}
+    .item img{width:62px;height:62px;object-fit:contain;background:var(--soft);border-radius:12px;padding:4px}
+    .item h3{font-size:1.08rem}
+    .item small{color:var(--muted);font-size:.82rem;font-weight:800}
+    .qty{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:4px 8px}
+    .qty button{width:24px;height:24px;border-radius:6px;background:#fff;font:1rem Lilita;display:grid;place-items:center}
+    .price{font:1.18rem Lilita;color:var(--fire);white-space:nowrap}
+    .rm-btn{color:#b82214;padding:6px;border-radius:8px}
+    .rm-btn:hover{background:#fdecea}
+    .empty{text-align:center;padding:24px 12px;color:var(--muted)}
+    .empty img{width:110px;height:110px;object-fit:contain;margin-bottom:8px}
+
+    /* Coupon */
+    .coupon-row{display:flex;gap:10px}
+    .input{flex:1;padding:11px 14px;border:2px solid var(--line);border-radius:12px;font-weight:800;background:#fffaf6;min-width:0}
+    .input:focus{outline:none;border-color:var(--fire)}
+    .coupon-msg{margin:8px 0 0;font-size:.86rem;font-weight:800}
+
+    /* Checkboxes */
+    .checks{display:grid;gap:10px}
+    .check{display:flex;align-items:flex-start;gap:12px;background:var(--soft);border:2px solid var(--line);border-radius:13px;padding:12px 14px;cursor:pointer;font-size:.93rem;font-weight:750;transition:border-color .15s,background .15s}
+    .check:has(input:checked){border-color:var(--green);background:#eefaf2}
+    .check input{width:20px;height:20px;accent-color:var(--green);margin-top:1px;flex-shrink:0}
+    .check a{color:#b8390b;text-decoration:underline;text-underline-offset:3px}
+    .warn{margin:12px 0 0;color:#b82214;font-size:.86rem;font-weight:900;display:flex;align-items:center;gap:6px}
+    .ok-msg{margin:12px 0 0;color:var(--green);font-size:.86rem;font-weight:900;display:flex;align-items:center;gap:6px}
+
+    /* Sticky right column */
+    .sticky{position:sticky;top:92px}
+    .player{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+    .player img{width:54px;height:54px;border-radius:12px;image-rendering:pixelated;border:2px solid var(--line);background:var(--soft)}
+    .player b{display:block;font:1.15rem Lilita}
+    .ed-tag{display:inline-flex;align-items:center;gap:4px;font:.74rem Nunito;font-weight:900;padding:2px 8px;border-radius:999px;background:#e8f2ff;color:#1d5ba8}
+    .ed-tag.be{background:#fff3d1;color:#8c5404}
+    .sum-row{display:flex;justify-content:space-between;align-items:center;margin:8px 0;font-weight:800;color:var(--muted)}
+    .sum-row.total{border-top:2px dashed var(--line);padding-top:12px;margin-top:12px;color:var(--ink);font:1.4rem Lilita}
+    .sum-row.total span:last-child{color:var(--fire)}
+    .sum-note{margin:10px 0 12px;font-size:.82rem;color:var(--muted);line-height:1.4}
+    .trust-mini{margin-top:12px;display:grid;gap:6px;font-size:.84rem;color:var(--muted);font-weight:800;text-align:center}
+
+    /* Recommended upsell */
+    .rec-wrap{position:relative;padding-top:46px;margin-top:24px}
+    .rec-pill{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--fire);color:#fff;padding:8px 22px;border-radius:14px;font:1.1rem Lilita;white-space:nowrap;box-shadow:0 4px var(--fire-dk)}
+    .rec-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .rec{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center;display:flex;flex-direction:column}
+    .rec img{width:68px;height:68px;object-fit:contain;margin:0 auto 6px}
+    .rec b{font:.96rem Lilita;line-height:1.15}
+    .rec .price{font-size:1.05rem;margin:4px 0 10px}
+    .rec .btn{width:100%;padding:8px 10px;font-size:.88rem;margin-top:auto}
+
+    /* Nick modal */
+    dialog{border:0;border-radius:20px;padding:0;max-width:440px;width:calc(100% - 28px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+    dialog::backdrop{background:rgba(16,6,4,.72);backdrop-filter:blur(4px)}
+    .dlg-h{background:var(--red);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+    .dlg-h h2{font-size:1.35rem}
+    .dlg-b{padding:20px;background:#fff}
+
+    footer{border-top:3px solid var(--fire);background:#070302;color:#d6b8a7;padding:24px 16px;text-align:center;font-size:.88rem}
+    @media(max-width:960px){
+      .wrap{grid-template-columns:1fr}
+      .sticky{position:static}
+      .rec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .item{grid-template-columns:54px 1fr auto;gap:10px}
+      nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="tira">
+    <div><span><b>aetdramc.live</b> · Minecraft Java y Bedrock</span><span><a href="/estado">Estado del servidor</a> · <a href="https://discord.aetdramc.live/">Discord</a></span></div>
+  </div>
+  <header>
+    <div class="barra">
+      <a class="marca" href="/"><img src="/favicon.png" alt="AetdraMC" />AETDRA</a>
+      <nav aria-label="Principal">
+        <a href="/">Inicio</a>
+        <a href="/novedades">Novedades</a>
+        <a href="/guias">Guías</a>
+        <a href="/tops">Tops</a>
+        <a href="/tienda/" aria-current="page">Tienda</a>
+        <a href="/equipo">Equipo</a>
+        <a href="/estado">Estado</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="banner">
+    <h1>FINALIZAR COMPRA</h1>
+    <p>Revisa tus productos, confirma tu cuenta de Minecraft y acepta las condiciones antes de pagar.</p>
+  </section>
+
+  <main class="wrap">
+    <div>
+      <!-- TU CARRITO -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <span class="badge-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span>
+            <div>TU CARRITO <small id="pkgCount" style="display:block;font:.8rem Nunito;color:var(--muted);font-weight:800">0 paquetes</small></div>
+          </div>
+          <a class="btn btn-soft" href="/tienda/">+ Seguir comprando</a>
+        </div>
+        <div id="cartItems"></div>
+      </section>
+
+      <!-- CUPÓN -->
+      <section class="card">
+        <div class="card-head" style="margin-bottom:10px">
+          <div class="card-title">
+            <span class="badge-ic" style="background:#d98212"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/></svg></span>
+            ¿TIENES UN CUPÓN?
+          </div>
+        </div>
+        <form class="coupon-row" onsubmit="applyCoupon(event)">
+          <input class="input" id="couponInput" placeholder="Escribe tu cupón" maxlength="24" />
+          <button class="btn btn-soft" type="submit">USAR</button>
+        </form>
+        <p class="coupon-msg" id="couponMsg"></p>
+      </section>
+
+      <!-- ANTES DE PAGAR (3 casillas obligatorias como NauticMC) -->
+      <section class="card">
+        <div class="card-head" style="margin-bottom:12px">
+          <div class="card-title">
+            <span class="badge-ic" style="background:#2868b8"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            ANTES DE PAGAR
+          </div>
+        </div>
+        <div class="checks">
+          <label class="check"><input type="checkbox" class="req-chk" onchange="updatePayState()" /><span>Acepto los <a href="/terminos" target="_blank">Términos y condiciones</a> de esta compra.</span></label>
+          <label class="check"><input type="checkbox" class="req-chk" onchange="updatePayState()" /><span>Tengo más de 16 años o permiso de mis padres, y acepto que se usen mis datos para esta compra.</span></label>
+          <label class="check"><input type="checkbox" class="req-chk" onchange="updatePayState()" /><span>La cuenta de Minecraft <b id="chkNick">Sin indicar</b> es mía.</span></label>
+        </div>
+        <p class="warn" id="payHint">Marca todas las casillas para poder pagar.</p>
+      </section>
+
+      <!-- RECOMENDADO PARA TU COMPRA -->
+      <section class="card rec-wrap">
+        <span class="rec-pill">RECOMENDADO PARA TU COMPRA</span>
+        <div class="rec-grid">
+          <div class="rec"><img src="/tienda/monedas/250.png" alt="" /><b>250 monedas</b><div class="price">2,99 USD</div><button class="btn btn-fire" onclick="addRec('250 monedas',299,'/tienda/monedas/250.png')">AÑADIR</button></div>
+          <div class="rec"><img src="/tienda/monedas/500.png" alt="" /><b>500 monedas</b><div class="price">4,99 USD</div><button class="btn btn-fire" onclick="addRec('500 monedas',499,'/tienda/monedas/500.png')">AÑADIR</button></div>
+          <div class="rec"><img src="/tienda/monedas/1000.png" alt="" /><b>1.000 monedas</b><div class="price">8,99 USD</div><button class="btn btn-gold" onclick="addRec('1.000 monedas',899,'/tienda/monedas/1000.png')">AÑADIR</button></div>
+          <div class="rec"><img src="/tienda/rangos/king.png" alt="" /><b>King · 30 días</b><div class="price">14,99 USD</div><button class="btn btn-fire" onclick="addRec('King · 30 días',1499,'/tienda/rangos/king.png')">AÑADIR</button></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sticky">
+      <!-- COMPRANDO COMO -->
+      <section class="card">
+        <small style="display:block;font:.74rem Nunito;font-weight:900;color:var(--muted);letter-spacing:.08em;margin-bottom:10px">COMPRANDO COMO</small>
+        <div class="player">
+          <img id="pAvatar" src="/favicon.png" alt="Avatar" />
+          <div style="flex:1;min-width:0">
+            <b id="pNick">Sin indicar</b>
+            <span class="ed-tag" id="pEd">Java / Bedrock</span>
+          </div>
+          <button class="btn btn-soft" style="padding:7px 12px;font-size:.86rem" onclick="openNick()">Cambiar</button>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:.82rem">Tu compra llega a esta cuenta. Revisa que el nombre esté bien escrito antes de continuar.</p>
+      </section>
+
+      <!-- FINALIZAR COMPRA -->
+      <section class="card">
+        <div class="card-head" style="margin-bottom:10px">
+          <div class="card-title">
+            <span class="badge-ic" style="background:var(--green)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            FINALIZAR COMPRA
+          </div>
+        </div>
+        <div class="sum-row"><span>Subtotal</span><span id="subTotal">0,00 USD</span></div>
+        <div class="sum-row" id="discRow" style="display:none;color:var(--green)"><span>Descuento</span><span id="discVal">-0,00 USD</span></div>
+        <div class="sum-row total"><span>PRECIO TOTAL</span><span id="grandTotal">0,00 USD</span></div>
+        <p class="sum-note">Todos los pagos digitales son finales y no son reembolsables. Al pagar se abrirá la ventana segura de pago donde elegirás tu método.</p>
+        <button class="btn btn-pay" id="payBtn" disabled onclick="goPay()">IR A PAGAR</button>
+        <div class="trust-mini">
+          <span>Pago seguro con cifrado HTTPS</span>
+          <span>Entrega automática tras confirmación</span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="nickDlg">
+    <div class="dlg-h"><h2>Tu cuenta de Minecraft</h2><button onclick="nickDlg.close()" style="color:#fff;font:1.3rem Lilita">×</button></div>
+    <div class="dlg-b">
+      <p style="margin:0 0 8px;color:var(--muted);font-size:.9rem">Para Bedrock, incluye el punto inicial (ej. <code>.Space121</code>).</p>
+      <form onsubmit="saveNick(event)">
+        <input class="input" id="nickInput" maxlength="20" placeholder="Ej. _Eonix o .Space121" style="width:100%;margin-bottom:12px" required />
+        <button class="btn btn-fire" style="width:100%" type="submit">GUARDAR NICK</button>
+      </form>
+    </div>
+  </dialog>
+
+  <footer>© 2026 AetdraMC · Minecraft es una marca de Mojang AB. No estamos afiliados a Mojang ni a Microsoft.</footer>
+
+  <script>
+    const fmt = (c) => (c/100).toFixed(2).replace('.', ',') + ' USD';
+    let cart = JSON.parse(localStorage.getItem('aetdra_cart') || '[]');
+    let nick = localStorage.getItem('aetdra_nick') || '';
+    let discountPct = 0;
+
+    function save(){ localStorage.setItem('aetdra_cart', JSON.stringify(cart)); }
+
+    function renderPlayer(){
+      document.getElementById('pNick').textContent = nick || 'Sin indicar';
+      document.getElementById('chkNick').textContent = nick || 'Sin indicar';
+      const ed = document.getElementById('pEd');
+      const av = document.getElementById('pAvatar');
+      if (nick && nick.startsWith('.')){
+        ed.textContent = 'Bedrock · 19132'; ed.className = 'ed-tag be'; av.src = '/favicon.png';
+      } else if (nick && /^[A-Za-z0-9_]{3,16}$/.test(nick)){
+        ed.textContent = 'Java'; ed.className = 'ed-tag';
+        av.onerror = () => { av.src = '/favicon.png'; };
+        av.src = 'https://mc-heads.net/avatar/' + encodeURIComponent(nick) + '/96';
+      } else {
+        ed.textContent = 'Java / Bedrock'; ed.className = 'ed-tag'; av.src = '/favicon.png';
+      }
+    }
+
+    function render(){
+      const wrap = document.getElementById('cartItems');
+      const count = cart.reduce((s,x)=>s+(x.qty||1),0);
+      document.getElementById('pkgCount').textContent = count + (count===1?' paquete':' paquetes');
+      if (!cart.length){
+        wrap.innerHTML = `<div class="empty"><img src="/tienda/art/como-comprar.webp" alt="" /><h3>Tu carrito está vacío</h3><p>Añade un rango o producto de Skyblock para continuar.</p><a class="btn btn-gold" href="/tienda/">Explorar la tienda</a></div>`;
+      } else {
+        wrap.innerHTML = cart.map((x,i)=>`<div class="item"><img src="${x.img||'/tienda/art/rangos.webp'}" alt="" /><div><h3>${x.name}</h3><small>${fmt(x.cents)} c/u</small></div><div class="qty"><button onclick="chg(${i},-1)">−</button><b>${x.qty||1}</b><button onclick="chg(${i},1)">+</button></div><span class="price">${fmt(x.cents*(x.qty||1))}</span><button class="rm-btn" onclick="rm(${i})" aria-label="Quitar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button></div>`).join('');
+      }
+      const sub = cart.reduce((s,x)=>s+x.cents*(x.qty||1),0);
+      const disc = Math.round(sub * discountPct / 100);
+      document.getElementById('subTotal').textContent = fmt(sub);
+      document.getElementById('discRow').style.display = disc > 0 ? 'flex' : 'none';
+      document.getElementById('discVal').textContent = '-' + fmt(disc);
+      document.getElementById('grandTotal').textContent = fmt(sub - disc);
+      updatePayState();
+    }
+
+    function chg(i,d){ cart[i].qty = (cart[i].qty||1)+d; if(cart[i].qty<=0) cart.splice(i,1); save(); render(); }
+    function rm(i){ cart.splice(i,1); save(); render(); }
+    function addRec(name,cents,img){
+      const e = cart.find(x=>x.name===name && x.cents===cents);
+      if (e) e.qty = (e.qty||1)+1; else cart.push({name,cents,qty:1,img});
+      save(); render();
+    }
+
+    function applyCoupon(e){
+      e.preventDefault();
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const msg = document.getElementById('couponMsg');
+      if (!code){ discountPct = 0; msg.textContent = ''; render(); return; }
+      msg.style.color = '#b82214';
+      msg.textContent = 'Los cupones se validarán al conectar la pasarela oficial de pago.';
+    }
+
+    function updatePayState(){
+      const all = [...document.querySelectorAll('.req-chk')].every(c=>c.checked);
+      const ready = all && cart.length > 0 && nick.length >= 3;
+      const btn = document.getElementById('payBtn');
+      const hint = document.getElementById('payHint');
+      btn.disabled = !ready;
+      if (!cart.length){ hint.className='warn'; hint.textContent='Añade al menos un producto para continuar.'; }
+      else if (!nick){ hint.className='warn'; hint.textContent='Indica tu nick de Minecraft en «Comprando como».'; }
+      else if (!all){ hint.className='warn'; hint.textContent='Marca todas las casillas para poder pagar.'; }
+      else { hint.className='ok-msg'; hint.textContent='Todo listo para continuar al pago seguro.'; }
+    }
+
+    function openNick(){ document.getElementById('nickInput').value = nick; nickDlg.showModal(); }
+    function saveNick(e){
+      e.preventDefault();
+      nick = document.getElementById('nickInput').value.trim();
+      localStorage.setItem('aetdra_nick', nick);
+      nickDlg.close();
+      renderPlayer();
+      updatePayState();
+    }
+
+    function goPay(){
+      alert('Pasarela de pago oficial disponible próximamente para ' + nick + '.');
+    }
+
+    renderPlayer();
+    render();
+  </script>
+</body>
+</html>
