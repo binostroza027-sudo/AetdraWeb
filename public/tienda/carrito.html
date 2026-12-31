@@ -240,8 +240,8 @@
         <p class="sum-note">Todos los pagos digitales son finales y no son reembolsables. Al pagar se abrirá la ventana segura de pago donde elegirás tu método.</p>
         <button class="btn btn-pay" id="payBtn" disabled onclick="goPay()">IR A PAGAR</button>
         <div class="trust-mini">
-          <span>Pago seguro con cifrado HTTPS</span>
-          <span>Entrega automática tras confirmación</span>
+          <span>Pago seguro</span>
+          <span>Entrega en el juego tras confirmar</span>
         </div>
       </section>
     </aside>
@@ -316,7 +316,7 @@
       const msg = document.getElementById('couponMsg');
       if (!code){ discountPct = 0; msg.textContent = ''; render(); return; }
       msg.style.color = '#b82214';
-      msg.textContent = 'Los cupones se validarán al conectar la pasarela oficial de pago.';
+      msg.textContent = 'Ese cupón no es válido o aún no hay cupones activos.';
     }
 
     function updatePayState(){
@@ -342,7 +342,7 @@
     }
 
     function goPay(){
-      alert('Pasarela de pago oficial disponible próximamente para ' + nick + '.');
+      alert('Los pagos aún no están abiertos. Si quieres comprar ya, escríbenos por Discord.');
     }
 
     renderPlayer();

@@ -14,7 +14,7 @@ import Pixel from '../components/Pixel.astro';
 
 const ultimas = (await novedadesPublicadas()).slice(0, 3);
 const pasos = [
-  ['Abre Minecraft', 'Inicia Minecraft Java y entra en Multijugador.'],
+  ['Abre Minecraft', 'Inicia Minecraft Java o Bedrock y entra en Multijugador / Servidores.'],
   ['Añade el servidor', `Pulsa Añadir servidor y escribe ${site.ip}.`],
   ['A jugar', 'Entra y, si no eres premium, regístrate con /register.'],
 ];
@@ -86,7 +86,7 @@ const preguntas = [
         <li><span class="num">{i + 1}</span><h3>{t}</h3><p>{d}</p></li>
       ))}
     </ol>
-    <p class="mas-guia"><a class="btn" href="/guia">Guía en mantenimiento</a></p>
+    <p class="mas-guia"><a class="btn" href="/guias/como-conectarte">Ver guía para entrar</a></p>
   </section>
 
   <section class="contenedor bloque doble revelar">
