@@ -137,9 +137,21 @@
     .skin-preview img{width:68px;height:68px;border-radius:12px;image-rendering:pixelated;background:#fff;border:2px solid var(--line);box-shadow:0 4px 10px rgba(0,0,0,.12)}
     .skin-preview b{display:block;font:1.1rem Lilita;color:var(--ink)}
     .skin-preview span{display:block;font-size:.84rem;color:var(--muted);font-weight:800}
+    /* Parent / tutor & before-buying cards (like NauticMC) */
+    .parent-card{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+    .parent-art{background:linear-gradient(145deg,#ff7d26,#c42812);border-radius:20px;padding:18px;text-align:center;box-shadow:0 7px #8f1d0d;position:relative;overflow:visible}
+    .parent-art img{height:210px;max-width:100%;object-fit:contain;margin:-28px auto -6px;display:block;filter:drop-shadow(0 14px 12px rgba(40,10,4,.35))}
+    .parent-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .notice-card{background:linear-gradient(135deg,#2a1009,#6e1e0e 58%,#330f08);color:#fff6ea;border:2px solid #d95d1e;border-radius:22px;padding:26px 28px;margin-top:46px;box-shadow:0 8px #180905}
+    .notice-card h2{font-size:1.55rem;color:var(--gold);margin-bottom:8px}
+    .notice-card p{margin:0 0 12px;color:#fce4d4;font-size:.95rem}
+    .notice-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .notice-link{background:rgba(255,255,255,.12);border:1px solid rgba(255,205,150,.35);color:#fff;padding:8px 14px;border-radius:10px;font:.88rem Lilita;letter-spacing:.03em;transition:background .15s}
+    .notice-link:hover{background:rgba(255,182,39,.25)}
     @media(max-width:960px){
-      .buyers-wrap{grid-template-columns:1fr}
+      .buyers-wrap,.parent-card{grid-template-columns:1fr}
       .recent-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .parent-art img{margin:0 auto;height:180px}
     }
     .rank-scope{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px;border-radius:999px;font:.74rem Nunito;font-weight:900;background:color-mix(in srgb,var(--tone) 12%,#fff);color:var(--tone)}
     .rank-buy{position:relative;overflow:hidden}
@@ -544,6 +556,38 @@
           <details><summary>¿Las monedas de Skyblock sirven en otras modalidades?</summary><p>No. El saldo premium se administra con <b>ExcellentEconomy</b> en SQLite local de Skyblock, sin transferencias ni sincronización entre servidores. Se consulta con <code>/coins</code> y se gasta en <code>/coinshop</code>.</p></details>
           <details><summary>¿Puedo comprar si juego desde Bedrock o estoy desconectado?</summary><p>Sí. Para <b>Bedrock</b>, escribe tu nombre exacto con el punto inicial y guiones bajos de Floodgate (ej.: <code>.Space121</code>). Las monedas se pueden acreditar a jugadores desconectados que ya hayan entrado al menos una vez a Skyblock; en cambio, las <b>llaves</b> y <b>varitas</b> son ítems físicos y requieren estar conectado con espacio en el inventario.</p></details>
           <details><summary>¿Qué métodos de pago estarán disponibles y cuánto tarda la entrega?</summary><p>Los pagos se procesarán de forma segura mediante <b>Tebex</b> (tarjetas Visa/Mastercard, PayPal, Google Pay, Apple Pay y más de 50 métodos locales según tu país). Una vez confirmado el pago, la entrega automática se procesa normalmente en pocos minutos; si tienes cualquier inconveniente, abre un ticket en nuestro Discord con tu comprobante.</p></details>
+        </div>
+      </section>
+
+      <!-- ¿ERES PADRE O TUTOR? -->
+      <section id="padres" class="sec">
+        <h2 class="sec-pill" style="--pill:#c42812">¿ERES PADRE O TUTOR?</h2>
+        <div class="parent-card">
+          <div>
+            <p style="margin:0 0 10px;color:var(--ink);font-weight:800">AetdraMC es un servidor independiente de Minecraft moderado por nuestro equipo. No estamos afiliados ni respaldados por Mojang AB ni Microsoft.</p>
+            <p style="margin:0 0 10px;color:var(--muted);font-size:.95rem">Todas las compras de la tienda son <b>bienes digitales voluntarios</b> dentro del juego (rangos, monedas virtuales, cosméticos y extras). Recomendamos que cualquier menor cuente con la autorización de un adulto antes de realizar un pago.</p>
+            <p style="margin:0;color:var(--muted);font-size:.95rem">Si tienes dudas sobre un cargo, reembolso o la seguridad de la cuenta de tu hijo/a, puedes escribirnos directamente y te atenderemos con prioridad.</p>
+            <div class="parent-btns">
+              <a class="btn btn-fire" href="https://discord.aetdramc.live/">¿DUDAS? DISCORD</a>
+              <a class="btn btn-dark" href="/contacto">FORMULARIO DE CONTACTO</a>
+            </div>
+          </div>
+          <div class="parent-art">
+            <img src="/tienda/rangos/aetdra.png" alt="Equipo de soporte AetdraMC" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ANTES DE COMPRAR -->
+      <section class="notice-card" aria-label="Aviso importante antes de comprar">
+        <h2>⚠️ ANTES DE COMPRAR</h2>
+        <p>Verifica siempre tu <b>nick exacto</b> antes de pagar (si juegas en Bedrock, recuerda incluir el punto inicial de Floodgate, ej.: <code>.Space121</code>). Los pagos digitales procesados por Tebex son finales; los contracargos no autorizados pueden ocasionar la suspensión de la cuenta en el servidor.</p>
+        <p>La entrega automática suele tardar entre pocos minutos y 20 minutos tras la confirmación. Recuerda estar <b>conectado en Skyblock</b> con espacio libre en el inventario para productos físicos (llaves y varitas).</p>
+        <div class="notice-links">
+          <a class="notice-link" href="/terminos">TÉRMINOS Y CONDICIONES</a>
+          <a class="notice-link" href="/privacidad">POLÍTICA DE PRIVACIDAD</a>
+          <a class="notice-link" href="/cookies">COOKIES</a>
+          <a class="notice-link" href="/reglamento">REGLAMENTO</a>
         </div>
       </section>
 
