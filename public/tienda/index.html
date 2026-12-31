@@ -170,7 +170,11 @@ const rankItems=ranks.map((name,i)=>({name,img:'new/hero'+i+'.png',id:name.toLow
 const data={
 rangos:['Rangos VIP','new/hero0.png',rankItems.slice(0,4)],
 
-king:['Rangos','new/hero4.png',[rankItems[4]]],
+king:['Rangos','new/hero4.png',[
+  {...rankItems[4],name:'King permanente',id:'king-permanente',price:'29,99 USD',desc:'Solo Skyblock · Pago único. Hereda las ventajas de Aetdra en Skyblock y conserva tu rango global en el resto de la red.'},
+  {...rankItems[4],name:'King · 30 días',id:'king-30d',price:'14,99 USD',desc:'Solo Skyblock · 30 días sin renovación automática. Hereda las ventajas de Aetdra en Skyblock y conserva tu rango global.'},
+  {...rankItems[4],name:'Aetdra → King',id:'aetdra-a-king',price:'5,00 USD',desc:'Solo Skyblock · Ascenso desde Aetdra permanente. Conserva tu rango global en el resto de la red.'}
+]],
 monedas:['Monedas premium','1coin.png',[250,500,1000].map((n,i)=>({name:n.toLocaleString('es-MX')+' monedas',img:(i+1)+'coin.png',id:'monedas-'+n,price:['2,99 USD','4,99 USD','8,99 USD'][i],desc:'Saldo premium exclusivo de Skyblock (ExcellentEconomy). Sin sincronización entre servidores. Se consulta con /coins.',features:['Saldo local de Skyblock','Canje en /coinshop','Compatible con Bedrock (.Nick)']}))],
 pase:['Pase de batalla','battlepass.png',[{name:'Pase premium',img:'battlepass.png',id:'pase-premium',price:'1,99 USD / 250 monedas',desc:'Activa la ruta premium del pase actual en /battlepass (18 niveles con recompensa premium entre 25 niveles).',features:['Recompensas premium en /battlepass','Mantiene el progreso desbloqueado','Ahorro web de 0,26 USD vs canje']}]] ,
 llaves:['Llaves','sunshine_crate.png',['Solar','Blaze','Oceánica','Amatista'].map((n,i)=>({name:'5 llaves · '+n,img:['sunshine','blaze','oceanic','amethyst'][i]+'_crate.png',id:'llave-'+i,price:['1,99 USD','3,99 USD','7,99 USD','17,99 USD'][i],desc:'Paquete de 5 llaves físicas de la caja '+n+' en Skyblock. Requiere espacio en el inventario.',features:['5 llaves físicas (ExcellentCrates)','Canje en juego: '+[250,500,1000,2250][i]+' monedas','Ahorro web: '+['0,26','0,51','1,00','2,24'][i]+' USD']}))],
