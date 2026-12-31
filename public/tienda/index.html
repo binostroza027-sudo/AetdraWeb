@@ -608,13 +608,13 @@
     <div class="cd-foot" id="cartFoot"></div>
   </aside>
 
-  <!-- Nick dialog -->
+  <!-- Nick + optional Discord step dialog -->
   <dialog id="nickDlg">
     <div class="dlg-head" style="--tone:#b82214">
-      <h2>Tu nick de Minecraft</h2>
+      <h2 id="nickDlgTitle">Verifica tu cuenta</h2>
       <button class="dlg-close" onclick="nickDlg.close()">×</button>
     </div>
-    <div class="dlg-body">
+    <div class="dlg-body" id="nickStep1">
       <div class="skin-preview">
         <img id="skinHead" src="/favicon.png" alt="Vista previa de skin" />
         <div>
@@ -623,9 +623,18 @@
         </div>
       </div>
       <form onsubmit="saveNick(event)">
-        <input class="nick-input" id="nickInput" maxlength="20" placeholder="Ej. Steve, Notch o .Space121" oninput="previewSkin(this.value)" required />
-        <button class="btn btn-fire" style="width:100%" type="submit">GUARDAR NICK</button>
+        <input class="nick-input" id="nickInput" maxlength="20" placeholder="Ej. Steve, _Eonix o .Space121" oninput="previewSkin(this.value)" required />
+        <button class="btn btn-fire" style="width:100%" type="submit" id="nickSubmitBtn">CONTINUAR →</button>
       </form>
+    </div>
+    <div class="dlg-body" id="nickStep2" style="display:none">
+      <p style="margin:0 0 12px;color:var(--ink);font-weight:800">Conecta tu Discord para recibir el rango o soporte más rápido (opcional).</p>
+      <button class="btn btn-dark" style="width:100%;margin-bottom:10px;background:#5865f2;border-color:#404eed" onclick="showToast('La vinculación automática con Discord se activará próximamente')">CONECTAR CON DISCORD</button>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:.86rem">Es opcional: si prefieres, puedes omitir este paso y continuar directamente al carrito.</p>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-dark" style="padding:11px 16px" onclick="showNickStep(1)">← ATRÁS</button>
+        <button class="btn btn-gold" style="flex:1" onclick="finishPreCart()">OMITIR Y CONTINUAR →</button>
+      </div>
     </div>
   </dialog>
 
@@ -788,13 +797,42 @@
       detailDlg.showModal();
     }
 
+    let pendingItem = null;
+
     function addItem(name, cents, img){
+      if (!nick){
+        pendingItem = {name, cents, img: img || '/tienda/art/rangos.webp'};
+        openNick(true);
+        return;
+      }
+      commitItem(name, cents, img);
+    }
+
+    function commitItem(name, cents, img){
       const existing = cart.find(x => x.name === name && x.cents === cents);
       if (existing) existing.qty += 1;
       else cart.push({name, cents, qty: 1, img: img || '/tienda/art/rangos.webp'});
       persistCart();
       updateCartUI();
       showToast('Añadido: ' + name);
+    }
+
+    function showNickStep(n){
+      document.getElementById('nickStep1').style.display = n === 1 ? 'block' : 'none';
+      document.getElementById('nickStep2').style.display = n === 2 ? 'block' : 'none';
+      document.getElementById('nickDlgTitle').textContent = n === 1 ? 'Paso 1 · Verifica tu nick' : 'Paso 2 · Conectar con Discord';
+    }
+
+    function finishPreCart(){
+      nickDlg.close();
+      if (pendingItem){
+        const it = pendingItem;
+        pendingItem = null;
+        commitItem(it.name, it.cents, it.img);
+        location.href = '/tienda/carrito.html';
+      } else {
+        showToast('Nick guardado: ' + nick);
+      }
     }
 
     function changeQty(i, d){
@@ -837,7 +875,13 @@
     }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCart(); });
 
-    function openNick(){ document.getElementById('nickInput').value = nick; previewSkin(nick); nickDlg.showModal(); }
+    function openNick(fromAdd = false){
+      document.getElementById('nickInput').value = nick;
+      previewSkin(nick);
+      showNickStep(1);
+      document.getElementById('nickSubmitBtn').textContent = fromAdd ? 'CONTINUAR →' : 'GUARDAR NICK';
+      nickDlg.showModal();
+    }
     function previewSkin(val){
       const v = (val || '').trim();
       const head = document.getElementById('skinHead');
@@ -876,8 +920,12 @@
       } else {
         railImg.src = '/favicon.png';
       }
-      nickDlg.close();
-      showToast('Nick guardado: ' + nick);
+      if (pendingItem){
+        showNickStep(2);
+      } else {
+        nickDlg.close();
+        showToast('Nick guardado: ' + nick);
+      }
     }
 
     // Subtle floating sparks in hero
